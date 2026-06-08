@@ -1,0 +1,247 @@
+import type { Category, Friendship, Professional, Profile, Recommendation } from "./types";
+
+export const categories: Category[] = [
+  {
+    id: "health",
+    name: "בריאות",
+    icon: "🩺",
+    description: "רופאים, פסיכיאטרים, פיזיותרפיסטים ועוד",
+    count: 124,
+  },
+  {
+    id: "home",
+    name: "בית ותחזוקה",
+    icon: "🔧",
+    description: "אינסטלטורים, חשמלאים, שיפוצניקים",
+    count: 89,
+  },
+  {
+    id: "legal",
+    name: "משפט ופיננסים",
+    icon: "⚖️",
+    description: "עורכי דין, רואי חשבון, יועצי משכנתאות",
+    count: 56,
+  },
+  {
+    id: "education",
+    name: "חינוך והדרכה",
+    icon: "📚",
+    description: "מורים פרטיים, מטפלים, מאמנים",
+    count: 73,
+  },
+  {
+    id: "beauty",
+    name: "יופי וטיפוח",
+    icon: "💆",
+    description: "מספרות, קוסמטיקאיות, מעצבי שיער",
+    count: 45,
+  },
+  {
+    id: "tech",
+    name: "טכנולוגיה",
+    icon: "💻",
+    description: "טכנאי מחשבים, מפתחים, מעצבי אתרים",
+    count: 38,
+  },
+];
+
+export const professionals: Professional[] = [
+  {
+    id: "1",
+    name: "ד״ר שרה כהן",
+    field: "פסיכיאטרית",
+    categoryId: "health",
+    rating: 4.9,
+    reviewCount: 47,
+    location: "תל אביב",
+    description: "מומחית בטיפול בחרדה ודיכאון, גישה חמה ואמפתית.",
+    tags: ["חרדה", "דיכאון", "CBT"],
+  },
+  {
+    id: "2",
+    name: "יוסי לוי",
+    field: "אינסטלטור",
+    categoryId: "home",
+    rating: 4.8,
+    reviewCount: 63,
+    location: "רמת גן",
+    description: "עבודה מדויקת, מחירים הוגנים, זמינות גבוהה.",
+    tags: ["דחוף", "מומלץ", "אמין"],
+  },
+  {
+    id: "3",
+    name: "ד״ר מיכל אברהם",
+    field: "רופאת משפחה",
+    categoryId: "health",
+    rating: 5.0,
+    reviewCount: 31,
+    location: "הרצליה",
+    description: "מקשיבה, סבלנית, ומסבירה הכל בפשטות.",
+    tags: ["משפחה", "ילדים", "מקצועית"],
+  },
+  {
+    id: "4",
+    name: "אבי שמש",
+    field: "שיפוצניק",
+    categoryId: "home",
+    rating: 4.7,
+    reviewCount: 28,
+    location: "חולון",
+    description: "שיפוצים קטנים וגדולים, עבודה נקייה ומסודרת.",
+    tags: ["שיפוצים", "נקי", "מדויק"],
+  },
+  {
+    id: "5",
+    name: "עו״ד רונית ברק",
+    field: "עורכת דין",
+    categoryId: "legal",
+    rating: 4.9,
+    reviewCount: 19,
+    location: "תל אביב",
+    description: "מתמחה בדיני עבודה ונדל״ן, ייצוג מקצועי ואכפתי.",
+    tags: ["עבודה", "נדל״ן", "מומחית"],
+  },
+  {
+    id: "6",
+    name: "ד״ר אלון פרץ",
+    field: "פסיכולוג קליני",
+    categoryId: "health",
+    rating: 4.6,
+    reviewCount: 22,
+    location: "ירושלים",
+    description: "טיפול קוגניטיבי-התנהגותי לילדים ומבוגרים.",
+    tags: ["CBT", "ילדים", "חרדה"],
+  },
+  {
+    id: "7",
+    name: "מאיה גולן",
+    field: "קוסמטיקאית",
+    categoryId: "beauty",
+    rating: 4.8,
+    reviewCount: 41,
+    location: "תל אביב",
+    description: "טיפולי פנים מתקדמים, גישה עדינה ומקצועית.",
+    tags: ["פנים", "אנטי אייג׳ינג", "מומלצת"],
+  },
+  {
+    id: "8",
+    name: "רועי דהן",
+    field: "חשמלאי",
+    categoryId: "home",
+    rating: 4.5,
+    reviewCount: 35,
+    location: "פתח תקווה",
+    description: "עבודות חשמל לבית ולעסק, זמין גם בסופ״ש.",
+    tags: ["דחוף", "מוסמך", "אמין"],
+  },
+  {
+    id: "9",
+    name: "נעמה שלו",
+    field: "מורה לאנגלית",
+    categoryId: "education",
+    rating: 4.9,
+    reviewCount: 18,
+    location: "רעננה",
+    description: "הכנה לבגרות ושיחה יומיומית, סבלנות וחום.",
+    tags: ["בגרות", "שיחה", "מומלצת"],
+  },
+  {
+    id: "10",
+    name: "גיל אשכנזי",
+    field: "טכנאי מחשבים",
+    categoryId: "tech",
+    rating: 4.7,
+    reviewCount: 52,
+    location: "חיפה",
+    description: "תיקון מחשבים, התקנות ורשתות — שירות עד הבית.",
+    tags: ["תיקון", "רשתות", "מהיר"],
+  },
+];
+
+export const recommendations: Recommendation[] = [
+  {
+    id: "1",
+    friendName: "נועה",
+    friendAvatar: "נ",
+    professional: professionals[0],
+    comment:
+      "הגעתי לד״ר כהן אחרי תקופה קשה. היא הקשיבה לי בסבלנות ועזרה לי למצוא את הדרך. ממליצה בחום! 💜",
+    date: "לפני יומיים",
+    likes: 12,
+  },
+  {
+    id: "2",
+    friendName: "דני",
+    friendAvatar: "ד",
+    professional: professionals[1],
+    comment:
+      "יוסי הגיע תוך שעה כשהיה לנו נזילה דחופה. עבודה מעולה, מחיר הוגן. שמרתי את המספר!",
+    date: "לפני 4 ימים",
+    likes: 8,
+  },
+  {
+    id: "3",
+    friendName: "מיכל",
+    friendAvatar: "מ",
+    professional: professionals[2],
+    comment:
+      "ד״ר אברהם היא הרופאה הכי טובה שהייתה לי. מקצועית, חמה, ותמיד זמינה לשאלות.",
+    date: "לפני שבוע",
+    likes: 15,
+  },
+  {
+    id: "4",
+    friendName: "עמית",
+    friendAvatar: "ע",
+    professional: professionals[3],
+    comment:
+      "אבי שיפץ לנו את המטבח — תוצאה מדהימה! עבד בזמן, נקי, ועם תשומת לב לפרטים הקטנים.",
+    date: "לפני שבועיים",
+    likes: 6,
+  },
+  {
+    id: "5",
+    friendName: "ליאור",
+    friendAvatar: "ל",
+    professional: professionals[4],
+    comment:
+      "רונית ליוותה אותנו בקניית הדירה. מקצועית, ישרה, והצילה אותנו מכמה מלכודות בחוזה.",
+    date: "לפני 3 שבועות",
+    likes: 9,
+  },
+];
+
+export const currentUser = {
+  name: "יולי",
+  avatar: "י",
+  friendsCount: 24,
+  recommendationsGiven: 7,
+  recommendationsReceived: 31,
+};
+
+export const mockAllUsers: Profile[] = [
+  { id: "u1", fullName: "נועה כהן", avatarChar: "נ" },
+  { id: "u2", fullName: "דני לוי", avatarChar: "ד" },
+  { id: "u3", fullName: "מיכל אברהם", avatarChar: "מ" },
+  { id: "u4", fullName: "עמית שמש", avatarChar: "ע" },
+  { id: "u5", fullName: "ליאור ברק", avatarChar: "ל" },
+  { id: "u6", fullName: "שירה גולן", avatarChar: "ש" },
+  { id: "u7", fullName: "אורי דהן", avatarChar: "א" },
+];
+
+export const mockFriends: Friendship[] = mockAllUsers.slice(0, 4).map((u, i) => ({
+  id: `f${i}`,
+  requesterId: "demo",
+  addresseeId: u.id,
+  status: "accepted" as const,
+  friend: u,
+}));
+
+export const mockFriendRequests: Friendship[] = mockAllUsers.slice(4, 6).map((u, i) => ({
+  id: `r${i}`,
+  requesterId: u.id,
+  addresseeId: "demo",
+  status: "pending" as const,
+  isIncoming: true,
+  friend: u,
+}));

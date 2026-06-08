@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-gradient-to-bl from-trust-50 via-white to-calm-50 text-trust-950 antialiased;
+    background-attachment: fixed;
+  }
+
+  ::selection {
+    @apply bg-calm-200 text-trust-900;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-l from-trust-600 to-trust-700 px-6 py-3 text-sm font-medium text-white shadow-soft transition-all hover:from-trust-700 hover:to-trust-800 hover:shadow-md active:scale-[0.98];
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-trust-200 bg-white px-6 py-3 text-sm font-medium text-trust-700 shadow-card transition-all hover:border-calm-300 hover:bg-calm-50 active:scale-[0.98];
+  }
+
+  .card {
+    @apply rounded-2xl border border-trust-100/80 bg-white/90 p-6 shadow-card backdrop-blur-sm transition-all hover:shadow-soft hover:border-calm-200/50;
+  }
+
+  .stagger-children > * {
+    opacity: 0;
+    animation: slideUp 0.5s ease-out forwards;
+  }
+
+  .stagger-children > *:nth-child(1) { animation-delay: 0.05s; }
+  .stagger-children > *:nth-child(2) { animation-delay: 0.1s; }
+  .stagger-children > *:nth-child(3) { animation-delay: 0.15s; }
+  .stagger-children > *:nth-child(4) { animation-delay: 0.2s; }
+  .stagger-children > *:nth-child(5) { animation-delay: 0.25s; }
+  .stagger-children > *:nth-child(6) { animation-delay: 0.3s; }
+  .stagger-children > *:nth-child(7) { animation-delay: 0.35s; }
+  .stagger-children > *:nth-child(8) { animation-delay: 0.4s; }
+  .stagger-children > *:nth-child(9) { animation-delay: 0.45s; }
+  .stagger-children > *:nth-child(10) { animation-delay: 0.5s; }
+}
+
+@keyframes slideUp {
+  0% { opacity: 0; transform: translateY(12px); }
+  100% { opacity: 1; transform: translateY(0); }
+}

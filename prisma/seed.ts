@@ -1,0 +1,137 @@
+import { PrismaClient } from "@prisma/client";
+import bcrypt from "bcryptjs";
+
+const prisma = new PrismaClient();
+
+const categories = [
+  { id: "health", name: "בריאות", icon: "🩺", description: "רופאים, פסיכיאטרים, פיזיותרפיסטים ועוד" },
+  { id: "home", name: "בית ותחזוקה", icon: "🔧", description: "אינסטלטורים, חשמלאים, שיפוצניקים" },
+  { id: "legal", name: "משפט ופיננסים", icon: "⚖️", description: "עורכי דין, רואי חשבון, יועצי משכנתאות" },
+  { id: "education", name: "חינוך והדרכה", icon: "📚", description: "מורים פרטיים, מטפלים, מאמנים" },
+  { id: "beauty", name: "יופי וטיפוח", icon: "💆", description: "מספרות, קוסמטיקאיות, מעצבי שיער" },
+  { id: "tech", name: "טכנולוגיה", icon: "💻", description: "טכנאי מחשבים, מפתחים, מעצבי אתרים" },
+];
+
+const professionals = [
+  { name: "ד״ר שרה כהן", field: "פסיכיאטרית", categoryId: "health", rating: 4.9, reviewCount: 47, location: "תל אביב", description: "מומחית בטיפול בחרדה ודיכאון, גישה חמה ואמפתית.", tags: ["חרדה", "דיכאון", "CBT"] },
+  { name: "יוסי לוי", field: "אינסטלטור", categoryId: "home", rating: 4.8, reviewCount: 63, location: "רמת גן", description: "עבודה מדויקת, מחירים הוגנים, זמינות גבוהה.", tags: ["דחוף", "מומלץ", "אמין"] },
+  { name: "ד״ר מיכל אברהם", field: "רופאת משפחה", categoryId: "health", rating: 5.0, reviewCount: 31, location: "הרצליה", description: "מקשיבה, סבלנית, ומסבירה הכל בפשטות.", tags: ["משפחה", "ילדים", "מקצועית"] },
+  { name: "אבי שמש", field: "שיפוצניק", categoryId: "home", rating: 4.7, reviewCount: 28, location: "חולון", description: "שיפוצים קטנים וגדולים, עבודה נקייה ומסודרת.", tags: ["שיפוצים", "נקי", "מדויק"] },
+  { name: "עו״ד רונית ברק", field: "עורכת דין", categoryId: "legal", rating: 4.9, reviewCount: 19, location: "תל אביב", description: "מתמחה בדיני עבודה ונדל״ן, ייצוג מקצועי ואכפתי.", tags: ["עבודה", "נדל״ן", "מומחית"] },
+  { name: "ד״ר אלון פרץ", field: "פסיכולוג קליני", categoryId: "health", rating: 4.6, reviewCount: 22, location: "ירושלים", description: "טיפול קוגניטיבי-התנהגותי לילדים ומבוגרים.", tags: ["CBT", "ילדים", "חרדה"] },
+  { name: "מאיה גולן", field: "קוסמטיקאית", categoryId: "beauty", rating: 4.8, reviewCount: 41, location: "תל אביב", description: "טיפולי פנים מתקדמים, גישה עדינה ומקצועית.", tags: ["פנים", "אנטי אייג׳ינג", "מומלצת"] },
+  { name: "רועי דהן", field: "חשמלאי", categoryId: "home", rating: 4.5, reviewCount: 35, location: "פתח תקווה", description: "עבודות חשמל לבית ולעסק, זמין גם בסופ״ש.", tags: ["דחוף", "מוסמך", "אמין"] },
+  { name: "נעמה שלו", field: "מורה לאנגלית", categoryId: "education", rating: 4.9, reviewCount: 18, location: "רעננה", description: "הכנה לבגרות ושיחה יומיומית, סבלנות וחום.", tags: ["בגרות", "שיחה", "מומלצת"] },
+  { name: "גיל אשכנזי", field: "טכנאי מחשבים", categoryId: "tech", rating: 4.7, reviewCount: 52, location: "חיפה", description: "תיקון מחשבים, התקנות ורשתות — שירות עד הבית.", tags: ["תיקון", "רשתות", "מהיר"] },
+];
+
+const demoUsers = [
+  { email: "yuli@trust.app", fullName: "יולי", password: "demo1234", avatarChar: "י" },
+  { email: "noa@trust.app", fullName: "נועה כהן", password: "demo1234", avatarChar: "נ" },
+  { email: "dani@trust.app", fullName: "דני לוי", password: "demo1234", avatarChar: "ד" },
+  { email: "michal@trust.app", fullName: "מיכל אברהם", password: "demo1234", avatarChar: "מ" },
+  { email: "amit@trust.app", fullName: "עמית שמש", password: "demo1234", avatarChar: "ע" },
+  { email: "lior@trust.app", fullName: "ליאור ברק", password: "demo1234", avatarChar: "ל" },
+  { email: "shira@trust.app", fullName: "שירה גולן", password: "demo1234", avatarChar: "ש" },
+];
+
+async function main() {
+  console.log("Seeding database...");
+
+  for (const cat of categories) {
+    await prisma.category.upsert({
+      where: { id: cat.id },
+      update: cat,
+      create: cat,
+    });
+  }
+
+  const proRecords = [];
+  for (const pro of professionals) {
+    const existing = await prisma.professional.findFirst({
+      where: { name: pro.name, field: pro.field },
+    });
+    if (existing) {
+      proRecords.push(existing);
+    } else {
+      const created = await prisma.professional.create({
+        data: { ...pro, tags: JSON.stringify(pro.tags) },
+      });
+      proRecords.push(created);
+    }
+  }
+
+  const userRecords = [];
+  for (const u of demoUsers) {
+    const hash = await bcrypt.hash(u.password, 10);
+    const user = await prisma.user.upsert({
+      where: { email: u.email },
+      update: { fullName: u.fullName, avatarChar: u.avatarChar },
+      create: {
+        email: u.email,
+        passwordHash: hash,
+        fullName: u.fullName,
+        avatarChar: u.avatarChar,
+      },
+    });
+    userRecords.push(user);
+  }
+
+  const [yuli, noa, dani, michal, amit, lior, shira] = userRecords;
+
+  const recs = [
+    { userId: noa.id, proIdx: 0, comment: "הגעתי לד״ר כהן אחרי תקופה קשה. היא הקשיבה לי בסבלנות ועזרה לי למצוא את הדרך. ממליצה בחום! 💜", likes: 12, daysAgo: 2 },
+    { userId: dani.id, proIdx: 1, comment: "יוסי הגיע תוך שעה כשהיה לנו נזילה דחופה. עבודה מעולה, מחיר הוגן. שמרתי את המספר!", likes: 8, daysAgo: 4 },
+    { userId: michal.id, proIdx: 2, comment: "ד״ר אברהם היא הרופאה הכי טובה שהייתה לי. מקצועית, חמה, ותמיד זמינה לשאלות.", likes: 15, daysAgo: 7 },
+    { userId: amit.id, proIdx: 3, comment: "אבי שיפץ לנו את המטבח — תוצאה מדהימה! עבד בזמן, נקי, ועם תשומת לב לפרטים הקטנים.", likes: 6, daysAgo: 14 },
+    { userId: lior.id, proIdx: 4, comment: "רונית ליוותה אותנו בקניית הדירה. מקצועית, ישרה, והצילה אותנו מכמה מלכודות בחוזה.", likes: 9, daysAgo: 21 },
+  ];
+
+  for (const r of recs) {
+    const exists = await prisma.recommendation.findFirst({
+      where: { userId: r.userId, professionalId: proRecords[r.proIdx].id },
+    });
+    if (!exists) {
+      const date = new Date();
+      date.setDate(date.getDate() - r.daysAgo);
+      await prisma.recommendation.create({
+        data: {
+          userId: r.userId,
+          professionalId: proRecords[r.proIdx].id,
+          comment: r.comment,
+          likes: r.likes,
+          createdAt: date,
+        },
+      });
+    }
+  }
+
+  const friendshipData = [
+    { requesterId: yuli.id, addresseeId: noa.id, status: "accepted" },
+    { requesterId: yuli.id, addresseeId: dani.id, status: "accepted" },
+    { requesterId: michal.id, addresseeId: yuli.id, status: "accepted" },
+    { requesterId: amit.id, addresseeId: yuli.id, status: "accepted" },
+    { requesterId: shira.id, addresseeId: yuli.id, status: "pending" },
+    { requesterId: lior.id, addresseeId: yuli.id, status: "pending" },
+  ];
+
+  for (const f of friendshipData) {
+    await prisma.friendship.upsert({
+      where: {
+        requesterId_addresseeId: {
+          requesterId: f.requesterId,
+          addresseeId: f.addresseeId,
+        },
+      },
+      update: { status: f.status },
+      create: f,
+    });
+  }
+
+  console.log("Seed complete!");
+  console.log("Demo login: yuli@trust.app / demo1234");
+}
+
+main()
+  .catch(console.error)
+  .finally(() => prisma.$disconnect());
