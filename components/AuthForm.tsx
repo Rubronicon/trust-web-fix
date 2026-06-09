@@ -7,7 +7,13 @@ import Link from "next/link";
 
 type Mode = "login" | "signup";
 
-export default function AuthForm({ mode }: { mode: Mode }) {
+export default function AuthForm({
+  mode,
+  showDemoHint = false,
+}: {
+  mode: Mode;
+  showDemoHint?: boolean;
+}) {
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -84,9 +90,9 @@ export default function AuthForm({ mode }: { mode: Mode }) {
         {isLogin ? "ברוכים השבים ל-Trust" : "הצטרפו לרשת ההמלצות שלנו"}
       </p>
 
-      {isLogin && (
+      {isLogin && showDemoHint && (
         <div className="mb-4 rounded-lg bg-calm-50 border border-calm-200 px-4 py-3 text-sm text-calm-800">
-          דמו: yuli@trust.app / demo1234
+          פיתוח מקומי: yuli@trust.app / demo1234
         </div>
       )}
 

@@ -1,55 +1,102 @@
-# פרסום Trust באינטרנט — מדריך שלב-אחר-שלב
+# Trust — פרסום קבוע לאתר חי
 
-## מה צריך (חינם)
+מדריך להפעלת Trust כ**אתר אמיתי וקבוע** — הרשמה, התחברות, חברים והמלצות לכל המשתמשים.
 
-1. **GitHub** — הקוד כבר שם: `trustcompanyil/trustwebdemo`
-2. **Turso** — מסד נתונים חינמי ([turso.tech](https://turso.tech))
-3. **Netlify** או **Vercel** — אחסון האתר
+**קוד:** [github.com/trustcompanyil/trustwebdemo](https://github.com/trustcompanyil/trustwebdemo)
 
 ---
 
-## שלב 1: Turso (מסד נתונים)
+## ארכיטקטורה (חינם)
 
-1. הירשמו ב-[turso.tech](https://turso.tech) (אפשר עם GitHub)
-2. התקינו Turso CLI (אופציונלי) או השתמשו בלוח הבקרה
-3. צרו database בשם `trust`
-4. העתיקו:
-   - **Database URL** → `TURSO_DATABASE_URL`
-   - **Auth Token** → `TURSO_AUTH_TOKEN`
+| שכבה | שירות | תפקיד |
+|------|--------|--------|
+| קוד | GitHub (`trustcompanyil`) | ניהול גרסאות |
+| אחסון | Netlify או Vercel | האתר החי 24/7 |
+| מסד נתונים | [Turso](https://turso.tech) | משתמשים, חברים, המלצות |
+
+אין תלות ב-Supabase או במחשב שלכם.
 
 ---
 
-## שלב 2: Netlify (מומלץ — כבר מוגדר בפרויקט)
+## שלב 1: Turso (מסד נתונים קבוע)
 
-1. היכנסו ל-[app.netlify.com](https://app.netlify.com)
-2. **Add new site → Import an existing project**
-3. חברו GitHub → בחרו `trustcompanyil/trustwebdemo`
-4. **Site settings → Environment variables** — הוסיפו:
+1. הירשמו ב-[turso.tech](https://turso.tech) (GitHub)
+2. **Create database** → שם: `trust-production`
+3. מהדשבורד, העתיקו:
+   - **URL** → `TURSO_DATABASE_URL` (מתחיל ב-`libsql://`)
+   - **Token** → `TURSO_AUTH_TOKEN`
 
-| Key | Value |
-|-----|--------|
-| `TURSO_DATABASE_URL` | `libsql://....turso.io` |
-| `TURSO_AUTH_TOKEN` | הטוקן מ-Turso |
-| `DATABASE_URL` | `file:./dev.db` (נדרש ל-Prisma, לא בשימוש בפרודקשן) |
-| `NEXTAUTH_SECRET` | מחרוזת אקראית ארוכה |
-| `NEXTAUTH_URL` | `https://YOUR-SITE.netlify.app` (אחרי הדיפלוי) |
+> בפרודקשן **לא** נוצרים משתמשי דמו. משתמשים אמיתיים נרשמים ב-`/auth/signup`.
 
-5. לחצו **Deploy site**
-6. אחרי הדיפלוי — עדכנו `NEXTAUTH_URL` ל-URL האמיתי ועשו **Redeploy**
+---
 
-**חשבון דמו אחרי דיפלוי:** `yuli@trust.app` / `demo1234`
+## שלב 2: Netlify (מומלץ)
+
+### חיבור
+
+1. [app.netlify.com](https://app.netlify.com) → **Add new site → Import from Git**
+2. GitHub → **trustcompanyil/trustwebdemo**
+3. Build settings (אוטומטי מ-`netlify.toml`):
+   - Build command: `npm run build:production`
+   - Plugin: `@netlify/plugin-nextjs`
+
+### משתני סביבה (חובה)
+
+Site settings → **Environment variables**:
+
+| Key | Value | הערות |
+|-----|--------|--------|
+| `TURSO_DATABASE_URL` | `libsql://xxx.turso.io` | מ-Turso |
+| `TURSO_AUTH_TOKEN` | `eyJ...` | מ-Turso |
+| `NEXTAUTH_SECRET` | מחרוזת אקראית 32+ תווים | [יצירה](https://generate-secret.vercel.app/32) |
+| `NEXTAUTH_URL` | `https://YOUR-SITE.netlify.app` | עדכנו אחרי דיפלוי ראשון |
+| `NODE_ENV` | `production` | Netlify מגדיר לרוב אוטומטית |
+
+`DATABASE_URL` **לא** חובה — הסקריפט בונה אותו מ-Turso אוטומטית.
+
+### דיפלוי
+
+1. **Deploy site**
+2. אחרי שהאתר עלה — העתיקו את ה-URL האמיתי
+3. עדכנו `NEXTAUTH_URL` ל-URL המדויק
+4. **Deploys → Trigger deploy → Clear cache and deploy**
+
+### דומיין משלכם (אופציונלי)
+
+Netlify → **Domain management** → Add custom domain (למשל `trust.co.il`)
+
+עדכנו גם את `NEXTAUTH_URL` לדומיין החדש.
 
 ---
 
 ## שלב 3 (חלופה): Vercel
 
-1. [vercel.com](https://vercel.com) → Import `trustwebdemo`
-2. אותם משתני סביבה כמו למעלה
-3. Deploy
+1. [vercel.com](https://vercel.com) → Import **trustwebdemo**
+2. אותם משתני סביבה
+3. Framework: Next.js (מזוהה אוטומטית)
+4. Deploy
 
 ---
 
-## בדיקה מקומית לפני פרסום
+## אחרי העלייה לאוויר
+
+1. גלשו ל-`/auth/signup` והירשמו כמשתמש ראשון (מנהל/מייסד)
+2. שתפו את הקישור עם משתמשים
+3. משתמשים יכולים: להירשם, להוסיף חברים, לראות המלצות, לחפש אנשי מקצוע
+
+### מה נטען אוטומטית בפרודקשן
+
+- 6 קטגוריות (בריאות, בית, משפט...)
+- קטלוג התחלתי של אנשי מקצוע לדוגמה (ניתן להחליף/להרחיב בהמשך)
+
+### מה **לא** נטען בפרודקשן
+
+- משתמשי דמו עם סיסמה חלשה
+- המלצות וחברויות מזויפות
+
+---
+
+## פיתוח מקומי
 
 ```powershell
 npm install
@@ -57,9 +104,14 @@ npm run db:setup
 npm run dev
 ```
 
+דמו מקומי: `yuli@trust.app` / `demo1234`
+
 ---
 
-## שיתוף עם הבוס
+## פתרון בעיות
 
-שלחו את הקישור מ-Netlify/Vercel, למשל:
-`https://trustwebdemo.netlify.app`
+| בעיה | פתרון |
+|------|--------|
+| התחברות לא עובדת | ודאו ש-`NEXTAUTH_URL` תואם בדיוק ל-URL של האתר |
+| דף ריק / שגיאת DB | בדקו `TURSO_*` ב-Netlify, עשו Redeploy |
+| Build נכשל | בדקו לוגים ב-Netlify → Deploy log |

@@ -34,7 +34,7 @@ export default function Footer() {
         </div>
 
         <p className="mt-6 text-center text-xs text-trust-400">
-          © 2026 Trust — גרסת הדגמה
+          © 2026 Trust — המלצות מאנשים שאתם סומכים עליהם
         </p>
       </div>
     </footer>

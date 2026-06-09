@@ -1,10 +1,8 @@
-# Trust — רשת חברתית להמלצות על אנשי מקצוע
+# Trust
 
-גרסת הדגמה של **Trust** — פלטפורמה חברתית בעברית שמחברת בין חברים להמלצות על אנשי מקצוע בכל תחום.
+רשת חברתית בעברית להמלצות על אנשי מקצוע — מפסיכיאטרים ועד אינסטלטורים. המלצות מאנשים שאתם באמת מכירים.
 
-**הכל self-contained** — מסד נתונים SQLite מקומי, ללא שירותים חיצוניים.
-
-## התחלה מהירה
+## פיתוח מקומי
 
 ```bash
 npm install
@@ -14,51 +12,24 @@ npm run dev
 
 פתחו [http://localhost:3000](http://localhost:3000)
 
-> **Windows SSL:** `$env:NODE_OPTIONS="--use-system-ca"; npm install`
+**חשבון פיתוח:** `yuli@trust.app` / `demo1234`
 
-### חשבון דמו
+## פרסום לאתר חי
 
-| אימייל | סיסמה |
-|--------|--------|
-| yuli@trust.app | demo1234 |
+ראו **[GO-LIVE.md](./GO-LIVE.md)** — מדריך מלא לפריסה קבועה ב-Netlify/Vercel + Turso.
 
-## מה כלול
+**Repo:** [trustcompanyil/trustwebdemo](https://github.com/trustcompanyil/trustwebdemo)
 
-| תכונה | תיאור |
-|--------|--------|
-| **חיפוש** | חיפוש + סינון + מיון |
-| **פיד** | המלצות מחברים |
-| **חברים** | הוספה, בקשות, אישור |
-| **הרשמה/התחברות** | NextAuth + סיסמה |
-| **מסד נתונים** | SQLite (קובץ `prisma/dev.db`) |
+## תכונות
 
-## לוגו
+- הרשמה והתחברות (NextAuth)
+- חיפוש, סינון ומיון אנשי מקצוע
+- פיד המלצות מחברים
+- ניהול חברים ובקשות חברות
+- מסד נתונים SQLite (מקומי) / Turso (פרודקשן)
 
-| קובץ | שימוש |
-|------|--------|
-| `public/logo.svg` | וקטורי — לעריכה ב-Figma/Illustrator |
-| `public/logo.png` | PNG 512×512 — לשיתוף והחלפה |
+## טכנולוגיות
 
-ליצירת PNG מחדש: `npm run logo:export`
-
-## מבנה טכני
-
-- **Next.js 15** — App Router
-- **SQLite + Prisma** — מסד נתונים מקומי
-- **NextAuth** — התחברות עם אימייל וסיסמה
-- **Tailwind CSS** — עיצוב סגול+טורקיז
-
-## פקודות
-
-```bash
-npm run dev        # הפעלת שרת פיתוח
-npm run db:setup   # יצירת DB + נתוני דמו
-npm run db:seed    # איפוס נתוני דמו
-npm run logo:export # יצירת logo.png
-```
-
-## שיתוף עם הבוס
-
-**מהיר:** `npx localtunnel --port 3000`
-
-**קבוע:** פרסמו ב-[Vercel](https://vercel.com) — הוסיפו `DATABASE_URL`, `NEXTAUTH_SECRET`, `NEXTAUTH_URL` ב-Environment Variables.
+- Next.js 15 · TypeScript · Tailwind CSS
+- Prisma · SQLite / Turso
+- NextAuth

@@ -3,6 +3,9 @@ import bcrypt from "bcryptjs";
 
 const prisma = new PrismaClient();
 
+const isProduction = process.env.NODE_ENV === "production";
+const seedDemo = process.env.SEED_DEMO_DATA === "true";
+
 const categories = [
   { id: "health", name: "בריאות", icon: "🩺", description: "רופאים, פסיכיאטרים, פיזיותרפיסטים ועוד" },
   { id: "home", name: "בית ותחזוקה", icon: "🔧", description: "אינסטלטורים, חשמלאים, שיפוצניקים" },
@@ -35,9 +38,7 @@ const demoUsers = [
   { email: "shira@trust.app", fullName: "שירה גולן", password: "demo1234", avatarChar: "ש" },
 ];
 
-async function main() {
-  console.log("Seeding database...");
-
+async function seedCatalog() {
   for (const cat of categories) {
     await prisma.category.upsert({
       where: { id: cat.id },
@@ -46,22 +47,22 @@ async function main() {
     });
   }
 
-  const proRecords = [];
   for (const pro of professionals) {
     const existing = await prisma.professional.findFirst({
       where: { name: pro.name, field: pro.field },
     });
-    if (existing) {
-      proRecords.push(existing);
-    } else {
-      const created = await prisma.professional.create({
+    if (!existing) {
+      await prisma.professional.create({
         data: { ...pro, tags: JSON.stringify(pro.tags) },
       });
-      proRecords.push(created);
     }
   }
+}
 
+async function seedDemoContent() {
+  const proRecords = await prisma.professional.findMany();
   const userRecords = [];
+
   for (const u of demoUsers) {
     const hash = await bcrypt.hash(u.password, 10);
     const user = await prisma.user.upsert({
@@ -88,8 +89,10 @@ async function main() {
   ];
 
   for (const r of recs) {
+    const pro = proRecords[r.proIdx];
+    if (!pro) continue;
     const exists = await prisma.recommendation.findFirst({
-      where: { userId: r.userId, professionalId: proRecords[r.proIdx].id },
+      where: { userId: r.userId, professionalId: pro.id },
     });
     if (!exists) {
       const date = new Date();
@@ -97,7 +100,7 @@ async function main() {
       await prisma.recommendation.create({
         data: {
           userId: r.userId,
-          professionalId: proRecords[r.proIdx].id,
+          professionalId: pro.id,
           comment: r.comment,
           likes: r.likes,
           createdAt: date,
@@ -127,9 +130,23 @@ async function main() {
       create: f,
     });
   }
+}
+
+async function main() {
+  console.log("Seeding database...");
+  await seedCatalog();
+
+  if (isProduction && !seedDemo) {
+    console.log("Production: catalog seeded. Users register at /auth/signup");
+  } else {
+    await seedDemoContent();
+    console.log("Demo users and sample content seeded.");
+    if (!isProduction) {
+      console.log("Local demo login: yuli@trust.app / demo1234");
+    }
+  }
 
   console.log("Seed complete!");
-  console.log("Demo login: yuli@trust.app / demo1234");
 }
 
 main()
