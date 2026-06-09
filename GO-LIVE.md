@@ -46,13 +46,12 @@ Site settings → **Environment variables**:
 
 | Key | Value | הערות |
 |-----|--------|--------|
-| `TURSO_DATABASE_URL` | `libsql://xxx.turso.io` | מ-Turso |
-| `TURSO_AUTH_TOKEN` | `eyJ...` | מ-Turso |
+| `TURSO_DATABASE_URL` | `libsql://xxx.turso.io` | מ-Turso → Connect |
+| `TURSO_AUTH_TOKEN` | `eyJ...` | מ-Turso → Connect → Create token |
 | `NEXTAUTH_SECRET` | מחרוזת אקראית 32+ תווים | [יצירה](https://generate-secret.vercel.app/32) |
 | `NEXTAUTH_URL` | `https://YOUR-SITE.netlify.app` | עדכנו אחרי דיפלוי ראשון |
-| `NODE_ENV` | `production` | Netlify מגדיר לרוב אוטומטית |
 
-`DATABASE_URL` **לא** חובה — הסקריפט בונה אותו מ-Turso אוטומטית.
+> **חשוב:** אל תגדירו `DATABASE_URL` ל-`libsql://` ב-Netlify — זה גורם לשגיאת build. רק `TURSO_DATABASE_URL` + `TURSO_AUTH_TOKEN`.
 
 ### דיפלוי
 

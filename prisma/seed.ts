@@ -1,7 +1,20 @@
 import { PrismaClient } from "@prisma/client";
+import { PrismaLibSQL } from "@prisma/adapter-libsql";
 import bcrypt from "bcryptjs";
 
-const prisma = new PrismaClient();
+function createPrisma() {
+  const tursoUrl = process.env.TURSO_DATABASE_URL;
+  const tursoToken = process.env.TURSO_AUTH_TOKEN;
+
+  if (tursoUrl && tursoToken) {
+    const adapter = new PrismaLibSQL({ url: tursoUrl, authToken: tursoToken });
+    return new PrismaClient({ adapter });
+  }
+
+  return new PrismaClient();
+}
+
+const prisma = createPrisma();
 
 const isProduction = process.env.NODE_ENV === "production";
 const seedDemo = process.env.SEED_DEMO_DATA === "true";
