@@ -25,12 +25,12 @@ export default function AdminNav({ adminName }: { adminName: string }) {
           {t.admin.backToSite}
         </Link>
       </div>
-      <nav className="flex flex-wrap gap-2">
+      <nav className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 scrollbar-none sm:flex-wrap sm:overflow-visible">
         {links.map((link) => (
           <Link
             key={link.href}
             href={link.href}
-            className={`rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
+            className={`shrink-0 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
               pathname === link.href
                 ? "bg-trust-100 text-trust-800"
                 : "text-trust-600 hover:bg-trust-50"

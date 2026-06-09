@@ -12,6 +12,7 @@ export type CityEntry = {
   ru: string;
   fr: string;
   am: string;
+  es: string;
 };
 
 export function city(
@@ -30,5 +31,6 @@ export function city(
     ru: labels.ru ?? labels.en,
     fr: labels.fr ?? labels.en,
     am: labels.am ?? labels.en,
+    es: labels.es ?? labels.en,
   };
 }

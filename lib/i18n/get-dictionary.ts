@@ -6,6 +6,7 @@ import ru from "./translations/ru";
 import fr from "./translations/fr";
 import ar from "./translations/ar";
 import am from "./translations/am";
+import es from "./translations/es";
 
 const dictionaries: Record<Locale, TranslationDict> = {
   he,
@@ -14,6 +15,7 @@ const dictionaries: Record<Locale, TranslationDict> = {
   fr,
   ar,
   am,
+  es,
 };
 
 export function getDictionary(locale: Locale): TranslationDict {

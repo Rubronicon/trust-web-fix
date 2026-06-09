@@ -11,7 +11,7 @@
 | שכבה | שירות | תפקיד |
 |------|--------|--------|
 | קוד | GitHub (`trustcompanyil`) | ניהול גרסאות |
-| אחסון | Netlify או Vercel | האתר החי 24/7 |
+| אחסון | Cloudflare Workers (מומלץ), Netlify או Vercel | האתר החי 24/7 |
 | מסד נתונים | [Turso](https://turso.tech) | משתמשים, חברים, המלצות |
 
 אין תלות ב-Supabase או במחשב שלכם.
@@ -30,7 +30,19 @@
 
 ---
 
-## שלב 2: Netlify (מומלץ)
+## שלב 2: Cloudflare Workers (מומלץ — חינם)
+
+ראו מדריך מלא באנגלית: **[docs/CLOUDFLARE.md](docs/CLOUDFLARE.md)**
+
+1. [dash.cloudflare.com](https://dash.cloudflare.com) → **Workers & Pages → Import from Git**
+2. בחרו **trustwebdemo**
+3. Build command: `npm run build:cloudflare`
+4. Deploy command: `npx wrangler deploy`
+5. משתני סביבה: `TURSO_DATABASE_URL`, `TURSO_AUTH_TOKEN`, `NEXTAUTH_SECRET`, `NEXTAUTH_URL`
+
+---
+
+## שלב 2 (חלופי): Netlify
 
 ### חיבור
 

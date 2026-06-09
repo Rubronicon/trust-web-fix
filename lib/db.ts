@@ -11,18 +11,15 @@ function normalizeTursoUrl(url: string): string {
   return url;
 }
 
-function isHostedPlatform() {
-  return Boolean(process.env.NETLIFY || process.env.VERCEL);
-}
-
 function createPrismaClient(): PrismaClient {
   const tursoUrl = process.env.TURSO_DATABASE_URL;
   const tursoToken = process.env.TURSO_AUTH_TOKEN;
   const isProduction = process.env.NODE_ENV === "production";
+  const sqliteUrl = process.env.DATABASE_URL?.startsWith("file:");
 
-  if (isProduction && isHostedPlatform() && (!tursoUrl || !tursoToken)) {
+  if (isProduction && !tursoUrl && !sqliteUrl) {
     throw new Error(
-      "Missing TURSO_DATABASE_URL or TURSO_AUTH_TOKEN. Add them in Netlify environment variables."
+      "Production database not configured. Set DATABASE_URL (SQLite on VPS) or TURSO_DATABASE_URL + TURSO_AUTH_TOKEN."
     );
   }
 

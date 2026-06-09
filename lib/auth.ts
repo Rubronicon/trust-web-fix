@@ -8,12 +8,9 @@ function getAuthSecret(): string {
   const secret = process.env.NEXTAUTH_SECRET;
   if (secret) return secret;
 
-  if (
-    process.env.NODE_ENV === "production" &&
-    (process.env.NETLIFY || process.env.VERCEL)
-  ) {
+  if (process.env.NODE_ENV === "production") {
     throw new Error(
-      "NEXTAUTH_SECRET is required in production. Add it in Netlify environment variables."
+      "NEXTAUTH_SECRET is required in production. Set it in your hosting environment (.env on VPS, or platform env vars)."
     );
   }
 
@@ -41,6 +38,10 @@ export const authOptions: NextAuthOptions = {
           });
         }
         if (!user) return null;
+
+        if (user.status === "disabled") {
+          throw new Error("accountDisabled");
+        }
 
         const valid = await bcrypt.compare(
           credentials.password,

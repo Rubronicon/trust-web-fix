@@ -8,7 +8,7 @@ export default function Footer() {
   const t = useTranslations();
 
   return (
-    <footer className="border-t border-trust-100 bg-white">
+    <footer className="hidden border-t border-trust-100 bg-white md:block">
       <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
         <div className="flex flex-col items-center gap-5 text-center sm:flex-row sm:justify-between sm:text-start">
           <Link href="/" className="flex items-center" aria-label="Trust">

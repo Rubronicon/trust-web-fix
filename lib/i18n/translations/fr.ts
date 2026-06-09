@@ -207,6 +207,7 @@ const fr: TranslationDict = {
     cannotDemoteSelf: "Vous ne pouvez pas retirer vos propres droits admin",
     requestSubmitted: "Votre suggestion a été envoyée — merci !",
     requestFailed: "Impossible d'envoyer la suggestion",
+    accountDisabled: "Ce compte a été désactivé. Contactez le support si vous pensez qu'il s'agit d'une erreur.",
   },
   professionalRequest: {
     title: "Suggérer un professionnel",
@@ -262,7 +263,7 @@ const fr: TranslationDict = {
     rating: "Note",
     reviewCount: "Nombre de recommandations",
     translations: "Traductions (autres langues)",
-    localeLabels: { en: "Anglais", ru: "Russe", fr: "Français", ar: "Arabe", am: "Amharique" },
+    localeLabels: { en: "Anglais", ru: "Russe", fr: "Français", ar: "Arabe", am: "Amharique", es: "Espagnol" },
     save: "Enregistrer",
     saving: "Enregistrement...",
     cancel: "Annuler",
@@ -278,6 +279,13 @@ const fr: TranslationDict = {
     promoted: "Droits admin accordés",
     demoted: "Droits admin retirés",
     cannotDemoteSelf: "Vous ne pouvez pas retirer vos propres droits",
+    statusActive: "Actif",
+    statusDisabled: "Désactivé",
+    disableAccount: "Désactiver le compte",
+    enableAccount: "Réactiver le compte",
+    accountDisabled: "Compte désactivé",
+    accountEnabled: "Compte réactivé",
+    cannotDisableSelf: "Vous ne pouvez pas désactiver votre propre compte",
   },
 };
 

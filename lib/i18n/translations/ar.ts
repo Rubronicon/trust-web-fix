@@ -208,6 +208,7 @@ const ar: TranslationDict = {
     cannotDemoteSelf: "لا يمكنك إزالة صلاحيات المسؤول عن نفسك",
     requestSubmitted: "تم إرسال اقتراحك — شكراً!",
     requestFailed: "تعذر إرسال الاقتراح",
+    accountDisabled: "تم تعطيل هذا الحساب. تواصل مع الدعم إذا كنت تعتقد أن هذا خطأ.",
   },
   professionalRequest: {
     title: "اقتراح محترف",
@@ -263,7 +264,7 @@ const ar: TranslationDict = {
     rating: "التقييم",
     reviewCount: "عدد التوصيات",
     translations: "الترجمات (لغات أخرى)",
-    localeLabels: { en: "الإنجليزية", ru: "الروسية", fr: "الفرنسية", ar: "العربية", am: "الأمهرية" },
+    localeLabels: { en: "الإنجليزية", ru: "الروسية", fr: "الفرنسية", ar: "العربية", am: "الأمهرية", es: "الإسبانية" },
     save: "حفظ",
     saving: "جارٍ الحفظ...",
     cancel: "إلغاء",
@@ -279,6 +280,13 @@ const ar: TranslationDict = {
     promoted: "تم منح صلاحيات المسؤول",
     demoted: "تم إلغاء صلاحيات المسؤول",
     cannotDemoteSelf: "لا يمكنك إزالة صلاحياتك",
+    statusActive: "نشط",
+    statusDisabled: "معطّل",
+    disableAccount: "تعطيل الحساب",
+    enableAccount: "إعادة تفعيل الحساب",
+    accountDisabled: "تم تعطيل الحساب",
+    accountEnabled: "تم إعادة تفعيل الحساب",
+    cannotDisableSelf: "لا يمكنك تعطيل حسابك",
   },
 };
 

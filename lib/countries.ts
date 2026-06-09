@@ -136,6 +136,7 @@ export const countryConfig: Record<
       fr: "Israël",
       ar: "إسرائيل",
       am: "እስራኤል",
+      es: "Israel",
     },
   },
   US: {
@@ -147,6 +148,7 @@ export const countryConfig: Record<
       fr: "États-Unis",
       ar: "الولايات المتحدة",
       am: "አሜሪካ",
+      es: "Estados Unidos",
     },
   },
   GB: {
@@ -158,6 +160,7 @@ export const countryConfig: Record<
       fr: "Royaume-Uni",
       ar: "المملكة المتحدة",
       am: "እንግሊዝ",
+      es: "Reino Unido",
     },
   },
   FR: {
@@ -169,6 +172,7 @@ export const countryConfig: Record<
       fr: "France",
       ar: "فرنسا",
       am: "ፈረንሳይ",
+      es: "Francia",
     },
   },
   DE: {
@@ -180,6 +184,7 @@ export const countryConfig: Record<
       fr: "Allemagne",
       ar: "ألمانيا",
       am: "ጀርመን",
+      es: "Alemania",
     },
   },
   RU: {
@@ -191,6 +196,7 @@ export const countryConfig: Record<
       fr: "Russie",
       ar: "روسيا",
       am: "ሩሲያ",
+      es: "Rusia",
     },
   },
   ET: {
@@ -202,6 +208,7 @@ export const countryConfig: Record<
       fr: "Éthiopie",
       ar: "إثيوبيا",
       am: "ኢትዮጵያ",
+      es: "Etiopía",
     },
   },
   SA: {
@@ -213,6 +220,7 @@ export const countryConfig: Record<
       fr: "Arabie saoudite",
       ar: "المملكة العربية السعودية",
       am: "ሳዑዲ አረቢያ",
+      es: "Arabia Saudita",
     },
   },
   AE: {
@@ -224,6 +232,7 @@ export const countryConfig: Record<
       fr: "Émirats arabes unis",
       ar: "الإمارات العربية المتحدة",
       am: "የተባበሩት አረብ ኤምሬትስ",
+      es: "Emiratos Árabes Unidos",
     },
   },
   CA: {
@@ -235,6 +244,7 @@ export const countryConfig: Record<
       fr: "Canada",
       ar: "كندا",
       am: "ካናዳ",
+      es: "Canadá",
     },
   },
   AU: {
@@ -246,6 +256,7 @@ export const countryConfig: Record<
       fr: "Australie",
       ar: "أستراليا",
       am: "አውስትራሊያ",
+      es: "Australia",
     },
   },
   NZ: {
@@ -257,6 +268,7 @@ export const countryConfig: Record<
       fr: "Nouvelle-Zélande",
       ar: "نيوزيلندا",
       am: "ኒው ዚላንድ",
+      es: "Nueva Zelanda",
     },
   },
   IT: {
@@ -268,6 +280,7 @@ export const countryConfig: Record<
       fr: "Italie",
       ar: "إيطاليا",
       am: "ጣሊያን",
+      es: "Italia",
     },
   },
   ES: {
@@ -279,6 +292,7 @@ export const countryConfig: Record<
       fr: "Espagne",
       ar: "إسبانيا",
       am: "ስፔን",
+      es: "España",
     },
   },
   PT: {
@@ -290,6 +304,7 @@ export const countryConfig: Record<
       fr: "Portugal",
       ar: "البرتغال",
       am: "ፖርቱጋል",
+      es: "Portugal",
     },
   },
   NL: {
@@ -301,6 +316,7 @@ export const countryConfig: Record<
       fr: "Pays-Bas",
       ar: "هولندا",
       am: "ኔዘርላንድ",
+      es: "Países Bajos",
     },
   },
   BE: {
@@ -312,6 +328,7 @@ export const countryConfig: Record<
       fr: "Belgique",
       ar: "بلجيكا",
       am: "ቤልጄም",
+      es: "Bélgica",
     },
   },
   CH: {
@@ -323,6 +340,7 @@ export const countryConfig: Record<
       fr: "Suisse",
       ar: "سويسرا",
       am: "ስዊዘርላንድ",
+      es: "Suiza",
     },
   },
   AT: {
@@ -334,6 +352,7 @@ export const countryConfig: Record<
       fr: "Autriche",
       ar: "النمسا",
       am: "ኦስትሪያ",
+      es: "Austria",
     },
   },
   PL: {
@@ -345,6 +364,7 @@ export const countryConfig: Record<
       fr: "Pologne",
       ar: "بولندا",
       am: "ፖላንድ",
+      es: "Polonia",
     },
   },
   CZ: {
@@ -356,6 +376,7 @@ export const countryConfig: Record<
       fr: "Tchéquie",
       ar: "التشيك",
       am: "ቼክ ሪፐብሊክ",
+      es: "República Checa",
     },
   },
   HU: {
@@ -367,6 +388,7 @@ export const countryConfig: Record<
       fr: "Hongrie",
       ar: "المجر",
       am: "ሃንጋሪ",
+      es: "Hungría",
     },
   },
   RO: {
@@ -378,6 +400,7 @@ export const countryConfig: Record<
       fr: "Roumanie",
       ar: "رومانيا",
       am: "ሮማኒያ",
+      es: "Rumanía",
     },
   },
   BG: {
@@ -389,6 +412,7 @@ export const countryConfig: Record<
       fr: "Bulgarie",
       ar: "بلغاريا",
       am: "ቡልጋሪያ",
+      es: "Bulgaria",
     },
   },
   GR: {
@@ -400,6 +424,7 @@ export const countryConfig: Record<
       fr: "Grèce",
       ar: "اليونان",
       am: "ግሪክ",
+      es: "Grecia",
     },
   },
   SE: {
@@ -411,6 +436,7 @@ export const countryConfig: Record<
       fr: "Suède",
       ar: "السويد",
       am: "ስዊድን",
+      es: "Suecia",
     },
   },
   NO: {
@@ -422,6 +448,7 @@ export const countryConfig: Record<
       fr: "Norvège",
       ar: "النرويج",
       am: "ኖርዌይ",
+      es: "Noruega",
     },
   },
   DK: {
@@ -433,6 +460,7 @@ export const countryConfig: Record<
       fr: "Danemark",
       ar: "الدنمارك",
       am: "ዴንማርክ",
+      es: "Dinamarca",
     },
   },
   FI: {
@@ -444,6 +472,7 @@ export const countryConfig: Record<
       fr: "Finlande",
       ar: "فنلندا",
       am: "ፊንላንድ",
+      es: "Finlandia",
     },
   },
   IE: {
@@ -455,6 +484,7 @@ export const countryConfig: Record<
       fr: "Irlande",
       ar: "أيرلندا",
       am: "አየርላንድ",
+      es: "Irlanda",
     },
   },
   UA: {
@@ -466,6 +496,7 @@ export const countryConfig: Record<
       fr: "Ukraine",
       ar: "أوكرانيا",
       am: "ዩክሬን",
+      es: "Ucrania",
     },
   },
   TR: {
@@ -477,6 +508,7 @@ export const countryConfig: Record<
       fr: "Turquie",
       ar: "تركيا",
       am: "ቱርክ",
+      es: "Turquía",
     },
   },
   CN: {
@@ -488,6 +520,7 @@ export const countryConfig: Record<
       fr: "Chine",
       ar: "الصين",
       am: "ቻይና",
+      es: "China",
     },
   },
   JP: {
@@ -499,6 +532,7 @@ export const countryConfig: Record<
       fr: "Japon",
       ar: "اليابان",
       am: "ጃፓን",
+      es: "Japón",
     },
   },
   KR: {
@@ -510,6 +544,7 @@ export const countryConfig: Record<
       fr: "Corée du Sud",
       ar: "كوريا الجنوبية",
       am: "ደቡብ ኮሪያ",
+      es: "Corea del Sur",
     },
   },
   IN: {
@@ -521,6 +556,7 @@ export const countryConfig: Record<
       fr: "Inde",
       ar: "الهند",
       am: "ህንድ",
+      es: "India",
     },
   },
   TH: {
@@ -532,6 +568,7 @@ export const countryConfig: Record<
       fr: "Thaïlande",
       ar: "تايلاند",
       am: "ታይላንድ",
+      es: "Tailandia",
     },
   },
   VN: {
@@ -543,6 +580,7 @@ export const countryConfig: Record<
       fr: "Viêt Nam",
       ar: "فيتنام",
       am: "ቬትናም",
+      es: "Vietnam",
     },
   },
   PH: {
@@ -554,6 +592,7 @@ export const countryConfig: Record<
       fr: "Philippines",
       ar: "الفلبين",
       am: "ፊሊፒንስ",
+      es: "Filipinas",
     },
   },
   ID: {
@@ -565,6 +604,7 @@ export const countryConfig: Record<
       fr: "Indonésie",
       ar: "إندونيسيا",
       am: "ኢንዶኔዥያ",
+      es: "Indonesia",
     },
   },
   MY: {
@@ -576,6 +616,7 @@ export const countryConfig: Record<
       fr: "Malaisie",
       ar: "ماليزيا",
       am: "ማሌዥያ",
+      es: "Malasia",
     },
   },
   SG: {
@@ -587,6 +628,7 @@ export const countryConfig: Record<
       fr: "Singapour",
       ar: "سنغافورة",
       am: "ሲንጋፖር",
+      es: "Singapur",
     },
   },
   HK: {
@@ -598,6 +640,7 @@ export const countryConfig: Record<
       fr: "Hong Kong",
       ar: "هونغ كونغ",
       am: "ሆንግ ኮንግ",
+      es: "Hong Kong",
     },
   },
   TW: {
@@ -609,6 +652,7 @@ export const countryConfig: Record<
       fr: "Taïwan",
       ar: "تايوان",
       am: "ታይዋን",
+      es: "Taiwán",
     },
   },
   PK: {
@@ -620,6 +664,7 @@ export const countryConfig: Record<
       fr: "Pakistan",
       ar: "باكستان",
       am: "ፓኪስታን",
+      es: "Pakistán",
     },
   },
   BD: {
@@ -631,6 +676,7 @@ export const countryConfig: Record<
       fr: "Bangladesh",
       ar: "بنغلاديش",
       am: "ባንግላዴሽ",
+      es: "Bangladés",
     },
   },
   LK: {
@@ -642,6 +688,7 @@ export const countryConfig: Record<
       fr: "Sri Lanka",
       ar: "سريلانكا",
       am: "ሲሪላንካ",
+      es: "Sri Lanka",
     },
   },
   KZ: {
@@ -653,6 +700,7 @@ export const countryConfig: Record<
       fr: "Kazakhstan",
       ar: "كازاخستان",
       am: "ካዛክስታን",
+      es: "Kazajistán",
     },
   },
   UZ: {
@@ -664,6 +712,7 @@ export const countryConfig: Record<
       fr: "Ouzbékistan",
       ar: "أوزبكستان",
       am: "ኡዝቤኪስታን",
+      es: "Uzbekistán",
     },
   },
   AZ: {
@@ -675,6 +724,7 @@ export const countryConfig: Record<
       fr: "Azerbaïdjan",
       ar: "أذربيجان",
       am: "አዘርባይጃን",
+      es: "Azerbaiyán",
     },
   },
   GE: {
@@ -686,6 +736,7 @@ export const countryConfig: Record<
       fr: "Géorgie",
       ar: "جورجيا",
       am: "ጆርጂያ",
+      es: "Georgia",
     },
   },
   AM: {
@@ -697,6 +748,7 @@ export const countryConfig: Record<
       fr: "Arménie",
       ar: "أرمينيا",
       am: "አርሜኒያ",
+      es: "Armenia",
     },
   },
   QA: {
@@ -708,6 +760,7 @@ export const countryConfig: Record<
       fr: "Qatar",
       ar: "قطر",
       am: "ቀጠር",
+      es: "Catar",
     },
   },
   KW: {
@@ -719,6 +772,7 @@ export const countryConfig: Record<
       fr: "Koweït",
       ar: "الكويت",
       am: "ኩዌት",
+      es: "Kuwait",
     },
   },
   BH: {
@@ -730,6 +784,7 @@ export const countryConfig: Record<
       fr: "Bahreïn",
       ar: "البحرين",
       am: "ባህሬን",
+      es: "Baréin",
     },
   },
   OM: {
@@ -741,6 +796,7 @@ export const countryConfig: Record<
       fr: "Oman",
       ar: "عُمان",
       am: "ኦማን",
+      es: "Omán",
     },
   },
   JO: {
@@ -752,6 +808,7 @@ export const countryConfig: Record<
       fr: "Jordanie",
       ar: "الأردن",
       am: "ጆርዳን",
+      es: "Jordania",
     },
   },
   LB: {
@@ -763,6 +820,7 @@ export const countryConfig: Record<
       fr: "Liban",
       ar: "لبنان",
       am: "ሊባኖስ",
+      es: "Líbano",
     },
   },
   EG: {
@@ -774,6 +832,7 @@ export const countryConfig: Record<
       fr: "Égypte",
       ar: "مصر",
       am: "ግብጽ",
+      es: "Egipto",
     },
   },
   MA: {
@@ -785,6 +844,7 @@ export const countryConfig: Record<
       fr: "Maroc",
       ar: "المغرب",
       am: "ሞሮኮ",
+      es: "Marruecos",
     },
   },
   TN: {
@@ -796,6 +856,7 @@ export const countryConfig: Record<
       fr: "Tunisie",
       ar: "تونس",
       am: "ቱኒዚያ",
+      es: "Túnez",
     },
   },
   DZ: {
@@ -807,6 +868,7 @@ export const countryConfig: Record<
       fr: "Algérie",
       ar: "الجزائر",
       am: "አልጄሪያ",
+      es: "Argelia",
     },
   },
   NG: {
@@ -818,6 +880,7 @@ export const countryConfig: Record<
       fr: "Nigéria",
       ar: "نيجيريا",
       am: "ናይጄሪያ",
+      es: "Nigeria",
     },
   },
   KE: {
@@ -829,6 +892,7 @@ export const countryConfig: Record<
       fr: "Kenya",
       ar: "كينيا",
       am: "ኬንያ",
+      es: "Kenia",
     },
   },
   ZA: {
@@ -840,6 +904,7 @@ export const countryConfig: Record<
       fr: "Afrique du Sud",
       ar: "جنوب أفريقيا",
       am: "ደቡብ አፍሪካ",
+      es: "Sudáfrica",
     },
   },
   GH: {
@@ -851,6 +916,7 @@ export const countryConfig: Record<
       fr: "Ghana",
       ar: "غانا",
       am: "ጋና",
+      es: "Ghana",
     },
   },
   TZ: {
@@ -862,6 +928,7 @@ export const countryConfig: Record<
       fr: "Tanzanie",
       ar: "تنزانيا",
       am: "ታንዛኒያ",
+      es: "Tanzania",
     },
   },
   UG: {
@@ -873,6 +940,7 @@ export const countryConfig: Record<
       fr: "Ouganda",
       ar: "أوغندا",
       am: "ዩጋንዳ",
+      es: "Uganda",
     },
   },
   RW: {
@@ -884,6 +952,7 @@ export const countryConfig: Record<
       fr: "Rwanda",
       ar: "رواندا",
       am: "ሩዋንዳ",
+      es: "Ruanda",
     },
   },
   SN: {
@@ -895,6 +964,7 @@ export const countryConfig: Record<
       fr: "Sénégal",
       ar: "السنغال",
       am: "ሴኔጋል",
+      es: "Senegal",
     },
   },
   MX: {
@@ -906,6 +976,7 @@ export const countryConfig: Record<
       fr: "Mexique",
       ar: "المكسيك",
       am: "ሜክሲኮ",
+      es: "México",
     },
   },
   BR: {
@@ -917,6 +988,7 @@ export const countryConfig: Record<
       fr: "Brésil",
       ar: "البرازيل",
       am: "ብራዚል",
+      es: "Brasil",
     },
   },
   AR: {
@@ -928,6 +1000,7 @@ export const countryConfig: Record<
       fr: "Argentine",
       ar: "الأرجنتين",
       am: "አርጀንቲና",
+      es: "Argentina",
     },
   },
   CL: {
@@ -939,6 +1012,7 @@ export const countryConfig: Record<
       fr: "Chili",
       ar: "تشيلي",
       am: "ቺሊ",
+      es: "Chile",
     },
   },
   CO: {
@@ -950,6 +1024,7 @@ export const countryConfig: Record<
       fr: "Colombie",
       ar: "كولومبيا",
       am: "ኮሎምቢያ",
+      es: "Colombia",
     },
   },
   PE: {
@@ -961,6 +1036,7 @@ export const countryConfig: Record<
       fr: "Pérou",
       ar: "بيرو",
       am: "ፔሩ",
+      es: "Perú",
     },
   },
   VE: {
@@ -972,6 +1048,7 @@ export const countryConfig: Record<
       fr: "Venezuela",
       ar: "فنزويلا",
       am: "ቬኔዝዌላ",
+      es: "Venezuela",
     },
   },
   EC: {
@@ -983,6 +1060,7 @@ export const countryConfig: Record<
       fr: "Équateur",
       ar: "الإكوادور",
       am: "ኢኳዶር",
+      es: "Ecuador",
     },
   },
   UY: {
@@ -994,6 +1072,7 @@ export const countryConfig: Record<
       fr: "Uruguay",
       ar: "أوروغواي",
       am: "ኡራጓይ",
+      es: "Uruguay",
     },
   },
   CR: {
@@ -1005,6 +1084,7 @@ export const countryConfig: Record<
       fr: "Costa Rica",
       ar: "كوستاريكا",
       am: "ኮስታ ሪካ",
+      es: "Costa Rica",
     },
   },
   PA: {
@@ -1016,6 +1096,7 @@ export const countryConfig: Record<
       fr: "Panama",
       ar: "بنما",
       am: "ፓናማ",
+      es: "Panamá",
     },
   },
   GT: {
@@ -1027,6 +1108,7 @@ export const countryConfig: Record<
       fr: "Guatemala",
       ar: "غواتيمالا",
       am: "ጓቴማላ",
+      es: "Guatemala",
     },
   },
   DO: {
@@ -1038,6 +1120,7 @@ export const countryConfig: Record<
       fr: "République dominicaine",
       ar: "جمهورية الدومينيكان",
       am: "ዶሚኒካን ሪፐብሊክ",
+      es: "República Dominicana",
     },
   },
   PR: {
@@ -1049,6 +1132,7 @@ export const countryConfig: Record<
       fr: "Porto Rico",
       ar: "بورتوريكو",
       am: "ፖርቶ ሪኮ",
+      es: "Puerto Rico",
     },
   },
   HR: {
@@ -1060,6 +1144,7 @@ export const countryConfig: Record<
       fr: "Croatie",
       ar: "كرواتيا",
       am: "ክሮኤሽያ",
+      es: "Croacia",
     },
   },
   RS: {
@@ -1071,6 +1156,7 @@ export const countryConfig: Record<
       fr: "Serbie",
       ar: "صربيا",
       am: "ሰርቢያ",
+      es: "Serbia",
     },
   },
   SI: {
@@ -1082,6 +1168,7 @@ export const countryConfig: Record<
       fr: "Slovénie",
       ar: "سلوفينيا",
       am: "ስሎቬኒያ",
+      es: "Eslovenia",
     },
   },
   SK: {
@@ -1093,6 +1180,7 @@ export const countryConfig: Record<
       fr: "Slovaquie",
       ar: "سلوفاكيا",
       am: "ስሎቫኪያ",
+      es: "Eslovaquia",
     },
   },
   LT: {
@@ -1104,6 +1192,7 @@ export const countryConfig: Record<
       fr: "Lituanie",
       ar: "ليتوانيا",
       am: "ሊቱዌኒያ",
+      es: "Lituania",
     },
   },
   LV: {
@@ -1115,6 +1204,7 @@ export const countryConfig: Record<
       fr: "Lettonie",
       ar: "لاتفيا",
       am: "ላትቪያ",
+      es: "Letonia",
     },
   },
   EE: {
@@ -1126,6 +1216,7 @@ export const countryConfig: Record<
       fr: "Estonie",
       ar: "إستونيا",
       am: "ኤስቶኒያ",
+      es: "Estonia",
     },
   },
   IS: {
@@ -1137,6 +1228,7 @@ export const countryConfig: Record<
       fr: "Islande",
       ar: "آيسلندا",
       am: "አይስላንድ",
+      es: "Islandia",
     },
   },
   LU: {
@@ -1148,6 +1240,7 @@ export const countryConfig: Record<
       fr: "Luxembourg",
       ar: "لوكسمبورغ",
       am: "ሉክሰምበርግ",
+      es: "Luxemburgo",
     },
   },
   MT: {
@@ -1159,6 +1252,7 @@ export const countryConfig: Record<
       fr: "Malte",
       ar: "مالطا",
       am: "ማልታ",
+      es: "Malta",
     },
   },
   CY: {
@@ -1170,6 +1264,7 @@ export const countryConfig: Record<
       fr: "Chypre",
       ar: "قبرص",
       am: "ቆפרስ",
+      es: "Chipre",
     },
   },
   BY: {
@@ -1181,6 +1276,7 @@ export const countryConfig: Record<
       fr: "Biélorussie",
       ar: "بيلاروس",
       am: "ቤላሩስ",
+      es: "Bielorrusia",
     },
   },
   MD: {
@@ -1192,6 +1288,7 @@ export const countryConfig: Record<
       fr: "Moldavie",
       ar: "مولدوفا",
       am: "ሞልዶቫ",
+      es: "Moldavia",
     },
   },
   IR: {
@@ -1203,6 +1300,7 @@ export const countryConfig: Record<
       fr: "Iran",
       ar: "إيران",
       am: "ኢራን",
+      es: "Irán",
     },
   },
   IQ: {
@@ -1214,6 +1312,7 @@ export const countryConfig: Record<
       fr: "Irak",
       ar: "العراق",
       am: "ኢራቅ",
+      es: "Irak",
     },
   },
   PS: {
@@ -1225,6 +1324,7 @@ export const countryConfig: Record<
       fr: "Palestine",
       ar: "فلسطين",
       am: "ፍልስጤም",
+      es: "Palestina",
     },
   },
   CM: {
@@ -1236,6 +1336,7 @@ export const countryConfig: Record<
       fr: "Cameroun",
       ar: "الكاميرون",
       am: "ካሜሩን",
+      es: "Camerún",
     },
   },
   CI: {
@@ -1247,6 +1348,7 @@ export const countryConfig: Record<
       fr: "Côte d\'Ivoire",
       ar: "ساحل العاج",
       am: "አይቮሪ ኮስት",
+      es: "Costa de Marfil",
     },
   },
   AO: {
@@ -1258,6 +1360,7 @@ export const countryConfig: Record<
       fr: "Angola",
       ar: "أنغولا",
       am: "አንጎላ",
+      es: "Angola",
     },
   },
   MZ: {
@@ -1269,6 +1372,7 @@ export const countryConfig: Record<
       fr: "Mozambique",
       ar: "موزمبيق",
       am: "ሞዛምቢክ",
+      es: "Mozambique",
     },
   },
   ZW: {
@@ -1280,6 +1384,7 @@ export const countryConfig: Record<
       fr: "Zimbabwe",
       ar: "زيمبابوي",
       am: "ዚምባብዌ",
+      es: "Zimbabue",
     },
   },
   NA: {
@@ -1291,6 +1396,7 @@ export const countryConfig: Record<
       fr: "Namibie",
       ar: "ناميبيا",
       am: "ናሚቢያ",
+      es: "Namibia",
     },
   },
   BW: {
@@ -1302,6 +1408,7 @@ export const countryConfig: Record<
       fr: "Botswana",
       ar: "بوتسوانا",
       am: "ቦትስዋና",
+      es: "Botsuana",
     },
   },
   PY: {
@@ -1313,6 +1420,7 @@ export const countryConfig: Record<
       fr: "Paraguay",
       ar: "باراغواي",
       am: "ፓራጓይ",
+      es: "Paraguay",
     },
   },
   BO: {
@@ -1324,6 +1432,7 @@ export const countryConfig: Record<
       fr: "Bolivie",
       ar: "بوليفيا",
       am: "ቦሊቪያ",
+      es: "Bolivia",
     },
   },
   CU: {
@@ -1335,6 +1444,7 @@ export const countryConfig: Record<
       fr: "Cuba",
       ar: "كوبا",
       am: "ኩባ",
+      es: "Cuba",
     },
   },
   NP: {
@@ -1346,6 +1456,7 @@ export const countryConfig: Record<
       fr: "Népal",
       ar: "نيبال",
       am: "ኔፓል",
+      es: "Nepal",
     },
   },
   MM: {
@@ -1357,6 +1468,7 @@ export const countryConfig: Record<
       fr: "Myanmar",
       ar: "ميانمار",
       am: "ሚያንማር",
+      es: "Myanmar",
     },
   },
   KH: {
@@ -1368,6 +1480,7 @@ export const countryConfig: Record<
       fr: "Cambodge",
       ar: "كمبوديا",
       am: "ካምቦዲያ",
+      es: "Cambodia",
     },
   },
   LA: {
@@ -1379,6 +1492,7 @@ export const countryConfig: Record<
       fr: "Laos",
       ar: "لاوس",
       am: "ላኦስ",
+      es: "Laos",
     },
   },
   MN: {
@@ -1390,6 +1504,7 @@ export const countryConfig: Record<
       fr: "Mongolie",
       ar: "منغوليا",
       am: "ሞንጎሊያ",
+      es: "Mongolia",
     },
   },
 };

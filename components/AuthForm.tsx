@@ -47,7 +47,11 @@ export default function AuthForm({
         });
 
         if (result?.error) {
-          setError(t.auth.wrongCredentials);
+          setError(
+            result.error === "accountDisabled"
+              ? t.api.accountDisabled
+              : t.auth.wrongCredentials
+          );
           return;
         }
 

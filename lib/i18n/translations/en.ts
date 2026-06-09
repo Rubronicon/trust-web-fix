@@ -206,6 +206,7 @@ const en = {
     cannotDemoteSelf: "You cannot remove your own admin access",
     requestSubmitted: "Your suggestion was submitted — thank you!",
     requestFailed: "Could not submit your suggestion — please try again",
+    accountDisabled: "This account has been disabled. Contact support if you believe this is a mistake.",
   },
   professionalRequest: {
     title: "Suggest a professional",
@@ -235,7 +236,7 @@ const en = {
     professionals: "Professionals",
     professionalsDesc: "Add, edit, or remove professionals on the site",
     users: "Team access",
-    usersDesc: "Grant or revoke admin permissions for coworkers",
+    usersDesc: "Grant or revoke admin access, or disable accounts for inappropriate behavior",
     requests: "Suggestions",
     requestsDesc: "Professionals suggested by users",
     noRequests: "No suggestions yet",
@@ -267,6 +268,7 @@ const en = {
       fr: "French",
       ar: "Arabic",
       am: "Amharic",
+      es: "Spanish",
     },
     save: "Save",
     saving: "Saving...",
@@ -283,6 +285,13 @@ const en = {
     promoted: "Admin access granted",
     demoted: "Admin access removed",
     cannotDemoteSelf: "You cannot remove your own admin access",
+    statusActive: "Active",
+    statusDisabled: "Disabled",
+    disableAccount: "Disable account",
+    enableAccount: "Re-enable account",
+    accountDisabled: "Account disabled",
+    accountEnabled: "Account re-enabled",
+    cannotDisableSelf: "You cannot disable your own account",
   },
 } as const;
 

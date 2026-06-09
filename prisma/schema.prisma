@@ -15,6 +15,7 @@ model User {
   avatarChar            String                @default("?")
   country               String                @default("IL")
   role                  String                @default("user")
+  status                String                @default("active")
   createdAt             DateTime              @default(now())
   recommendations       Recommendation[]
   sentRequests          Friendship[]          @relation("SentRequests")

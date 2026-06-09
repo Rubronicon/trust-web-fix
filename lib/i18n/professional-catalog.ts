@@ -49,6 +49,12 @@ export const PROFESSIONAL_CATALOG: Record<string, ProfessionalI18n> = {
       description: "በጭንቀት እና በድpression ሕክምና ላይ ልዩ ባለሙያ።",
       tags: ["ጭንቀት", "ድpression", "CBT"],
     },
+    es: {
+      name: "Dra. Sarah Cohen",
+      field: "Psiquiatra",
+      description: "Especialista en ansiedad y depresión, enfoque cálido y empático.",
+      tags: ["Ansiedad", "Depresión", "TCC"],
+    },
   },
   "יוסי לוי": {
     he: { name: "יוסי לוי", field: "אינסטלטור", description: "עבודה מדויקת, מחירים הוגנים, זמינות גבוהה.", tags: ["דחוף", "מומלץ", "אמין"] },
@@ -57,6 +63,7 @@ export const PROFESSIONAL_CATALOG: Record<string, ProfessionalI18n> = {
     fr: { name: "Yossi Levi", field: "Plombier", description: "Travail précis, prix équitables, grande disponibilité.", tags: ["Urgent", "Recommandé", "Fiable"] },
     ar: { name: "يوسي ليفي", field: "سباك", description: "عمل دقيق، أسعار عادلة، توفر عالٍ.", tags: ["عاجل", "موصى به", "موثوق"] },
     am: { name: "ዮሲ ሊቪ", field: "ቧንቧ ሰሪ", description: "ትክክለኛ ስራ፣ ፍትሃዊ ዋጋ፣ ከፍተኛ ተገኝነት።", tags: ["አስቸኳይ", "የሚመከር", "አስተማማኝ"] },
+    es: { name: "Yossi Levi", field: "Fontanero", description: "Trabajo preciso, precios justos, alta disponibilidad.", tags: ["Urgente", "Recomendado", "Fiable"] },
   },
   "ד״ר מיכל אברהם": {
     he: { name: "ד״ר מיכל אברהם", field: "רופאת משפחה", description: "מקשיבה, סבלנית, ומסבירה הכל בפשטות.", tags: ["משפחה", "ילדים", "מקצועית"] },
@@ -65,6 +72,7 @@ export const PROFESSIONAL_CATALOG: Record<string, ProfessionalI18n> = {
     fr: { name: "Dr Michal Abraham", field: "Médecin de famille", description: "À l'écoute, patiente, explique tout simplement.", tags: ["Famille", "Enfants", "Professionnelle"] },
     ar: { name: "د. ميخال أبراهام", field: "طبيبة عائلية", description: "منصتة، صبورة، وتشرح كل شيء ببساطة.", tags: ["عائلة", "أطفال", "محترفة"] },
     am: { name: "ዶ/ር ሚካል አብርሃም", field: "የቤተሰብ ዶክተር", description: "ሰምታ፣ ትዕግስታ ያለች፣ ሁሉን በቀላሉ ታስረዳለች።", tags: ["ቤተሰብ", "ልጆች", "ሙያዊ"] },
+    es: { name: "Dra. Michal Abraham", field: "Médica de familia", description: "Atenta, paciente y explica todo con sencillez.", tags: ["Familia", "Niños", "Profesional"] },
   },
   "אבי שמש": {
     he: { name: "אבי שמש", field: "שיפוצניק", description: "שיפוצים קטנים וגדולים, עבודה נקייה ומסודרת.", tags: ["שיפוצים", "נקי", "מדויק"] },
@@ -73,6 +81,7 @@ export const PROFESSIONAL_CATALOG: Record<string, ProfessionalI18n> = {
     fr: { name: "Avi Shemesh", field: "Artisan", description: "Petites et grandes rénovations, travail propre et soigné.", tags: ["Rénovation", "Propre", "Précis"] },
     ar: { name: "أفي شمش", field: "مقاول تجديدات", description: "تجديدات صغيرة وكبيرة، عمل نظيف ومنظم.", tags: ["تجديدات", "نظيف", "دقيق"] },
     am: { name: "አቪ ሸሜሽ", field: "ጥገና ሰሪ", description: "ትናንሽ እና ትልቅ እድሳት፣ ንጹህ ስራ።", tags: ["እድሳት", "ንጹህ", "ትክክለኛ"] },
+    es: { name: "Avi Shemesh", field: "Manitas", description: "Reformas pequeñas y grandes, trabajo limpio y ordenado.", tags: ["Reformas", "Limpio", "Preciso"] },
   },
   "עו״ד רונית ברק": {
     he: { name: "עו״ד רונית ברק", field: "עורכת דין", description: "מתמחה בדיני עבודה ונדל״ן, ייצוג מקצועי ואכפתי.", tags: ["עבודה", "נדל״ן", "מומחית"] },
@@ -81,6 +90,7 @@ export const PROFESSIONAL_CATALOG: Record<string, ProfessionalI18n> = {
     fr: { name: "Me Ronit Barak", field: "Avocate", description: "Droit du travail et immobilier, représentation professionnelle.", tags: ["Travail", "Immobilier", "Experte"] },
     ar: { name: "المحامية رونيت باراك", field: "محامية", description: "متخصصة في قانون العمل والعقارات.", tags: ["عمل", "عقارات", "خبيرة"] },
     am: { name: "አቶ ሮኒት ባራክ", field: "ጠበቃ", description: "በስራ እና በንግድ ንብረት ሕግ ላይ ልዩ ባለሙያ።", tags: ["ስራ", "ንግድ ንብረት", "ባለሙያ"] },
+    es: { name: "Abg. Ronit Barak", field: "Abogada", description: "Especialista en derecho laboral e inmobiliario, representación profesional y cercana.", tags: ["Laboral", "Inmobiliario", "Experta"] },
   },
   "ד״ר אלון פרץ": {
     he: { name: "ד״ר אלון פרץ", field: "פסיכולוג קליני", description: "טיפול קוגניטיבי-התנהגותי לילדים ומבוגרים.", tags: ["CBT", "ילדים", "חרדה"] },
@@ -89,6 +99,7 @@ export const PROFESSIONAL_CATALOG: Record<string, ProfessionalI18n> = {
     fr: { name: "Dr Alon Peretz", field: "Psychologue clinicien", description: "Thérapie cognitivo-comportementale pour enfants et adultes.", tags: ["TCC", "Enfants", "Anxiété"] },
     ar: { name: "د. ألون بيرتس", field: "أخصائي نفسي سريري", description: "علاج معرفي سلوكي للأطفال والبالغين.", tags: ["CBT", "أطفال", "قلق"] },
     am: { name: "ዶ/ር አሎን ፔሬትስ", field: "ክሊኒካል ሳይኮሎጂስት", description: "ለልጆች እና ለጎልማሶች የእውቀት-ባህሪ ሕክምና።", tags: ["CBT", "ልጆች", "ጭንቀት"] },
+    es: { name: "Dr. Alon Peretz", field: "Psicólogo clínico", description: "Terapia cognitivo-conductual para niños y adultos.", tags: ["TCC", "Niños", "Ansiedad"] },
   },
   "מאיה גולן": {
     he: { name: "מאיה גולן", field: "קוסמטיקאית", description: "טיפולי פנים מתקדמים, גישה עדינה ומקצועית.", tags: ["פנים", "אנטי אייג׳ינג", "מומלצת"] },
@@ -97,6 +108,7 @@ export const PROFESSIONAL_CATALOG: Record<string, ProfessionalI18n> = {
     fr: { name: "Maya Golan", field: "Esthéticienne", description: "Soins du visage avancés, approche douce et professionnelle.", tags: ["Visage", "Anti-âge", "Recommandée"] },
     ar: { name: "مايا جولان", field: "أخصائية تجميل", description: "علاجات وجه متقدمة، نهج لطيف ومهني.", tags: ["وجه", "مضاد للشيخوخة", "موصى بها"] },
     am: { name: "ማያ ጎላን", field: "ኮስሜቲሽያን", description: "የላቀ የፊት ሕክምና፣ ርኅሩኅ እና ሙያዊ አቀራረብ።", tags: ["ፊት", "መቆየት", "የሚመከር"] },
+    es: { name: "Maya Golan", field: "Cosmetóloga", description: "Tratamientos faciales avanzados, enfoque suave y profesional.", tags: ["Facial", "Antiedad", "Recomendada"] },
   },
   "רועי דהן": {
     he: { name: "רועי דהן", field: "חשמלאי", description: "עבודות חשמל לבית ולעסק, זמין גם בסופ״ש.", tags: ["דחוף", "מוסמך", "אמין"] },
@@ -105,6 +117,7 @@ export const PROFESSIONAL_CATALOG: Record<string, ProfessionalI18n> = {
     fr: { name: "Roi Dahan", field: "Électricien", description: "Travaux électriques résidentiels et commerciaux.", tags: ["Urgent", "Agréé", "Fiable"] },
     ar: { name: "روئي داهان", field: "كهربائي", description: "أعمال كهربائية للمنزل والأعمال.", tags: ["عاجل", "مرخص", "موثوق"] },
     am: { name: "ሮይ ዳሃን", field: "ኤሌክትሪሻን", description: "ለቤት እና ለንግድ የኤሌክትሪክ ስራ።", tags: ["አስቸኳይ", "የተፈቀደ", "አስተማማኝ"] },
+    es: { name: "Roi Dahan", field: "Electricista", description: "Trabajos eléctricos en hogar y negocio, disponible también los fines de semana.", tags: ["Urgente", "Certificado", "Fiable"] },
   },
   "נעמה שלו": {
     he: { name: "נעמה שלו", field: "מורה לאנגלית", description: "הכנה לבגרות ושיחה יומיומית, סבלנות וחום.", tags: ["בגרות", "שיחה", "מומלצת"] },
@@ -113,6 +126,7 @@ export const PROFESSIONAL_CATALOG: Record<string, ProfessionalI18n> = {
     fr: { name: "Naama Shalev", field: "Professeure d'anglais", description: "Préparation au bagrut et conversation quotidienne.", tags: ["Bagrut", "Conversation", "Recommandée"] },
     ar: { name: "نعمة شاليف", field: "معلمة إنجليزية", description: "تحضير للبجروت ومحادثة يومية.", tags: ["بجروت", "محادثة", "موصى بها"] },
     am: { name: "ናአማ ሻሌቭ", field: "የእንግሊዝኛ መምህር", description: "የባግሩት ዝግጅት እና ዕለታዊ ውይይት።", tags: ["ባግሩት", "ውይይት", "የሚመከር"] },
+    es: { name: "Naama Shalev", field: "Profesora de inglés", description: "Preparación para el bagrut y conversación cotidiana, paciente y cercana.", tags: ["Bagrut", "Conversación", "Recomendada"] },
   },
   "גיל אשכנזי": {
     he: { name: "גיל אשכנזי", field: "טכנאי מחשבים", description: "תיקון מחשבים, התקנות ורשתות — שירות עד הבית.", tags: ["תיקון", "רשתות", "מהיר"] },
@@ -121,6 +135,7 @@ export const PROFESSIONAL_CATALOG: Record<string, ProfessionalI18n> = {
     fr: { name: "Gil Ashkenazi", field: "Technicien informatique", description: "Réparation, installation et réseaux — service à domicile.", tags: ["Réparation", "Réseaux", "Rapide"] },
     ar: { name: "غيل أشكنازي", field: "فني حاسوب", description: "إصلاح حواسيب، تثبيت وشبكات — خدمة حتى المنزل.", tags: ["إصلاح", "شبكات", "سريع"] },
     am: { name: "ጊል አሽከናዚ", field: "ኮምፒዩተር ቴክኒሻን", description: "የኮምፒዩተር ጥገና፣ ጭነት እና ኔትወርክ።", tags: ["ጥገና", "ኔትወርክ", "ፈጣን"] },
+    es: { name: "Gil Ashkenazi", field: "Técnico informático", description: "Reparación de ordenadores, instalaciones y redes — servicio a domicilio.", tags: ["Reparación", "Redes", "Rápido"] },
   },
   "Dr. James Miller": {
     en: { name: "Dr. James Miller", field: "Cardiologist", description: "Heart health specialist with a calm, thorough approach.", tags: ["Heart", "Preventive", "Recommended"] },
@@ -129,6 +144,7 @@ export const PROFESSIONAL_CATALOG: Record<string, ProfessionalI18n> = {
     fr: { name: "Dr James Miller", field: "Cardiologue", description: "Spécialiste de la santé cardiaque.", tags: ["Cœur", "Prévention", "Recommandé"] },
     ar: { name: "د. جيمس ميلر", field: "أخصائي قلب", description: "متخصص في صحة القلب.", tags: ["قلب", "وقائي", "موصى به"] },
     am: { name: "ዶ/ር ጄምስ ሚለር", field: "የልብ ሐኪም", description: "የልብ ጤና ልዩ ባለሙያ።", tags: ["ልብ", "መከላከል", "የሚመከር"] },
+    es: { name: "Dr. James Miller", field: "Cardiólogo", description: "Especialista en salud cardíaca con un enfoque tranquilo y minucioso.", tags: ["Corazón", "Preventivo", "Recomendado"] },
   },
   "Lisa Chen": {
     en: { name: "Lisa Chen", field: "Plumber", description: "Fast response, fair pricing, and spotless work.", tags: ["Urgent", "Reliable", "Licensed"] },
@@ -137,6 +153,7 @@ export const PROFESSIONAL_CATALOG: Record<string, ProfessionalI18n> = {
     fr: { name: "Lisa Chen", field: "Plombière", description: "Réponse rapide, prix équitables, travail impeccable.", tags: ["Urgent", "Fiable", "Agréée"] },
     ar: { name: "ليسا تشين", field: "سباكة", description: "استجابة سريعة، أسعار عادلة وعمل نظيف.", tags: ["عاجل", "موثوقة", "مرخصة"] },
     am: { name: "ሊሳ ቼን", field: "ቧንቧ ሰሪ", description: "ፈጣን ምላሽ፣ ፍትሃዊ ዋጋ፣ ንጹህ ስራ።", tags: ["አስቸኳይ", "አስተማማኝ", "የተፈቀደ"] },
+    es: { name: "Lisa Chen", field: "Fontanera", description: "Respuesta rápida, precios justos y trabajo impecable.", tags: ["Urgente", "Fiable", "Certificada"] },
   },
 };
 

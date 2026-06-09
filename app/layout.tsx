@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Heebo, Noto_Sans_Arabic, Noto_Sans_Ethiopic } from "next/font/google";
 import NavbarWrapper from "@/components/NavbarWrapper";
+import MobileBottomNav from "@/components/MobileBottomNav";
 import Footer from "@/components/Footer";
 import SessionProvider from "@/components/SessionProvider";
 import { LocaleProvider } from "@/components/LocaleProvider";
@@ -29,6 +30,17 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: t.meta.title,
     description: t.meta.description,
+    manifest: "/manifest.json",
+    appleWebApp: {
+      capable: true,
+      statusBarStyle: "default",
+      title: "Trust",
+    },
+    viewport: {
+      width: "device-width",
+      initialScale: 1,
+      viewportFit: "cover",
+    },
   };
 }
 
@@ -53,8 +65,9 @@ export default async function RootLayout({
           <LocaleProvider locale={locale}>
             <div className="flex min-h-screen flex-col">
               <NavbarWrapper />
-              <main className="flex-1">{children}</main>
+              <main className="flex-1 mobile-main-pad md:pb-0">{children}</main>
               <Footer />
+              <MobileBottomNav />
             </div>
           </LocaleProvider>
         </SessionProvider>

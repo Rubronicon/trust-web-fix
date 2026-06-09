@@ -5,6 +5,7 @@
 import { writeFileSync } from "fs";
 import { join, dirname } from "path";
 import { fileURLToPath } from "url";
+import { resolveExonyms, countryEsName } from "./city-exonyms.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -504,6 +505,7 @@ for (const c of countries) {
   countriesTs += `      fr: "${esc(c.fr ?? c.en)}",\n`;
   countriesTs += `      ar: "${esc(c.ar ?? c.en)}",\n`;
   countriesTs += `      am: "${esc(c.am ?? c.en)}",\n`;
+  countriesTs += `      es: "${esc(c.es ?? countryEsName(c.en))}",\n`;
   countriesTs += `    },\n`;
   countriesTs += `  },\n`;
 }
@@ -542,6 +544,7 @@ function city(
     ru: labels.ru ?? labels.en,
     fr: labels.fr ?? labels.en,
     am: labels.am ?? labels.en,
+    es: labels.es ?? labels.en,
   };
 }
 
@@ -555,8 +558,9 @@ const existingPrefixes = new Set([
 for (const [country, slug, name, he] of cityData) {
   const id = `${country.toLowerCase()}-${slug}`;
   const canonical = name;
+  const ex = resolveExonyms(name, he ? { he } : {});
   const heLabel = he ? `, he: "${esc(he)}"` : "";
-  worldTs += `  city("${id}", "${country}", "${esc(canonical)}", { en: "${esc(name)}"${heLabel} }),\n`;
+  worldTs += `  city("${id}", "${country}", "${esc(canonical)}", { en: "${esc(name)}"${heLabel}, ru: "${esc(ex.ru)}", fr: "${esc(ex.fr)}", ar: "${esc(ex.ar)}", am: "${esc(ex.am)}", es: "${esc(ex.es)}" }),\n`;
 }
 
 worldTs += `];\n`;

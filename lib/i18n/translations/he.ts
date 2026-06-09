@@ -208,6 +208,7 @@ const he: TranslationDict = {
     cannotDemoteSelf: "לא ניתן להסיר לעצמך הרשאות מנהל",
     requestSubmitted: "ההצעה נשלחה — תודה!",
     requestFailed: "לא ניתן לשלוח את ההצעה — נסו שוב",
+    accountDisabled: "החשבון הושבת. פנו לתמיכה אם אתם חושבים שזו טעות.",
   },
   professionalRequest: {
     title: "הצעת איש מקצוע",
@@ -237,7 +238,7 @@ const he: TranslationDict = {
     professionals: "אנשי מקצוע",
     professionalsDesc: "הוספה, עריכה והסרה של אנשי מקצוע באתר",
     users: "הרשאות צוות",
-    usersDesc: "מתן או שלילת הרשאות מנהל לעובדים",
+    usersDesc: "מתן או שלילת הרשאות מנהל, או השבתת חשבונות בהתנהגות לא הולמת",
     requests: "הצעות",
     requestsDesc: "אנשי מקצוע שהוצעו על ידי משתמשים",
     noRequests: "אין הצעות עדיין",
@@ -269,6 +270,7 @@ const he: TranslationDict = {
       fr: "צרפתית",
       ar: "ערבית",
       am: "אמהרית",
+      es: "ספרדית",
     },
     save: "שמירה",
     saving: "שומר...",
@@ -285,6 +287,13 @@ const he: TranslationDict = {
     promoted: "הרשאות מנהל ניתנו",
     demoted: "הרשאות מנהל הוסרו",
     cannotDemoteSelf: "לא ניתן להסיר לעצמך הרשאות מנהל",
+    statusActive: "פעיל",
+    statusDisabled: "מושבת",
+    disableAccount: "השבת חשבון",
+    enableAccount: "הפעל מחדש",
+    accountDisabled: "החשבון הושבת",
+    accountEnabled: "החשבון הופעל מחדש",
+    cannotDisableSelf: "לא ניתן להשבית את החשבון שלך",
   },
 };
 

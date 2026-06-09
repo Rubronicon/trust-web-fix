@@ -13,6 +13,7 @@ const commentTranslations: Record<
     fr: "Je suis allée voir le Dr Cohen après une période difficile. Elle m'a écoutée avec patience et m'a aidée à trouver ma voie. Je recommande vivement !",
     ar: "ذهبت إلى د. كوهين بعد فترة صعبة. استمعت لي بصبر وساعدتني في إيجاد طريقي. أنصح بشدة!",
     am: "ከከባድ ጊዜ በኋላ ወደ ዶ/ር ኮሄን ሄድኩ። በትዕግስት አዳድሳኝ እና መንገዴን እንድገኝ ረድተኛለች። በጣም እመክራለሁ!",
+    es: "Fui a la Dra. Cohen después de un período difícil. Me escuchó con paciencia y me ayudó a encontrar mi camino. ¡La recomiendo muchísimo!",
   },
   "דני לוי|יוסי לוי": {
     en: "Yossi arrived within an hour when we had an urgent leak. Excellent work, fair price. Saved his number!",
@@ -20,6 +21,7 @@ const commentTranslations: Record<
     fr: "Yossi est arrivé en une heure lors d'une fuite urgente. Excellent travail, prix équitable. J'ai gardé son numéro !",
     ar: "وصل يوسي خلال ساعة عندما كان لدينا تسرب عاجل. عمل ممتاز، سعر عادل. حفظت رقمه!",
     am: "አስቸኳይ መፍሰስ ሲኖረን ዮሲ በአንድ ሰዓት ውስጥ ደረሰ። ጥሩ ስራ፣ ፍትሃዊ ዋጋ። ቁጥሩን አስቀምጬዋለሁ!",
+    es: "Yossi llegó en una hora cuando tuvimos una fuga urgente. Excelente trabajo, precio justo. ¡Guardé su número!",
   },
   "מיכל אברהם|ד״ר מיכל אברהם": {
     en: "Dr. Abraham is the best doctor I've ever had. Professional, warm, and always available for questions.",
@@ -27,6 +29,7 @@ const commentTranslations: Record<
     fr: "Le Dr Abraham est le meilleur médecin que j'aie jamais eu. Professionnelle, chaleureuse et toujours disponible pour répondre aux questions.",
     ar: "د. أبراهام هي أفضل طبيبة كان لدي. محترفة، دافئة، ودائماً متاحة للأسئلة.",
     am: "ዶ/ር አብርሃም እስካሁን ያገኘሁት ምርጥ ዶክተር ናቸው። ሙያዊ፣ ሞቅ ያለ እና ለጥያቄዎች ሁልጊዜ ተገኝተዋል።",
+    es: "La Dra. Abraham es la mejor médica que he tenido. Profesional, cercana y siempre disponible para preguntas.",
   },
   "עמית שמש|אבי שמש": {
     en: "Avi renovated our kitchen — amazing result! On time, clean, and attentive to small details.",
@@ -34,6 +37,7 @@ const commentTranslations: Record<
     fr: "Avi a rénové notre cuisine — résultat incroyable ! À l'heure, propre et attentif aux détails.",
     ar: "أفي جدد مطبخنا — نتيجة مذهلة! في الوقت المحدد، نظيف، ومنتبه للتفاصيل الصغيرة.",
     am: "አቪ የኩሽናታችንን አደሰ — አስደናቂ ውጤት! በሰዓቱ፣ ንጹህ እና ለትንን ዝርዝሮች ትኩረት የሚሰጥ!",
+    es: "Avi renovó nuestra cocina — ¡resultado increíble! Puntual, limpio y atento a los pequeños detalles.",
   },
   "ליאור ברק|עו״ד רונית ברק": {
     en: "Ronit guided us through buying our apartment. Professional, honest, and saved us from several contract traps.",
@@ -41,6 +45,7 @@ const commentTranslations: Record<
     fr: "Ronit nous a accompagnés pour l'achat de notre appartement. Professionnelle, honnête, et nous a évité plusieurs pièges contractuels.",
     ar: "رونيت رافقتنا في شراء شقتنا. محترفة، صادقة، وأنقذتنا من عدة فخاخ في العقد.",
     am: "ሮኒት አፓርታማችንን በመግዛት ጊዜ መሪነት ሰጠችን። ሙያዊ፣ ታማኝ እና ከብዙ የውል ወጥመዶች አድናችን።",
+    es: "Ronit nos guió en la compra de nuestro apartamento. Profesional, honesta y nos salvó de varias trampas en el contrato.",
   },
 };
 

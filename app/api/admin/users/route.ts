@@ -15,6 +15,7 @@ export async function GET() {
       avatarChar: true,
       country: true,
       role: true,
+      status: true,
       createdAt: true,
     },
   });

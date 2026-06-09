@@ -15,10 +15,10 @@ export default function UserMenu({ user }: { user: Profile | null }) {
   if (!user) {
     return (
       <div className="flex items-center gap-2">
-        <Link href="/auth/login" className="btn-ghost hidden text-sm sm:inline-flex">
+        <Link href="/auth/login" className="btn-ghost text-xs sm:text-sm !px-2 sm:!px-4">
           {t.nav.login}
         </Link>
-        <Link href="/auth/signup" className="btn-primary text-sm !px-4 !py-2">
+        <Link href="/auth/signup" className="btn-primary text-xs sm:text-sm !px-3 !py-2 sm:!px-4">
           {t.nav.signup}
         </Link>
       </div>

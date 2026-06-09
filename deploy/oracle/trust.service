@@ -1,0 +1,18 @@
+[Unit]
+Description=Trust Next.js application
+After=network.target
+
+[Service]
+Type=simple
+User=trust
+Group=trust
+WorkingDirectory=/var/www/trust
+EnvironmentFile=/var/www/trust/.env
+Environment=NODE_ENV=production
+Environment=PORT=3000
+ExecStart=/usr/bin/npm run start
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

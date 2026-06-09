@@ -207,6 +207,7 @@ const ru: TranslationDict = {
     cannotDemoteSelf: "Нельзя снять с себя права администратора",
     requestSubmitted: "Предложение отправлено — спасибо!",
     requestFailed: "Не удалось отправить предложение",
+    accountDisabled: "Этот аккаунт отключён. Свяжитесь с поддержкой, если считаете это ошибкой.",
   },
   professionalRequest: {
     title: "Предложить специалиста",
@@ -262,7 +263,7 @@ const ru: TranslationDict = {
     rating: "Рейтинг",
     reviewCount: "Количество рекомендаций",
     translations: "Переводы (другие языки)",
-    localeLabels: { en: "Английский", ru: "Русский", fr: "Французский", ar: "Арабский", am: "Амхарский" },
+    localeLabels: { en: "Английский", ru: "Русский", fr: "Французский", ar: "Арабский", am: "Амхарский", es: "Испанский" },
     save: "Сохранить",
     saving: "Сохранение...",
     cancel: "Отмена",
@@ -278,6 +279,13 @@ const ru: TranslationDict = {
     promoted: "Права администратора выданы",
     demoted: "Права администратора сняты",
     cannotDemoteSelf: "Нельзя снять с себя права администратора",
+    statusActive: "Активен",
+    statusDisabled: "Отключён",
+    disableAccount: "Отключить аккаунт",
+    enableAccount: "Включить аккаунт",
+    accountDisabled: "Аккаунт отключён",
+    accountEnabled: "Аккаунт включён",
+    cannotDisableSelf: "Нельзя отключить свой аккаунт",
   },
 };
 

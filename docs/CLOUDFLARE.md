@@ -1,0 +1,194 @@
+# Deploy Trust on Cloudflare Workers
+
+Host Trust on Cloudflare’s **free tier** — generous bandwidth, global CDN, and no Netlify credits.
+
+| Service | Cost |
+|---------|------|
+| Cloudflare Workers (free) | $0 — 100k requests/day |
+| Turso database | Free tier |
+| Custom domain on Cloudflare | $0 |
+
+---
+
+## Architecture
+
+```
+Users → Cloudflare Edge → Workers (Next.js via OpenNext) → Turso
+```
+
+Trust uses **Turso** for the database (same as before). Cloudflare only hosts the app.
+
+---
+
+## Part 1 — Prerequisites
+
+1. A [Cloudflare account](https://dash.cloudflare.com/sign-up)
+2. Your code on **GitHub** ([trustcompanyil/trustwebdemo](https://github.com/trustcompanyil/trustwebdemo))
+3. A **Turso** database with `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN`
+4. A random secret for auth:
+
+```bash
+openssl rand -base64 32
+```
+
+---
+
+## Part 2 — Deploy via Cloudflare Dashboard (recommended)
+
+### 1. Create a Worker from Git
+
+1. Go to [dash.cloudflare.com](https://dash.cloudflare.com)
+2. **Workers & Pages → Create → Import a repository**
+3. Connect GitHub and select **trustwebdemo**
+4. Configure build settings:
+
+| Setting | Value |
+|---------|-------|
+| **Framework preset** | None (or Next.js if offered) |
+| **Build command** | `npm run build:cloudflare` |
+| **Deploy command** | `npx wrangler deploy` |
+| **Root directory** | `/` |
+
+> If Cloudflare auto-detects Next.js and sets `npm run build`, change it to `npm run build:cloudflare`.
+
+### 2. Add environment variables
+
+In the project → **Settings → Variables and secrets**, add:
+
+| Variable | Value | Secret? |
+|----------|-------|---------|
+| `TURSO_DATABASE_URL` | `libsql://your-db.turso.io` | No |
+| `TURSO_AUTH_TOKEN` | your Turso token | **Yes** |
+| `NEXTAUTH_SECRET` | output of `openssl rand -base64 32` | **Yes** |
+| `NODE_VERSION` | `20` | No |
+
+Do **not** set `NEXTAUTH_URL` yet — you need the deployed URL first.
+
+### 3. Deploy
+
+Click **Deploy**. The first build may take a few minutes.
+
+### 4. Set NEXTAUTH_URL
+
+After the first successful deploy, copy your Worker URL (e.g. `https://trust.your-subdomain.workers.dev`).
+
+Add another variable:
+
+| Variable | Value |
+|----------|-------|
+| `NEXTAUTH_URL` | `https://trust.your-subdomain.workers.dev` |
+
+Redeploy (push a commit or click **Retry deployment**).
+
+### 5. Verify
+
+Open:
+
+- `https://your-worker-url.workers.dev` — homepage
+- `https://your-worker-url.workers.dev/api/health` — should show env flags as `true`
+
+---
+
+## Part 3 — Custom domain (optional)
+
+1. In your Worker project → **Settings → Domains & routes**
+2. **Add custom domain** → e.g. `trust.yourdomain.com`
+3. If the domain is on Cloudflare DNS, it configures automatically
+4. Update `NEXTAUTH_URL` to `https://trust.yourdomain.com`
+5. Redeploy
+
+---
+
+## Part 4 — Deploy from your computer (CLI)
+
+```bash
+# One-time login
+npx wrangler login
+
+# Copy local env for preview (optional)
+cp .dev.vars.example .dev.vars
+# Edit .dev.vars with your Turso + auth values
+
+# Preview locally in Workers runtime
+npm run preview:cloudflare
+
+# Deploy to Cloudflare
+npm run deploy:cloudflare
+```
+
+Set production secrets via Wrangler (instead of dashboard):
+
+```bash
+npx wrangler secret put TURSO_AUTH_TOKEN
+npx wrangler secret put NEXTAUTH_SECRET
+```
+
+Plain vars can go in `wrangler.jsonc` under `"vars"` or in the dashboard.
+
+---
+
+## Environment variables reference
+
+| Variable | Required | Notes |
+|----------|----------|-------|
+| `TURSO_DATABASE_URL` | Yes | `libsql://...` from Turso dashboard |
+| `TURSO_AUTH_TOKEN` | Yes | Turso auth token |
+| `NEXTAUTH_SECRET` | Yes | Long random string |
+| `NEXTAUTH_URL` | Yes | Exact public URL (with `https://`) |
+| `SEED_DEMO_DATA` | No | Set `true` once to seed demo users |
+
+---
+
+## Demo logins (if seeded)
+
+- User: `yuli@trust.app` / `demo1234`
+- Admin: `trsutadmin` / `admin`
+
+---
+
+## Troubleshooting
+
+### Build fails — worker too large
+
+The free plan limits Workers to ~3 MiB gzipped. If the build exceeds this:
+
+1. Check build logs for bundle size
+2. Consider Cloudflare Workers Paid ($5/mo) for a 10 MiB limit
+3. Or trim heavy dependencies
+
+### Login doesn’t work
+
+- `NEXTAUTH_URL` must match the URL in the browser exactly
+- `NEXTAUTH_SECRET` must be set in Cloudflare variables (as a secret)
+- Redeploy after changing env vars
+
+### Database errors
+
+- Confirm Turso credentials in Cloudflare env vars
+- Run schema sync locally: `npm run db:sync-turso`
+
+### `process.env` empty at runtime
+
+`wrangler.jsonc` uses `compatibility_date: "2025-04-01"` so `process.env` is populated from Cloudflare bindings. Don’t use an earlier date.
+
+---
+
+## Updating the site
+
+Push to `main` on GitHub — Cloudflare rebuilds automatically.
+
+Or from CLI:
+
+```bash
+npm run deploy:cloudflare
+```
+
+---
+
+## Scripts
+
+| Command | Purpose |
+|---------|---------|
+| `npm run build:cloudflare` | Turso sync + OpenNext build (CI) |
+| `npm run preview:cloudflare` | Local preview in Workers runtime |
+| `npm run deploy:cloudflare` | Build + deploy to Cloudflare |

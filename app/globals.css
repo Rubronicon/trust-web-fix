@@ -7,10 +7,43 @@
     scroll-behavior: smooth;
   }
 
+  :root {
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
   body {
     @apply bg-surface text-trust-950 antialiased;
     background-image: linear-gradient(180deg, #faf9fc 0%, #ffffff 40%, #f8fafb 100%);
     background-attachment: fixed;
+    padding-bottom: calc(var(--safe-bottom) + 4rem);
+  }
+
+  @media (min-width: 768px) {
+    body {
+      padding-bottom: 0;
+    }
+  }
+
+  .safe-top {
+    padding-top: var(--safe-top);
+  }
+
+  .safe-bottom {
+    padding-bottom: var(--safe-bottom);
+  }
+
+  .mobile-main-pad {
+    padding-bottom: calc(var(--safe-bottom) + 1rem);
+  }
+
+  .scrollbar-none {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
   }
 
   html.locale-ar body {

@@ -2,9 +2,9 @@ import type { CountryCode } from "@/lib/countries";
 import type { SearchCountry } from "@/lib/types";
 import { getCityLabel } from "./cities/labels";
 import { CITIES, type CityEntry } from "./city-data";
-import type { Locale } from "./types";
+import { LOCALES, type Locale } from "./types";
 
-const ALL_LOCALES: Locale[] = ["he", "en", "ru", "fr", "ar", "am"];
+const ALL_LOCALES: Locale[] = [...LOCALES];
 
 const labelToCity = new Map<string, CityEntry>();
 for (const city of CITIES) {
@@ -12,7 +12,7 @@ for (const city of CITIES) {
   for (const locale of ALL_LOCALES) {
     labelToCity.set(getCityLabel(city, locale), city);
   }
-  for (const label of [city.he, city.en, city.ar, city.ru, city.fr, city.am]) {
+  for (const label of [city.he, city.en, city.ar, city.ru, city.fr, city.am, city.es]) {
     labelToCity.set(label, city);
   }
 }

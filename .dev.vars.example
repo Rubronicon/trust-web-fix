@@ -1,0 +1,6 @@
+# Local Cloudflare Workers preview — copy to .dev.vars (not committed)
+NEXTJS_ENV=development
+TURSO_DATABASE_URL=libsql://your-db.turso.io
+TURSO_AUTH_TOKEN=your-turso-token
+NEXTAUTH_SECRET=local-dev-secret-change-me
+NEXTAUTH_URL=http://localhost:8787

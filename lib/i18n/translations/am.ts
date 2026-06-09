@@ -208,6 +208,7 @@ const am: TranslationDict = {
     cannotDemoteSelf: "የራስዎን አስተዳዳይ ፍቃድ ማስወገድ አይችሉም",
     requestSubmitted: "ጥያቄዎ ተልኳል — እናመሰግናለን!",
     requestFailed: "ጥያቄ ማስረከብ አልተሳካም",
+    accountDisabled: "ይህ መለያ ተሰናክሏል። ስህተት ከሆነ ድጋፍን ያግኙ።",
   },
   professionalRequest: {
     title: "ሙያድር አቀርብ",
@@ -263,7 +264,7 @@ const am: TranslationDict = {
     rating: "ደረጃ",
     reviewCount: "የምክሮች ብዛት",
     translations: "ትርጉሞች (ሌሎች ቋንቋዎች)",
-    localeLabels: { en: "እንግሊዝኛ", ru: "ራሽያ", fr: "ፈረንሳይኛ", ar: "ዓረብኛ", am: "አማርኛ" },
+    localeLabels: { en: "እንግሊዝኛ", ru: "ራሽያ", fr: "ፈረንሳይኛ", ar: "ዓረብኛ", am: "አማርኛ", es: "ስፓንሽ" },
     save: "አስቀምጥ",
     saving: "በማስቀመጥ ላይ...",
     cancel: "ሰርዝ",
@@ -279,6 +280,13 @@ const am: TranslationDict = {
     promoted: "አስተዳደር ፍቃድ ተሰጠ",
     demoted: "አስተዳደር ፍቃድ ተሰረዘ",
     cannotDemoteSelf: "የራስዎን አስተዳደር ፍቃድ ማስወገድ አይችሉም",
+    statusActive: "ንቁ",
+    statusDisabled: "ተሰናክሏል",
+    disableAccount: "መለያ አሰናክል",
+    enableAccount: "መለያ እንደገና አንቃ",
+    accountDisabled: "መለያ ተሰናክሏል",
+    accountEnabled: "መለያ እንደገና ነቅቷል",
+    cannotDisableSelf: "የራስዎን መለያ ማሰናከል አይችሉም",
   },
 };
 
