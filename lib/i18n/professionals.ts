@@ -51,7 +51,7 @@ export function localizeProfessional(
     name: block.name,
     field: block.field,
     description: block.description,
-    tags: block.tags,
+    tags: block.tags ?? professional.tags,
     address: block.address ?? professional.address,
     location: localizeLocation(professional.location, locale),
   };

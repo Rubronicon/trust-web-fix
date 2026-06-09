@@ -7,6 +7,7 @@ import { localizeRecommendation } from "@/lib/i18n/recommendation-content";
 import { getLocale } from "@/lib/i18n/server";
 import { localizeProfessional } from "@/lib/i18n/professionals";
 import { mapProfessional } from "@/lib/map-professional";
+import { toPublicProfessional } from "@/lib/public-professional";
 import type {
   Category,
   Friendship,
@@ -133,7 +134,11 @@ export async function getRecommendations(): Promise<Recommendation[]> {
       likes: r.likes,
       isFriend: true,
     };
-    return localizeRecommendation(recommendation, locale, hebrewProName);
+    const localized = localizeRecommendation(recommendation, locale, hebrewProName);
+    return {
+      ...localized,
+      professional: toPublicProfessional(localized.professional),
+    };
   });
 }
 

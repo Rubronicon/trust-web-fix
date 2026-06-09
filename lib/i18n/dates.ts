@@ -1,9 +1,18 @@
 import type { TranslationDict } from "./get-dictionary";
 
-export function formatRelativeDate(date: Date, t: TranslationDict): string {
+export type DateLike = Date | string | number;
+
+export function toDate(value: DateLike): Date {
+  if (value instanceof Date) return value;
+  const parsed = new Date(value);
+  return Number.isNaN(parsed.getTime()) ? new Date() : parsed;
+}
+
+export function formatRelativeDate(date: DateLike, t: TranslationDict): string {
+  const d = toDate(date);
   const now = new Date();
   const diffDays = Math.floor(
-    (now.getTime() - date.getTime()) / (1000 * 60 * 60 * 24)
+    (now.getTime() - d.getTime()) / (1000 * 60 * 60 * 24)
   );
 
   if (diffDays === 0) return t.dates.today;

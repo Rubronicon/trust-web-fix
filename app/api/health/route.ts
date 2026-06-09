@@ -16,6 +16,11 @@ export async function GET() {
 
   try {
     await prisma.category.count();
+    await prisma.professional.findMany({ take: 1 });
+    await prisma.recommendation.findMany({
+      include: { user: true, professional: true },
+      take: 1,
+    });
     checks.database = "ok";
     return NextResponse.json({ status: "healthy", checks });
   } catch (err) {
