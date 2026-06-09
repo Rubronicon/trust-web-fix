@@ -1,39 +1,11 @@
-import type { CountryCode } from "@/lib/countries";
-import type { Locale } from "./types";
+import { city } from "./cities/helpers";
+import { WORLD_CITIES } from "./cities/world";
 
-export type CityEntry = {
-  id: string;
-  country: CountryCode;
-  /** Value stored in the database for this city */
-  canonical: string;
-  he: string;
-  en: string;
-  ar: string;
-  ru: string;
-  fr: string;
-  am: string;
-};
+export type { CityEntry } from "./cities/helpers";
+export { city } from "./cities/helpers";
 
-function city(
-  id: string,
-  country: CountryCode,
-  canonical: string,
-  labels: { en: string } & Partial<Record<Locale, string>>
-): CityEntry {
-  return {
-    id,
-    country,
-    canonical,
-    he: labels.he ?? labels.en,
-    en: labels.en,
-    ar: labels.ar ?? labels.en,
-    ru: labels.ru ?? labels.en,
-    fr: labels.fr ?? labels.en,
-    am: labels.am ?? labels.en,
-  };
-}
-
-export const CITIES: CityEntry[] = [
+/** Core cities with richer locale labels (seed data, Israel, etc.) */
+const CORE_CITIES = [
   // Israel
   city("il-tel-aviv", "IL", "תל אביב", { he: "תל אביב", en: "Tel Aviv", ar: "تل أبيب", ru: "Тель-Авив" }),
   city("il-jerusalem", "IL", "ירושלים", { he: "ירושלים", en: "Jerusalem", ar: "القدس", ru: "Иерусалим" }),
@@ -212,4 +184,11 @@ export const CITIES: CityEntry[] = [
   city("ca-victoria", "CA", "Victoria", { en: "Victoria" }),
   city("ca-mississauga", "CA", "Mississauga", { en: "Mississauga" }),
   city("ca-hamilton", "CA", "Hamilton", { en: "Hamilton" }),
+];
+
+const coreIds = new Set(CORE_CITIES.map((c) => c.id));
+
+export const CITIES = [
+  ...CORE_CITIES,
+  ...WORLD_CITIES.filter((c) => !coreIds.has(c.id)),
 ];

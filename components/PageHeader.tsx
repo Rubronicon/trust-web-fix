@@ -8,9 +8,9 @@ export default function PageHeader({
   subtitle: string;
 }) {
   return (
-    <div className="mb-8 animate-fade-in">
-      <h1 className="mb-2 text-2xl font-bold text-trust-900">{title}</h1>
-      <p className="text-trust-600">{subtitle}</p>
+    <div className="mb-8">
+      <h1 className="section-title mb-2">{title}</h1>
+      <p className="section-subtitle">{subtitle}</p>
     </div>
   );
 }

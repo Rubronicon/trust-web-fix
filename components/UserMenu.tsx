@@ -15,7 +15,7 @@ export default function UserMenu({ user }: { user: Profile | null }) {
   if (!user) {
     return (
       <div className="flex items-center gap-2">
-        <Link href="/auth/login" className="btn-secondary hidden text-sm sm:inline-flex !px-4 !py-2">
+        <Link href="/auth/login" className="btn-ghost hidden text-sm sm:inline-flex">
           {t.nav.login}
         </Link>
         <Link href="/auth/signup" className="btn-primary text-sm !px-4 !py-2">
@@ -26,7 +26,7 @@ export default function UserMenu({ user }: { user: Profile | null }) {
   }
 
   return (
-    <div className="flex items-center gap-3">
+    <div className="flex items-center gap-2">
       {user.role === "admin" && (
         <Link
           href="/admin"
@@ -39,16 +39,16 @@ export default function UserMenu({ user }: { user: Profile | null }) {
         href="/profile"
         className="flex items-center gap-2 rounded-lg px-2 py-1 hover:bg-trust-50 transition-colors"
       >
-        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-trust-300 to-calm-300 text-sm font-bold text-trust-800">
+        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-trust-100 text-sm font-semibold text-trust-700">
           {user.avatarChar}
         </span>
-        <span className="hidden text-sm font-medium text-trust-700 sm:block">
+        <span className="hidden text-sm font-medium text-trust-700 sm:block max-w-[8rem] truncate">
           {user.fullName}
         </span>
       </Link>
       <button
         onClick={handleLogout}
-        className="text-xs text-trust-500 hover:text-trust-700 transition-colors"
+        className="btn-ghost !px-2 !py-1.5 text-xs"
       >
         {t.nav.logout}
       </button>

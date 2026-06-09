@@ -89,7 +89,7 @@ export default function AuthForm({
 
   return (
     <div className="card animate-fade-in max-w-md mx-auto">
-      <h1 className="mb-2 text-2xl font-bold text-trust-900 text-center">
+      <h1 className="mb-2 text-2xl font-semibold tracking-tight text-trust-900 text-center">
         {isLogin ? t.auth.loginTitle : t.auth.signupTitle}
       </h1>
       <p className="mb-6 text-sm text-trust-500 text-center">
@@ -106,15 +106,13 @@ export default function AuthForm({
         {!isLogin && (
           <>
             <div>
-              <label className="mb-1 block text-sm font-medium text-trust-700">
-                {t.auth.fullName}
-              </label>
+              <label className="label">{t.auth.fullName}</label>
               <input
                 type="text"
                 required
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
-                className="w-full rounded-xl border border-trust-200 px-4 py-2.5 text-sm focus:border-calm-400 focus:outline-none focus:ring-2 focus:ring-calm-200"
+                className="input"
                 placeholder={t.auth.fullNamePlaceholder}
               />
             </div>
@@ -128,31 +126,27 @@ export default function AuthForm({
         )}
 
         <div>
-          <label className="mb-1 block text-sm font-medium text-trust-700">
-            {t.auth.email}
-          </label>
+          <label className="label">{t.auth.email}</label>
           <input
             type="email"
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="w-full rounded-xl border border-trust-200 px-4 py-2.5 text-sm focus:border-calm-400 focus:outline-none focus:ring-2 focus:ring-calm-200"
+            className="input"
             placeholder={t.auth.emailPlaceholder}
             dir="ltr"
           />
         </div>
 
         <div>
-          <label className="mb-1 block text-sm font-medium text-trust-700">
-            {t.auth.password}
-          </label>
+          <label className="label">{t.auth.password}</label>
           <input
             type="password"
             required
             minLength={6}
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="w-full rounded-xl border border-trust-200 px-4 py-2.5 text-sm focus:border-calm-400 focus:outline-none focus:ring-2 focus:ring-calm-200"
+            className="input"
             placeholder={t.auth.passwordPlaceholder}
             dir="ltr"
           />

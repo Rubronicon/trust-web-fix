@@ -63,18 +63,14 @@ export default function CountrySelector({
   return (
     <div className={className}>
       {!compact && (
-        <label className="mb-1 block text-xs font-medium text-trust-500">
-          {t.country.label}
-        </label>
+        <label className="label">{t.country.label}</label>
       )}
       <select
         value={value}
         onChange={(e) => handleChange(e.target.value)}
         aria-label={t.country.select}
         required={required}
-        className={`w-full rounded-lg border border-trust-200 bg-white text-trust-800 focus:border-calm-400 focus:outline-none focus:ring-2 focus:ring-calm-200 ${
-          compact ? "px-2.5 py-1.5 text-xs" : "px-3 py-2 text-sm"
-        }`}
+        className={`select ${compact ? "!px-2.5 !py-1.5 text-xs" : ""}`}
       >
         {!value && required && (
           <option value="" disabled>

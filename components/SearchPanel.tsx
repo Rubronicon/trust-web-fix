@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import CountrySelector from "@/components/CountrySelector";
 import ProfessionalCard from "@/components/ProfessionalCard";
+import { SearchIcon } from "@/components/icons";
 import { useLocale, useTranslations } from "@/components/LocaleProvider";
 import type { SearchCountry } from "@/lib/types";
 import { getLocalizedCategory } from "@/lib/i18n/categories";
@@ -82,7 +83,7 @@ export default function SearchPanel({
   }
 
   return (
-    <div className="animate-fade-in">
+    <div>
       <div className="card mb-6 space-y-4">
         <CountrySelector
           value={filters.country}
@@ -98,27 +99,27 @@ export default function SearchPanel({
             placeholder={t.search.placeholder}
             value={filters.query}
             onChange={(e) => setFilters({ ...filters, query: e.target.value })}
-            className="w-full rounded-xl border border-trust-200 bg-trust-50/50 py-3 ps-4 pe-10 text-sm text-trust-900 placeholder:text-trust-400 focus:border-calm-400 focus:outline-none focus:ring-2 focus:ring-calm-200 transition-all"
+            className="input py-3 ps-4 pe-10"
           />
-          <span className="absolute end-3 top-1/2 -translate-y-1/2 text-trust-400">🔍</span>
+          <span className="pointer-events-none absolute end-3.5 top-1/2 -translate-y-1/2 text-trust-400">
+            <SearchIcon />
+          </span>
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
           <div>
-            <label className="mb-1 block text-xs font-medium text-trust-500">
-              {t.search.category}
-            </label>
+            <label className="label">{t.search.category}</label>
             <select
               value={filters.categoryId}
               onChange={(e) => setFilters({ ...filters, categoryId: e.target.value })}
-              className="w-full rounded-lg border border-trust-200 bg-white px-3 py-2 text-sm text-trust-800 focus:border-calm-400 focus:outline-none focus:ring-2 focus:ring-calm-200"
+              className="select"
             >
               <option value="all">{t.search.allCategories}</option>
               {categories.map((c) => {
                 const loc = getLocalizedCategory(t, c.id, c);
                 return (
                   <option key={c.id} value={c.id}>
-                    {c.icon} {loc.name}
+                    {loc.name}
                   </option>
                 );
               })}
@@ -126,13 +127,11 @@ export default function SearchPanel({
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-medium text-trust-500">
-              {t.search.location}
-            </label>
+            <label className="label">{t.search.location}</label>
             <select
               value={filters.location}
               onChange={(e) => setFilters({ ...filters, location: e.target.value })}
-              className="w-full rounded-lg border border-trust-200 bg-white px-3 py-2 text-sm text-trust-800 focus:border-calm-400 focus:outline-none focus:ring-2 focus:ring-calm-200"
+              className="select"
             >
               {locations.map((loc) => (
                 <option key={loc} value={loc}>{loc}</option>
@@ -141,13 +140,11 @@ export default function SearchPanel({
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-medium text-trust-500">
-              {t.search.minRating}
-            </label>
+            <label className="label">{t.search.minRating}</label>
             <select
               value={filters.minRating}
               onChange={(e) => setFilters({ ...filters, minRating: Number(e.target.value) })}
-              className="w-full rounded-lg border border-trust-200 bg-white px-3 py-2 text-sm text-trust-800 focus:border-calm-400 focus:outline-none focus:ring-2 focus:ring-calm-200"
+              className="select"
             >
               <option value={0}>{t.search.allRatings}</option>
               <option value={4}>{t.search.stars4}</option>
@@ -157,15 +154,13 @@ export default function SearchPanel({
           </div>
 
           <div className="sm:col-span-2 lg:col-span-1 xl:col-span-2">
-            <label className="mb-1 block text-xs font-medium text-trust-500">
-              {t.search.sort}
-            </label>
+            <label className="label">{t.search.sort}</label>
             <select
               value={filters.sort}
               onChange={(e) =>
                 setFilters({ ...filters, sort: e.target.value as SearchFilters["sort"] })
               }
-              className="w-full rounded-lg border border-trust-200 bg-white px-3 py-2 text-sm text-trust-800 focus:border-calm-400 focus:outline-none focus:ring-2 focus:ring-calm-200"
+              className="select"
             >
               {sortOptions.map((opt) => (
                 <option key={opt.value} value={opt.value}>{opt.label}</option>
@@ -181,7 +176,7 @@ export default function SearchPanel({
           filters.country !== selectedCountry) && (
           <button
             onClick={() => setFilters(defaultFilters)}
-            className="text-sm text-calm-600 hover:text-calm-700 transition-colors"
+            className="text-sm font-medium text-calm-600 hover:text-calm-700 transition-colors"
           >
             {t.search.clearFilters}
           </button>
@@ -193,17 +188,17 @@ export default function SearchPanel({
       </p>
 
       {results.length === 0 ? (
-        <div className="card animate-fade-in text-center py-12">
-          <p className="text-4xl mb-3">🔍</p>
+        <div className="card text-center py-14">
+          <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-trust-50 text-trust-400">
+            <SearchIcon className="h-5 w-5" />
+          </div>
           <p className="font-medium text-trust-700">{t.search.noResults}</p>
           <p className="text-sm text-trust-500 mt-1">{t.search.noResultsHint}</p>
         </div>
       ) : (
         <div className="grid gap-4 sm:grid-cols-2 stagger-children">
           {results.map((pro) => (
-            <div key={pro.id} className="animate-slide-up">
-              <ProfessionalCard professional={pro} />
-            </div>
+            <ProfessionalCard key={pro.id} professional={pro} />
           ))}
         </div>
       )}

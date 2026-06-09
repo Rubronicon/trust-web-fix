@@ -8,34 +8,28 @@ export default function Hero() {
   const t = useTranslations();
 
   return (
-    <section className="relative overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-bl from-trust-100 via-calm-50/50 to-warm-50/30" />
-      <div className="absolute -left-32 top-0 h-96 w-96 rounded-full bg-trust-300/30 blur-3xl animate-pulse-soft" />
-      <div className="absolute -right-32 bottom-0 h-80 w-80 rounded-full bg-calm-300/25 blur-3xl animate-pulse-soft" />
-
-      <div className="relative mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28">
+    <section className="relative border-b border-trust-100 bg-gradient-to-b from-trust-50/80 to-white">
+      <div className="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
         <div className="mx-auto max-w-2xl text-center">
-          <div className="mb-8 flex justify-center animate-fade-in">
-            <Logo height={56} className="sm:h-16" priority />
+          <div className="mb-6 flex justify-center">
+            <Logo height={52} className="sm:h-14" priority />
           </div>
 
-          <div className="mb-6 inline-flex items-center rounded-full border border-calm-200 bg-white/70 px-4 py-1.5 text-sm text-trust-600 backdrop-blur-sm animate-fade-in">
-            <span>{t.hero.badge}</span>
+          <div className="mb-5 inline-flex items-center rounded-full border border-trust-200 bg-white px-4 py-1.5 text-sm text-trust-600">
+            {t.hero.badge}
           </div>
 
-          <h1 className="mb-6 text-4xl font-bold leading-tight text-trust-900 sm:text-5xl animate-slide-up">
+          <h1 className="mb-5 text-4xl font-semibold leading-tight tracking-tight text-trust-900 sm:text-5xl">
             {t.hero.title}
             <br />
-            <span className="bg-gradient-to-l from-trust-600 via-calm-500 to-trust-700 bg-clip-text text-transparent">
-              {t.hero.titleHighlight}
-            </span>
+            <span className="text-trust-700">{t.hero.titleHighlight}</span>
           </h1>
 
-          <p className="mb-10 text-lg leading-relaxed text-trust-600 animate-slide-up" style={{ animationDelay: "0.1s" }}>
+          <p className="mb-8 text-lg leading-relaxed text-trust-500">
             {t.hero.subtitle}
           </p>
 
-          <div className="flex flex-col items-center justify-center gap-3 sm:flex-row animate-slide-up" style={{ animationDelay: "0.2s" }}>
+          <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Link href="/search" className="btn-primary w-full sm:w-auto">
               {t.hero.searchBtn}
             </Link>
@@ -45,15 +39,15 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="mx-auto mt-16 grid max-w-3xl grid-cols-3 gap-6 text-center stagger-children">
+        <div className="mx-auto mt-14 grid max-w-3xl grid-cols-3 gap-4 text-center sm:gap-6">
           {[
-            { value: "500+", label: t.hero.statRecommendations, color: "text-trust-700" },
-            { value: "12", label: t.hero.statCategories, color: "text-calm-600" },
-            { value: "100%", label: t.hero.statFriends, color: "text-warm-500" },
+            { value: "500+", label: t.hero.statRecommendations },
+            { value: "12", label: t.hero.statCategories },
+            { value: "100%", label: t.hero.statFriends },
           ].map((stat) => (
-            <div key={stat.label} className="card !p-4">
-              <div className={`text-2xl font-bold ${stat.color}`}>{stat.value}</div>
-              <div className="text-sm text-trust-500">{stat.label}</div>
+            <div key={stat.label} className="rounded-2xl border border-trust-100 bg-white px-4 py-5 shadow-card">
+              <div className="text-2xl font-semibold text-trust-800">{stat.value}</div>
+              <div className="mt-1 text-sm text-trust-500">{stat.label}</div>
             </div>
           ))}
         </div>

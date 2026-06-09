@@ -1,5 +1,6 @@
 "use client";
 
+import { StarIcon } from "@/components/icons";
 import { useLocale, useTranslations } from "@/components/LocaleProvider";
 import { localizeProfessional } from "@/lib/i18n/professionals";
 import type { Professional } from "@/lib/types";
@@ -15,37 +16,32 @@ export default function ProfessionalCard({
 
   return (
     <div className="card">
-      <div className="mb-3 flex items-start justify-between">
-        <div>
-          <h3 className="font-semibold text-trust-800">{pro.name}</h3>
+      <div className="mb-3 flex items-start justify-between gap-3">
+        <div className="min-w-0">
+          <h3 className="font-semibold text-trust-900 truncate">{pro.name}</h3>
           <p className="text-sm text-trust-500">
             {pro.field} · {pro.location}
           </p>
         </div>
-        <div className="flex items-center gap-1 rounded-lg bg-trust-50 px-2 py-1">
-          <span className="text-sm font-semibold text-trust-700">
-            {pro.rating}
-          </span>
-          <span className="text-trust-400">★</span>
+        <div className="flex shrink-0 items-center gap-1 rounded-lg bg-trust-50 px-2.5 py-1 text-trust-600">
+          <span className="text-sm font-semibold">{pro.rating}</span>
+          <StarIcon className="h-3.5 w-3.5 text-calm-500" />
         </div>
       </div>
 
-      <p className="mb-3 text-sm leading-relaxed text-trust-600">
+      <p className="mb-4 text-sm leading-relaxed text-trust-600 line-clamp-3">
         {pro.description}
       </p>
 
       <div className="flex flex-wrap gap-1.5">
         {pro.tags.map((tag) => (
-          <span
-            key={tag}
-            className="rounded-full bg-trust-100 px-2.5 py-0.5 text-xs text-trust-600"
-          >
+          <span key={tag} className="badge">
             {tag}
           </span>
         ))}
       </div>
 
-      <p className="mt-3 text-xs text-trust-400">
+      <p className="mt-4 text-xs text-trust-400">
         {pro.reviewCount} {t.search.reviews}
       </p>
     </div>
