@@ -1,6 +1,10 @@
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/db";
+import { formatRelativeDate } from "@/lib/i18n/dates";
+import { getDictionary } from "@/lib/i18n/get-dictionary";
+import { localizeRecommendation } from "@/lib/i18n/recommendation-content";
+import { getLocale } from "@/lib/i18n/server";
 import type {
   Category,
   Friendship,
@@ -8,19 +12,6 @@ import type {
   Profile,
   Recommendation,
 } from "./types";
-
-function formatRelativeDate(date: Date): string {
-  const now = new Date();
-  const diffDays = Math.floor(
-    (now.getTime() - date.getTime()) / (1000 * 60 * 60 * 24)
-  );
-  if (diffDays === 0) return "היום";
-  if (diffDays === 1) return "אתמול";
-  if (diffDays < 7) return `לפני ${diffDays} ימים`;
-  if (diffDays < 14) return "לפני שבוע";
-  if (diffDays < 30) return `לפני ${Math.floor(diffDays / 7)} שבועות`;
-  return `לפני ${Math.floor(diffDays / 30)} חודשים`;
-}
 
 function parseTags(tags: string): string[] {
   try {
@@ -63,36 +54,45 @@ export async function getProfessionals(): Promise<Professional[]> {
     rating: p.rating,
     reviewCount: p.reviewCount,
     location: p.location,
+    country: p.country,
     description: p.description,
     tags: parseTags(p.tags),
   }));
 }
 
 export async function getRecommendations(): Promise<Recommendation[]> {
+  const locale = await getLocale();
+  const t = getDictionary(locale);
+
   const data = await prisma.recommendation.findMany({
     include: { user: true, professional: true },
     orderBy: { createdAt: "desc" },
   });
 
-  return data.map((r) => ({
-    id: r.id,
-    friendName: r.user.fullName,
-    friendAvatar: r.user.avatarChar,
-    professional: {
-      id: r.professional.id,
-      name: r.professional.name,
-      field: r.professional.field,
-      categoryId: r.professional.categoryId,
-      rating: r.professional.rating,
-      reviewCount: r.professional.reviewCount,
-      location: r.professional.location,
-      description: r.professional.description,
-      tags: parseTags(r.professional.tags),
-    },
-    comment: r.comment,
-    date: formatRelativeDate(r.createdAt),
-    likes: r.likes,
-  }));
+  return data.map((r) => {
+    const hebrewProName = r.professional.name;
+    const recommendation: Recommendation = {
+      id: r.id,
+      friendName: r.user.fullName,
+      friendAvatar: r.user.avatarChar,
+      professional: {
+        id: r.professional.id,
+        name: hebrewProName,
+        field: r.professional.field,
+        categoryId: r.professional.categoryId,
+        rating: r.professional.rating,
+        reviewCount: r.professional.reviewCount,
+        location: r.professional.location,
+        country: r.professional.country,
+        description: r.professional.description,
+        tags: parseTags(r.professional.tags),
+      },
+      comment: r.comment,
+      date: formatRelativeDate(r.createdAt, t),
+      likes: r.likes,
+    };
+    return localizeRecommendation(recommendation, locale, hebrewProName);
+  });
 }
 
 export async function getCurrentUser(): Promise<Profile | null> {
@@ -109,6 +109,7 @@ export async function getCurrentUser(): Promise<Profile | null> {
     fullName: user.fullName,
     avatarChar: user.avatarChar,
     email: user.email,
+    country: user.country,
   };
 }
 

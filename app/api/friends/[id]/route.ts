@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/db";
+import { apiError } from "@/lib/i18n/api-errors";
 
 export async function PATCH(
   request: Request,
@@ -9,7 +10,7 @@ export async function PATCH(
 ) {
   const session = await getServerSession(authOptions);
   if (!session?.user?.id) {
-    return NextResponse.json({ error: "לא מחובר" }, { status: 401 });
+    return NextResponse.json(apiError("notLoggedIn"), { status: 401 });
   }
 
   const { id } = await params;
@@ -17,7 +18,7 @@ export async function PATCH(
 
   const friendship = await prisma.friendship.findUnique({ where: { id } });
   if (!friendship || friendship.addresseeId !== session.user.id) {
-    return NextResponse.json({ error: "לא נמצא" }, { status: 404 });
+    return NextResponse.json(apiError("notFound"), { status: 404 });
   }
 
   await prisma.friendship.update({

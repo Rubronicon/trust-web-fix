@@ -31,8 +31,17 @@ const statements = sql
 
 console.log("Applying schema...");
 for (const statement of statements) {
-  await client.execute(statement);
-  console.log("OK");
+  try {
+    await client.execute(statement);
+    console.log("OK");
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    if (message.includes("duplicate column")) {
+      console.log("SKIP (exists)");
+      continue;
+    }
+    throw error;
+  }
 }
 
 process.env.DATABASE_URL = "file:/tmp/prisma-build.db";

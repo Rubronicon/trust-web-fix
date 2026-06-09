@@ -2,9 +2,12 @@
 
 import { signOut } from "next-auth/react";
 import Link from "next/link";
+import { useTranslations } from "@/components/LocaleProvider";
 import type { Profile } from "@/lib/types";
 
 export default function UserMenu({ user }: { user: Profile | null }) {
+  const t = useTranslations();
+
   async function handleLogout() {
     await signOut({ callbackUrl: "/" });
   }
@@ -13,10 +16,10 @@ export default function UserMenu({ user }: { user: Profile | null }) {
     return (
       <div className="flex items-center gap-2">
         <Link href="/auth/login" className="btn-secondary hidden text-sm sm:inline-flex !px-4 !py-2">
-          התחברות
+          {t.nav.login}
         </Link>
         <Link href="/auth/signup" className="btn-primary text-sm !px-4 !py-2">
-          הרשמה
+          {t.nav.signup}
         </Link>
       </div>
     );
@@ -39,7 +42,7 @@ export default function UserMenu({ user }: { user: Profile | null }) {
         onClick={handleLogout}
         className="text-xs text-trust-500 hover:text-trust-700 transition-colors"
       >
-        יציאה
+        {t.nav.logout}
       </button>
     </div>
   );

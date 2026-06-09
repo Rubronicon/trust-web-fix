@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
-import { Heebo } from "next/font/google";
+import { Heebo, Noto_Sans_Arabic, Noto_Sans_Ethiopic } from "next/font/google";
 import NavbarWrapper from "@/components/NavbarWrapper";
 import Footer from "@/components/Footer";
 import SessionProvider from "@/components/SessionProvider";
+import { LocaleProvider } from "@/components/LocaleProvider";
+import { getServerI18n } from "@/lib/i18n/server";
 import "./globals.css";
 
 const heebo = Heebo({
@@ -10,26 +12,51 @@ const heebo = Heebo({
   variable: "--font-heebo",
 });
 
-export const metadata: Metadata = {
-  title: "Trust — המלצות מאנשים שאתם סומכים עליהם",
-  description:
-    "רשת חברתית להמלצות על אנשי מקצוע — מפסיכיאטרים ועד אינסטלטורים. המלצות מאנשים שאתם באמת מכירים.",
-};
+const notoArabic = Noto_Sans_Arabic({
+  subsets: ["arabic"],
+  variable: "--font-arabic",
+  weight: ["400", "500", "600", "700"],
+});
 
-export default function RootLayout({
+const notoEthiopic = Noto_Sans_Ethiopic({
+  subsets: ["ethiopic"],
+  variable: "--font-ethiopic",
+  weight: ["400", "500", "600", "700"],
+});
+
+export async function generateMetadata(): Promise<Metadata> {
+  const { t } = await getServerI18n();
+  return {
+    title: t.meta.title,
+    description: t.meta.description,
+  };
+}
+
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const { locale, dir } = await getServerI18n();
+
+  const fontClass =
+    locale === "ar"
+      ? "font-arabic"
+      : locale === "am"
+        ? "font-ethiopic"
+        : "font-heebo";
+
   return (
-    <html lang="he" dir="rtl">
-      <body className={`${heebo.variable} font-heebo`}>
+    <html lang={locale} dir={dir} className={locale === "ar" ? "locale-ar" : locale === "he" ? "locale-he" : ""}>
+      <body className={`${heebo.variable} ${notoArabic.variable} ${notoEthiopic.variable} ${fontClass}`}>
         <SessionProvider>
-          <div className="flex min-h-screen flex-col">
-            <NavbarWrapper />
-            <main className="flex-1">{children}</main>
-            <Footer />
-          </div>
+          <LocaleProvider locale={locale}>
+            <div className="flex min-h-screen flex-col">
+              <NavbarWrapper />
+              <main className="flex-1">{children}</main>
+              <Footer />
+            </div>
+          </LocaleProvider>
         </SessionProvider>
       </body>
     </html>

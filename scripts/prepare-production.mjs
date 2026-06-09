@@ -34,8 +34,17 @@ async function applySchema(client) {
   console.log(`Applying ${statements.length} SQL statements to Turso...`);
 
   for (const statement of statements) {
-    await client.execute(statement);
-    console.log("OK:", statement.slice(0, 50).replace(/\s+/g, " ") + "...");
+    try {
+      await client.execute(statement);
+      console.log("OK:", statement.slice(0, 50).replace(/\s+/g, " ") + "...");
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      if (message.includes("duplicate column")) {
+        console.log("SKIP (exists):", statement.slice(0, 50).replace(/\s+/g, " ") + "...");
+        continue;
+      }
+      throw error;
+    }
   }
 }
 

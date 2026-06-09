@@ -5,6 +5,7 @@ CREATE TABLE IF NOT EXISTS "User" (
     "passwordHash" TEXT NOT NULL,
     "fullName" TEXT NOT NULL,
     "avatarChar" TEXT NOT NULL DEFAULT '?',
+    "country" TEXT NOT NULL DEFAULT 'IL',
     "createdAt" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
@@ -23,6 +24,7 @@ CREATE TABLE IF NOT EXISTS "Professional" (
     "rating" REAL NOT NULL DEFAULT 0,
     "reviewCount" INTEGER NOT NULL DEFAULT 0,
     "location" TEXT NOT NULL,
+    "country" TEXT NOT NULL DEFAULT 'IL',
     "description" TEXT NOT NULL,
     "tags" TEXT NOT NULL DEFAULT '[]',
     CONSTRAINT "Professional_categoryId_fkey" FOREIGN KEY ("categoryId") REFERENCES "Category" ("id") ON DELETE RESTRICT ON UPDATE CASCADE
@@ -51,3 +53,7 @@ CREATE TABLE IF NOT EXISTS "Friendship" (
 
 CREATE UNIQUE INDEX IF NOT EXISTS "User_email_key" ON "User"("email");
 CREATE UNIQUE INDEX IF NOT EXISTS "Friendship_requesterId_addresseeId_key" ON "Friendship"("requesterId", "addresseeId");
+
+-- Migrations for existing databases (ignored if column already exists)
+ALTER TABLE "User" ADD COLUMN "country" TEXT NOT NULL DEFAULT 'IL';
+ALTER TABLE "Professional" ADD COLUMN "country" TEXT NOT NULL DEFAULT 'IL';

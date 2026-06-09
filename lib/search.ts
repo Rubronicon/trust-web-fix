@@ -1,27 +1,12 @@
+import { canonicalLocation, isAllLocationsLabel } from "@/lib/i18n/locations";
+import type { Locale } from "@/lib/i18n/types";
 import type { Professional, SearchFilters } from "./types";
-
-export const LOCATIONS = [
-  "הכל",
-  "תל אביב",
-  "רמת גן",
-  "הרצליה",
-  "חולון",
-  "ירושלים",
-  "פתח תקווה",
-  "רעננה",
-  "חיפה",
-];
-
-export const SORT_OPTIONS: { value: SearchFilters["sort"]; label: string }[] = [
-  { value: "rating-desc", label: "דירוג (גבוה לנמוך)" },
-  { value: "rating-asc", label: "דירוג (נמוך לגבוה)" },
-  { value: "reviews-desc", label: "מספר המלצות" },
-  { value: "name-asc", label: "שם (א-ת)" },
-];
 
 export function filterAndSortProfessionals(
   professionals: Professional[],
-  filters: SearchFilters
+  filters: SearchFilters,
+  locale: Locale = "he",
+  allLocationLabels: string[] = []
 ): Professional[] {
   let results = [...professionals];
 
@@ -41,13 +26,20 @@ export function filterAndSortProfessionals(
     results = results.filter((p) => p.categoryId === filters.categoryId);
   }
 
-  if (filters.location && filters.location !== "הכל") {
-    results = results.filter((p) => p.location === filters.location);
+  if (filters.country && filters.country !== "all") {
+    results = results.filter((p) => p.country === filters.country);
+  }
+
+  if (filters.location && !isAllLocationsLabel(filters.location, allLocationLabels)) {
+    const canonical = canonicalLocation(filters.location);
+    results = results.filter((p) => canonicalLocation(p.location) === canonical);
   }
 
   if (filters.minRating > 0) {
     results = results.filter((p) => p.rating >= filters.minRating);
   }
+
+  const sortLocale = locale === "he" ? "he" : "en";
 
   switch (filters.sort) {
     case "rating-desc":
@@ -60,7 +52,7 @@ export function filterAndSortProfessionals(
       results.sort((a, b) => b.reviewCount - a.reviewCount);
       break;
     case "name-asc":
-      results.sort((a, b) => a.name.localeCompare(b.name, "he"));
+      results.sort((a, b) => a.name.localeCompare(b.name, sortLocale));
       break;
   }
 

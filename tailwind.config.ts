@@ -52,6 +52,9 @@ const config: Config = {
       },
       fontFamily: {
         heebo: ["var(--font-heebo)", "sans-serif"],
+        arabic: ["var(--font-arabic)", "sans-serif"],
+        ethiopic: ["var(--font-ethiopic)", "sans-serif"],
+        sans: ["var(--font-heebo)", "system-ui", "sans-serif"],
       },
       boxShadow: {
         soft: "0 4px 24px -4px rgba(124, 58, 237, 0.12)",

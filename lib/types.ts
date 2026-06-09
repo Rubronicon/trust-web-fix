@@ -14,6 +14,7 @@ export type Professional = {
   rating: number;
   reviewCount: number;
   location: string;
+  country: string;
   description: string;
   tags: string[];
 };
@@ -33,6 +34,7 @@ export type Profile = {
   fullName: string;
   avatarChar: string;
   email?: string;
+  country?: string;
 };
 
 export type Friendship = {
@@ -49,6 +51,7 @@ export type SortOption = "rating-desc" | "rating-asc" | "reviews-desc" | "name-a
 export type SearchFilters = {
   query: string;
   categoryId: string;
+  country: string;
   location: string;
   minRating: number;
   sort: SortOption;

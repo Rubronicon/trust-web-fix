@@ -13,6 +13,7 @@ model User {
   passwordHash     String
   fullName         String
   avatarChar       String           @default("?")
+  country          String           @default("IL")
   createdAt        DateTime         @default(now())
   recommendations  Recommendation[]
   sentRequests     Friendship[]     @relation("SentRequests")
@@ -36,6 +37,7 @@ model Professional {
   rating          Float            @default(0)
   reviewCount     Int              @default(0)
   location        String
+  country         String           @default("IL")
   description     String
   tags            String           @default("[]")
   recommendations Recommendation[]

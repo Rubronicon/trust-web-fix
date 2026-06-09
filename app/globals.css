@@ -12,6 +12,40 @@
     background-attachment: fixed;
   }
 
+  html.locale-ar body {
+    @apply leading-relaxed;
+    line-height: 1.8;
+    word-spacing: 0.05em;
+  }
+
+  html.locale-ar .btn-primary,
+  html.locale-ar .btn-secondary {
+    @apply px-5 py-3.5 gap-2.5;
+  }
+
+  html.locale-ar .card {
+    @apply px-5 py-5;
+  }
+
+  html.locale-ar nav a {
+    @apply px-2 py-2 text-[0.8125rem] leading-snug;
+  }
+
+  html.locale-ar h1,
+  html.locale-ar h2,
+  html.locale-ar h3 {
+    @apply leading-snug;
+    line-height: 1.45;
+  }
+
+  html.locale-he body {
+    line-height: 1.65;
+  }
+
+  html[dir="rtl"] .stagger-children > * {
+    animation-name: slideUpRtl;
+  }
+
   ::selection {
     @apply bg-calm-200 text-trust-900;
   }
@@ -48,6 +82,11 @@
 }
 
 @keyframes slideUp {
+  0% { opacity: 0; transform: translateY(12px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUpRtl {
   0% { opacity: 0; transform: translateY(12px); }
   100% { opacity: 1; transform: translateY(0); }
 }

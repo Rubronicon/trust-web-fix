@@ -1,3 +1,6 @@
+"use client";
+
+import { useTranslations } from "@/components/LocaleProvider";
 import type { Recommendation } from "@/lib/types";
 
 function StarRating({ rating }: { rating: number }) {
@@ -14,6 +17,7 @@ export default function RecommendationCard({
 }: {
   recommendation: Recommendation;
 }) {
+  const t = useTranslations();
   const { friendName, friendAvatar, professional, comment, date, likes } =
     recommendation;
 
@@ -25,7 +29,7 @@ export default function RecommendationCard({
         </div>
         <div>
           <p className="text-sm font-medium text-trust-800">
-            <span className="font-semibold">{friendName}</span> המליצה על
+            <span className="font-semibold">{friendName}</span> {t.recommendation.recommended}
           </p>
           <p className="text-xs text-trust-400">{date}</p>
         </div>
@@ -61,10 +65,10 @@ export default function RecommendationCard({
           <span>{likes}</span>
         </button>
         <button className="transition-colors hover:text-trust-600">
-          שתף
+          {t.recommendation.share}
         </button>
         <button className="transition-colors hover:text-trust-600">
-          שמור
+          {t.recommendation.save}
         </button>
       </div>
     </article>

@@ -32,16 +32,18 @@ const categories = [
 ];
 
 const professionals = [
-  { name: "ד״ר שרה כהן", field: "פסיכיאטרית", categoryId: "health", rating: 4.9, reviewCount: 47, location: "תל אביב", description: "מומחית בטיפול בחרדה ודיכאון, גישה חמה ואמפתית.", tags: ["חרדה", "דיכאון", "CBT"] },
-  { name: "יוסי לוי", field: "אינסטלטור", categoryId: "home", rating: 4.8, reviewCount: 63, location: "רמת גן", description: "עבודה מדויקת, מחירים הוגנים, זמינות גבוהה.", tags: ["דחוף", "מומלץ", "אמין"] },
-  { name: "ד״ר מיכל אברהם", field: "רופאת משפחה", categoryId: "health", rating: 5.0, reviewCount: 31, location: "הרצליה", description: "מקשיבה, סבלנית, ומסבירה הכל בפשטות.", tags: ["משפחה", "ילדים", "מקצועית"] },
-  { name: "אבי שמש", field: "שיפוצניק", categoryId: "home", rating: 4.7, reviewCount: 28, location: "חולון", description: "שיפוצים קטנים וגדולים, עבודה נקייה ומסודרת.", tags: ["שיפוצים", "נקי", "מדויק"] },
-  { name: "עו״ד רונית ברק", field: "עורכת דין", categoryId: "legal", rating: 4.9, reviewCount: 19, location: "תל אביב", description: "מתמחה בדיני עבודה ונדל״ן, ייצוג מקצועי ואכפתי.", tags: ["עבודה", "נדל״ן", "מומחית"] },
-  { name: "ד״ר אלון פרץ", field: "פסיכולוג קליני", categoryId: "health", rating: 4.6, reviewCount: 22, location: "ירושלים", description: "טיפול קוגניטיבי-התנהגותי לילדים ומבוגרים.", tags: ["CBT", "ילדים", "חרדה"] },
-  { name: "מאיה גולן", field: "קוסמטיקאית", categoryId: "beauty", rating: 4.8, reviewCount: 41, location: "תל אביב", description: "טיפולי פנים מתקדמים, גישה עדינה ומקצועית.", tags: ["פנים", "אנטי אייג׳ינג", "מומלצת"] },
-  { name: "רועי דהן", field: "חשמלאי", categoryId: "home", rating: 4.5, reviewCount: 35, location: "פתח תקווה", description: "עבודות חשמל לבית ולעסק, זמין גם בסופ״ש.", tags: ["דחוף", "מוסמך", "אמין"] },
-  { name: "נעמה שלו", field: "מורה לאנגלית", categoryId: "education", rating: 4.9, reviewCount: 18, location: "רעננה", description: "הכנה לבגרות ושיחה יומיומית, סבלנות וחום.", tags: ["בגרות", "שיחה", "מומלצת"] },
-  { name: "גיל אשכנזי", field: "טכנאי מחשבים", categoryId: "tech", rating: 4.7, reviewCount: 52, location: "חיפה", description: "תיקון מחשבים, התקנות ורשתות — שירות עד הבית.", tags: ["תיקון", "רשתות", "מהיר"] },
+  { name: "ד״ר שרה כהן", field: "פסיכיאטרית", categoryId: "health", country: "IL", rating: 4.9, reviewCount: 47, location: "תל אביב", description: "מומחית בטיפול בחרדה ודיכאון, גישה חמה ואמפתית.", tags: ["חרדה", "דיכאון", "CBT"] },
+  { name: "יוסי לוי", field: "אינסטלטור", categoryId: "home", country: "IL", rating: 4.8, reviewCount: 63, location: "רמת גן", description: "עבודה מדויקת, מחירים הוגנים, זמינות גבוהה.", tags: ["דחוף", "מומלץ", "אמין"] },
+  { name: "ד״ר מיכל אברהם", field: "רופאת משפחה", categoryId: "health", country: "IL", rating: 5.0, reviewCount: 31, location: "הרצליה", description: "מקשיבה, סבלנית, ומסבירה הכל בפשטות.", tags: ["משפחה", "ילדים", "מקצועית"] },
+  { name: "אבי שמש", field: "שיפוצניק", categoryId: "home", country: "IL", rating: 4.7, reviewCount: 28, location: "חולון", description: "שיפוצים קטנים וגדולים, עבודה נקייה ומסודרת.", tags: ["שיפוצים", "נקי", "מדויק"] },
+  { name: "עו״ד רונית ברק", field: "עורכת דין", categoryId: "legal", country: "IL", rating: 4.9, reviewCount: 19, location: "תל אביב", description: "מתמחה בדיני עבודה ונדל״ן, ייצוג מקצועי ואכפתי.", tags: ["עבודה", "נדל״ן", "מומחית"] },
+  { name: "ד״ר אלון פרץ", field: "פסיכולוג קליני", categoryId: "health", country: "IL", rating: 4.6, reviewCount: 22, location: "ירושלים", description: "טיפול קוגניטיבי-התנהגותי לילדים ומבוגרים.", tags: ["CBT", "ילדים", "חרדה"] },
+  { name: "מאיה גולן", field: "קוסמטיקאית", categoryId: "beauty", country: "IL", rating: 4.8, reviewCount: 41, location: "תל אביב", description: "טיפולי פנים מתקדמים, גישה עדינה ומקצועית.", tags: ["פנים", "אנטי אייג׳ינג", "מומלצת"] },
+  { name: "רועי דהן", field: "חשמלאי", categoryId: "home", country: "IL", rating: 4.5, reviewCount: 35, location: "פתח תקווה", description: "עבודות חשמל לבית ולעסק, זמין גם בסופ״ש.", tags: ["דחוף", "מוסמך", "אמין"] },
+  { name: "נעמה שלו", field: "מורה לאנגלית", categoryId: "education", country: "IL", rating: 4.9, reviewCount: 18, location: "רעננה", description: "הכנה לבגרות ושיחה יומיומית, סבלנות וחום.", tags: ["בגרות", "שיחה", "מומלצת"] },
+  { name: "גיל אשכנזי", field: "טכנאי מחשבים", categoryId: "tech", country: "IL", rating: 4.7, reviewCount: 52, location: "חיפה", description: "תיקון מחשבים, התקנות ורשתות — שירות עד הבית.", tags: ["תיקון", "רשתות", "מהיר"] },
+  { name: "Dr. James Miller", field: "Cardiologist", categoryId: "health", country: "US", rating: 4.8, reviewCount: 24, location: "New York", description: "Heart health specialist with a calm, thorough approach.", tags: ["Heart", "Preventive", "Recommended"] },
+  { name: "Lisa Chen", field: "Plumber", categoryId: "home", country: "US", rating: 4.7, reviewCount: 38, location: "Los Angeles", description: "Fast response, fair pricing, and spotless work.", tags: ["Urgent", "Reliable", "Licensed"] },
 ];
 
 const demoUsers = [
@@ -67,9 +69,14 @@ async function seedCatalog() {
     const existing = await prisma.professional.findFirst({
       where: { name: pro.name, field: pro.field },
     });
-    if (!existing) {
+    if (existing) {
+      await prisma.professional.update({
+        where: { id: existing.id },
+        data: { country: pro.country ?? "IL" },
+      });
+    } else {
       await prisma.professional.create({
-        data: { ...pro, tags: JSON.stringify(pro.tags) },
+        data: { ...pro, country: pro.country ?? "IL", tags: JSON.stringify(pro.tags) },
       });
     }
   }
@@ -83,12 +90,13 @@ async function seedDemoContent() {
     const hash = await bcrypt.hash(u.password, 10);
     const user = await prisma.user.upsert({
       where: { email: u.email },
-      update: { fullName: u.fullName, avatarChar: u.avatarChar },
+      update: { fullName: u.fullName, avatarChar: u.avatarChar, country: "IL" },
       create: {
         email: u.email,
         passwordHash: hash,
         fullName: u.fullName,
         avatarChar: u.avatarChar,
+        country: "IL",
       },
     });
     userRecords.push(user);

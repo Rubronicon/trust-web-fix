@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "@/components/LocaleProvider";
+import { resolveApiError } from "@/lib/i18n/api-errors";
 import type { Friendship, Profile } from "@/lib/types";
 
 function Avatar({ char, className = "" }: { char: string; className?: string }) {
@@ -23,6 +25,7 @@ export default function FriendsPanel({
   requests: Friendship[];
   isLoggedIn: boolean;
 }) {
+  const t = useTranslations();
   const router = useRouter();
   const [friends, setFriends] = useState(initialFriends);
   const [requests, setRequests] = useState(initialRequests);
@@ -50,7 +53,7 @@ export default function FriendsPanel({
 
   async function sendRequest(userId: string) {
     if (!isLoggedIn) {
-      setMessage("יש להתחבר כדי לשלוח בקשות חברות");
+      setMessage(t.friends.loginToAdd);
       return;
     }
 
@@ -62,9 +65,9 @@ export default function FriendsPanel({
 
     if (!res.ok) {
       const data = await res.json();
-      setMessage(data.error || "לא ניתן לשלוח בקשה");
+      setMessage(resolveApiError(data, t, t.friends.requestFailed));
     } else {
-      setMessage("בקשת חברות נשלחה!");
+      setMessage(t.friends.requestSent);
       setSearchResults([]);
       setSearchQuery("");
     }
@@ -95,9 +98,9 @@ export default function FriendsPanel({
         <div className="card bg-gradient-to-l from-trust-50 to-calm-50 border-calm-200">
           <p className="text-sm text-trust-700">
             <a href="/auth/login" className="font-medium text-calm-600 hover:underline">
-              התחברו
+              {t.friends.loginPrompt}
             </a>{" "}
-            כדי לנהל חברים, לשלוח בקשות ולאשר הזמנות.
+            {t.friends.loginPromptRest}
           </p>
         </div>
       )}
@@ -111,7 +114,7 @@ export default function FriendsPanel({
       {requests.length > 0 && (
         <section>
           <h2 className="mb-4 text-lg font-bold text-trust-900">
-            בקשות חברות ({requests.length})
+            {t.friends.requests} ({requests.length})
           </h2>
           <div className="space-y-3">
             {requests.map((req) => (
@@ -130,13 +133,13 @@ export default function FriendsPanel({
                     onClick={() => respondToRequest(req.id, true)}
                     className="rounded-lg bg-sage-500 px-3 py-1.5 text-xs font-medium text-white hover:bg-sage-600 transition-colors"
                   >
-                    אישור
+                    {t.friends.approve}
                   </button>
                   <button
                     onClick={() => respondToRequest(req.id, false)}
                     className="rounded-lg border border-trust-200 px-3 py-1.5 text-xs font-medium text-trust-600 hover:bg-trust-50 transition-colors"
                   >
-                    דחייה
+                    {t.friends.decline}
                   </button>
                 </div>
               </div>
@@ -147,11 +150,11 @@ export default function FriendsPanel({
 
       <section>
         <h2 className="mb-4 text-lg font-bold text-trust-900">
-          הוספת חבר ({friends.length} חברים)
+          {t.friends.addFriend} ({friends.length} {t.friends.friendsCount})
         </h2>
         <input
           type="search"
-          placeholder="חפשו חבר לפי שם..."
+          placeholder={t.friends.searchPlaceholder}
           value={searchQuery}
           onChange={(e) => handleSearch(e.target.value)}
           disabled={!isLoggedIn}
@@ -174,7 +177,7 @@ export default function FriendsPanel({
                   onClick={() => sendRequest(user.id)}
                   className="text-xs font-medium text-calm-600 hover:text-calm-700"
                 >
-                  + הוסף
+                  {t.friends.add}
                 </button>
               </div>
             ))}
@@ -183,10 +186,10 @@ export default function FriendsPanel({
       </section>
 
       <section>
-        <h2 className="mb-4 text-lg font-bold text-trust-900">החברים שלי</h2>
+        <h2 className="mb-4 text-lg font-bold text-trust-900">{t.friends.myFriends}</h2>
         {friends.length === 0 ? (
           <div className="card text-center py-8">
-            <p className="text-trust-500">עדיין אין חברים — חפשו והוסיפו!</p>
+            <p className="text-trust-500">{t.friends.noFriends}</p>
           </div>
         ) : (
           <div className="grid gap-3 sm:grid-cols-2 stagger-children">
@@ -198,7 +201,7 @@ export default function FriendsPanel({
                 <Avatar char={f.friend?.avatarChar || "?"} className="h-12 w-12" />
                 <div>
                   <p className="font-medium text-trust-800">{f.friend?.fullName}</p>
-                  <p className="text-xs text-sage-600">חבר/ה ✓</p>
+                  <p className="text-xs text-sage-600">{t.friends.friendStatus}</p>
                 </div>
               </div>
             ))}
