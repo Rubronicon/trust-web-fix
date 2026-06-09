@@ -25,7 +25,7 @@ const fr: TranslationDict = {
     titleHighlight: "grâce à des amis en qui vous avez confiance",
     subtitle:
       "Trust vous connecte à de vraies recommandations de médecins, psychiatres, plombiers, artisans et plus encore — de la part de personnes que vous connaissez réellement.",
-    searchBtn: "🔍 Rechercher des professionnels",
+    searchBtn: "Rechercher des professionnels",
     feedBtn: "Voir les recommandations des amis",
     statRecommendations: "Recommandations",
     statCategories: "Catégories",

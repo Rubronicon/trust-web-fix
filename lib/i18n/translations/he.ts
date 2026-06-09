@@ -26,7 +26,7 @@ const he: TranslationDict = {
     titleHighlight: "דרך חברים שאתם סומכים עליהם",
     subtitle:
       "Trust מחברת בינכם לבין המלצות אמיתיות על רופאים, פסיכיאטרים, אינסטלטורים, שיפוצניקים ועוד — מאנשים שאתם באמת מכירים.",
-    searchBtn: "🔍 חפשו אנשי מקצוע",
+    searchBtn: "חפשו אנשי מקצוע",
     feedBtn: "צפו בהמלצות של חברים",
     statRecommendations: "המלצות",
     statCategories: "קטגוריות",

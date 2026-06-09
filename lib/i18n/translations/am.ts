@@ -26,7 +26,7 @@ const am: TranslationDict = {
     titleHighlight: "በሚያምኗቸው ጓደኞች አማካይነት",
     subtitle:
       "Trust ሐኪሞች፣ የስነ-አእምሮ ሐኪሞች፣ ቧንቧ ሰሪዎች፣ የቤት ጥገና ባለሙያዎች እና ሌሎች ስለሚሆኑ እውነተኛ ምክሮችን ከበእውነት የምታውቋቸው ሰዎች ጋር ያገናኛችኋል።",
-    searchBtn: "🔍 ሙያዊዎችን ፈልጉ",
+    searchBtn: "ሙያዊዎችን ፈልጉ",
     feedBtn: "የጓደኞች ምክሮችን ይመልከቱ",
     statRecommendations: "ምክሮች",
     statCategories: "ምድቦች",

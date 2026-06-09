@@ -8,7 +8,14 @@ export async function POST(request: Request) {
   try {
     const { email, password, fullName, country } = await request.json();
 
-    if (!email || !password || !fullName) {
+    const normalizedEmail = String(email ?? "").trim().toLowerCase();
+    const trimmedName = String(fullName ?? "").trim();
+
+    if (!normalizedEmail || !password || !trimmedName) {
+      return NextResponse.json(apiError("missingFields"), { status: 400 });
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)) {
       return NextResponse.json(apiError("missingFields"), { status: 400 });
     }
 
@@ -21,19 +28,19 @@ export async function POST(request: Request) {
     }
     const userCountry = country;
 
-    const existing = await prisma.user.findUnique({ where: { email } });
+    const existing = await prisma.user.findUnique({ where: { email: normalizedEmail } });
     if (existing) {
       return NextResponse.json(apiError("emailExists"), { status: 409 });
     }
 
     const passwordHash = await bcrypt.hash(password, 10);
-    const avatarChar = fullName.trim().charAt(0) || "?";
+    const avatarChar = trimmedName.charAt(0) || "?";
 
     await prisma.user.create({
       data: {
-        email,
+        email: normalizedEmail,
         passwordHash,
-        fullName,
+        fullName: trimmedName,
         avatarChar,
         country: userCountry,
       },

@@ -23,7 +23,7 @@ export default function AuthForm({
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [fullName, setFullName] = useState("");
-  const [country, setCountry] = useState<CountryCode | "">("");
+  const [country, setCountry] = useState<CountryCode | "">("IL");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
@@ -36,45 +36,54 @@ export default function AuthForm({
     setMessage("");
     setLoading(true);
 
+    const normalizedEmail = email.trim().toLowerCase();
+
     try {
       if (isLogin) {
         const result = await signIn("credentials", {
-          email,
+          email: normalizedEmail,
           password,
           redirect: false,
         });
 
         if (result?.error) {
           setError(t.auth.wrongCredentials);
-          setLoading(false);
           return;
         }
 
         router.push("/profile");
         router.refresh();
       } else {
+        if (!country) {
+          setError(t.api.missingFields);
+          return;
+        }
+
         const res = await fetch("/api/auth/register", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ email, password, fullName, country }),
+          body: JSON.stringify({
+            email: normalizedEmail,
+            password,
+            fullName: fullName.trim(),
+            country,
+          }),
         });
 
         const data = await res.json();
         if (!res.ok) {
           setError(resolveApiError(data, t, t.auth.genericError));
-          setLoading(false);
           return;
         }
 
         const loginResult = await signIn("credentials", {
-          email,
+          email: normalizedEmail,
           password,
           redirect: false,
         });
 
         if (loginResult?.error) {
           setMessage(t.auth.signupSuccess);
-          setLoading(false);
           return;
         }
 
@@ -83,6 +92,7 @@ export default function AuthForm({
       }
     } catch {
       setError(t.auth.genericError);
+    } finally {
       setLoading(false);
     }
   }

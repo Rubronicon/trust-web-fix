@@ -26,7 +26,7 @@ const ar: TranslationDict = {
     titleHighlight: "عبر أصدقاء تثقون بهم",
     subtitle:
       "Trust يربطكم بتوصيات حقيقية عن أطباء وأطباء نفسيين وسباكين ومقاولين وغيرهم — من أشخاص تعرفونهم حقاً.",
-    searchBtn: "🔍 ابحثوا عن محترفين",
+    searchBtn: "ابحثوا عن محترفين",
     feedBtn: "شاهدوا توصيات الأصدقاء",
     statRecommendations: "توصيات",
     statCategories: "فئات",
