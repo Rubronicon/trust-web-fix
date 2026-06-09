@@ -167,6 +167,12 @@ The free plan limits Workers to ~3 MiB gzipped. If the build exceeds this:
 - Confirm Turso credentials in Cloudflare env vars
 - Run schema sync locally: `npm run db:sync-turso`
 
+### Build fails: `Could not resolve "@libsql/isomorphic-ws"`
+
+Known OpenNext + Turso bundling issue. The repo lists `@libsql/isomorphic-ws` and `@libsql/client` in `serverExternalPackages` in `next.config.ts` so OpenNext copies Workers-compatible files into the bundle.
+
+Pull latest `main` and redeploy. Build command must be `npm run build:cloudflare`.
+
 ### `process.env` empty at runtime
 
 `wrangler.jsonc` uses `compatibility_date: "2025-04-01"` so `process.env` is populated from Cloudflare bindings. Don’t use an earlier date.
