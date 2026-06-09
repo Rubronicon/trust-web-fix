@@ -60,7 +60,7 @@ In the project → **Settings → Variables and secrets**, add:
 | `TURSO_DATABASE_URL` | `libsql://your-db.turso.io` | No |
 | `TURSO_AUTH_TOKEN` | your Turso token | **Yes** |
 | `NEXTAUTH_SECRET` | output of `openssl rand -base64 32` | **Yes** |
-| `NODE_VERSION` | `20` | No |
+| `NODE_VERSION` | `22` | No — Wrangler requires Node 22+ for deploy |
 
 Do **not** set `NEXTAUTH_URL` yet — you need the deployed URL first.
 
@@ -178,6 +178,16 @@ This repo fixes it three ways:
 3. `scripts/patch-opennext-workerd.mjs` runs before OpenNext build (via `npm run build:cloudflare`) to force-copy workerd files
 
 Build command must be `npm run build:cloudflare`. If you build locally on Windows, use WSL/Linux Node or the patch script (Windows path separators can also break the copy).
+
+### Deploy fails: `Wrangler requires at least Node.js v22.0.0`
+
+Your build succeeded but `npx wrangler deploy` runs on a separate Node version. In **Settings → Variables and secrets**, set:
+
+| Variable | Value |
+|----------|-------|
+| `NODE_VERSION` | `22` |
+
+Remove or update any `NODE_VERSION=20` entry, then redeploy.
 
 ### `process.env` empty at runtime
 
