@@ -85,8 +85,8 @@ export default function HomeSections({
             <Link href="/auth/signup" className="inline-flex items-center justify-center rounded-xl bg-white px-8 py-3 text-sm font-medium text-trust-800 shadow-soft transition-all hover:bg-trust-50 active:scale-[0.98]">
               {t.home.ctaSignup}
             </Link>
-            <Link href="/search" className="inline-flex items-center justify-center rounded-xl border border-white/25 px-8 py-3 text-sm font-medium text-white transition-all hover:bg-white/10 active:scale-[0.98]">
-              {t.home.ctaSearch}
+            <Link href="/request" className="inline-flex items-center justify-center rounded-xl border border-white/25 px-8 py-3 text-sm font-medium text-white transition-all hover:bg-white/10 active:scale-[0.98]">
+              {t.nav.request}
             </Link>
           </div>
         </div>

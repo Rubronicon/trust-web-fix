@@ -8,17 +8,34 @@ datasource db {
 }
 
 model User {
-  id               String           @id @default(cuid())
-  email            String           @unique
-  passwordHash     String
-  fullName         String
-  avatarChar       String           @default("?")
-  country          String           @default("IL")
-  role             String           @default("user")
-  createdAt        DateTime         @default(now())
-  recommendations  Recommendation[]
-  sentRequests     Friendship[]     @relation("SentRequests")
-  receivedRequests Friendship[]     @relation("ReceivedRequests")
+  id                    String                @id @default(cuid())
+  email                 String                @unique
+  passwordHash          String
+  fullName              String
+  avatarChar            String                @default("?")
+  country               String                @default("IL")
+  role                  String                @default("user")
+  createdAt             DateTime              @default(now())
+  recommendations       Recommendation[]
+  sentRequests          Friendship[]          @relation("SentRequests")
+  receivedRequests      Friendship[]          @relation("ReceivedRequests")
+  professionalRequests  ProfessionalRequest[]
+}
+
+model ProfessionalRequest {
+  id          String   @id @default(cuid())
+  name        String
+  field       String
+  categoryId  String?
+  country     String   @default("IL")
+  location    String
+  description String
+  submitterName  String?
+  submitterEmail String?
+  userId      String?
+  user        User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  status      String   @default("pending")
+  createdAt   DateTime @default(now())
 }
 
 model Category {

@@ -126,15 +126,20 @@ export default function AuthForm({
         )}
 
         <div>
-          <label className="label">{t.auth.email}</label>
+          <label className="label">
+            {isLogin ? t.auth.loginIdentifier : t.auth.email}
+          </label>
           <input
-            type="email"
+            type={isLogin ? "text" : "email"}
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             className="input"
-            placeholder={t.auth.emailPlaceholder}
+            placeholder={
+              isLogin ? t.auth.loginIdentifierPlaceholder : t.auth.emailPlaceholder
+            }
             dir="ltr"
+            autoComplete={isLogin ? "username" : "email"}
           />
         </div>
 

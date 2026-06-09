@@ -11,6 +11,7 @@ export default function AdminNav({ adminName }: { adminName: string }) {
   const links = [
     { href: "/admin", label: t.admin.overview },
     { href: "/admin/professionals", label: t.admin.professionals },
+    { href: "/admin/requests", label: t.admin.requests },
     { href: "/admin/users", label: t.admin.users },
   ];
 

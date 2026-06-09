@@ -11,10 +11,14 @@ export default async function AdminHomePage() {
         <p className="mt-1 text-trust-600">{t.admin.subtitle}</p>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <Link href="/admin/professionals" className="card hover:border-calm-300">
           <h2 className="font-semibold text-trust-800">{t.admin.professionals}</h2>
           <p className="mt-1 text-sm text-trust-500">{t.admin.professionalsDesc}</p>
+        </Link>
+        <Link href="/admin/requests" className="card hover:border-calm-300">
+          <h2 className="font-semibold text-trust-800">{t.admin.requests}</h2>
+          <p className="mt-1 text-sm text-trust-500">{t.admin.requestsDesc}</p>
         </Link>
         <Link href="/admin/users" className="card hover:border-calm-300">
           <h2 className="font-semibold text-trust-800">{t.admin.users}</h2>

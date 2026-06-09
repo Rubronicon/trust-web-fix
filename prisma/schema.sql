@@ -61,3 +61,19 @@ ALTER TABLE "User" ADD COLUMN "country" TEXT NOT NULL DEFAULT 'IL';
 ALTER TABLE "User" ADD COLUMN "role" TEXT NOT NULL DEFAULT 'user';
 ALTER TABLE "Professional" ADD COLUMN "country" TEXT NOT NULL DEFAULT 'IL';
 ALTER TABLE "Professional" ADD COLUMN "translations" TEXT NOT NULL DEFAULT '{}';
+
+CREATE TABLE IF NOT EXISTS "ProfessionalRequest" (
+    "id" TEXT NOT NULL PRIMARY KEY,
+    "name" TEXT NOT NULL,
+    "field" TEXT NOT NULL,
+    "categoryId" TEXT,
+    "country" TEXT NOT NULL DEFAULT 'IL',
+    "location" TEXT NOT NULL,
+    "description" TEXT NOT NULL,
+    "submitterName" TEXT,
+    "submitterEmail" TEXT,
+    "userId" TEXT,
+    "status" TEXT NOT NULL DEFAULT 'pending',
+    "createdAt" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT "ProfessionalRequest_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User" ("id") ON DELETE SET NULL ON UPDATE CASCADE
+);

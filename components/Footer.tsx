@@ -30,6 +30,9 @@ export default function Footer() {
             <Link href="/profile" className="hover:text-trust-800 transition-colors">
               {t.nav.profile}
             </Link>
+            <Link href="/request" className="hover:text-trust-800 transition-colors">
+              {t.nav.request}
+            </Link>
           </div>
         </div>
 

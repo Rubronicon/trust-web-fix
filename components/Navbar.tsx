@@ -22,6 +22,7 @@ export default function Navbar({ user }: { user: Profile | null }) {
     { href: "/categories", label: t.nav.categories },
     { href: "/friends", label: t.nav.friends },
     { href: "/profile", label: t.nav.profile },
+    { href: "/request", label: t.nav.request },
   ];
 
   return (

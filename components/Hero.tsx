@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import Logo from "@/components/Logo";
 import { useTranslations } from "@/components/LocaleProvider";
 
 export default function Hero() {
@@ -11,10 +10,6 @@ export default function Hero() {
     <section className="relative border-b border-trust-100 bg-gradient-to-b from-trust-50/80 to-white">
       <div className="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
         <div className="mx-auto max-w-2xl text-center">
-          <div className="mb-6 flex justify-center">
-            <Logo height={52} className="sm:h-14" priority />
-          </div>
-
           <div className="mb-5 inline-flex items-center rounded-full border border-trust-200 bg-white px-4 py-1.5 text-sm text-trust-600">
             {t.hero.badge}
           </div>

@@ -94,20 +94,40 @@ async function seedCatalog() {
   }
 }
 
+async function seedAdminUser() {
+  const hash = await bcrypt.hash("admin", 10);
+  await prisma.user.upsert({
+    where: { email: "trsutadmin@trust.app" },
+    update: {
+      passwordHash: hash,
+      fullName: "Trust Admin",
+      avatarChar: "A",
+      role: "admin",
+    },
+    create: {
+      email: "trsutadmin@trust.app",
+      passwordHash: hash,
+      fullName: "Trust Admin",
+      avatarChar: "A",
+      country: "IL",
+      role: "admin",
+    },
+  });
+}
+
 async function seedDemoContent() {
   const proRecords = await prisma.professional.findMany();
   const userRecords = [];
 
   for (const u of demoUsers) {
     const hash = await bcrypt.hash(u.password, 10);
-    const isAdmin = u.email === "yuli@trust.app";
     const user = await prisma.user.upsert({
       where: { email: u.email },
       update: {
         fullName: u.fullName,
         avatarChar: u.avatarChar,
         country: "IL",
-        role: isAdmin ? "admin" : "user",
+        role: "user",
       },
       create: {
         email: u.email,
@@ -115,7 +135,7 @@ async function seedDemoContent() {
         fullName: u.fullName,
         avatarChar: u.avatarChar,
         country: "IL",
-        role: isAdmin ? "admin" : "user",
+        role: "user",
       },
     });
     userRecords.push(user);
@@ -178,14 +198,16 @@ async function seedDemoContent() {
 async function main() {
   console.log("Seeding database...");
   await seedCatalog();
+  await seedAdminUser();
 
   if (isProduction && !seedDemo) {
-    console.log("Production: catalog seeded. Users register at /auth/signup");
+    console.log("Production: catalog and admin user seeded. Admin login: trsutadmin / admin");
   } else {
     await seedDemoContent();
     console.log("Demo users and sample content seeded.");
     if (!isProduction) {
       console.log("Local demo login: yuli@trust.app / demo1234");
+      console.log("Admin login: trsutadmin / admin");
     }
   }
 

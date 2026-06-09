@@ -31,9 +31,15 @@ export const authOptions: NextAuthOptions = {
       async authorize(credentials) {
         if (!credentials?.email || !credentials?.password) return null;
 
-        const user = await prisma.user.findUnique({
-          where: { email: credentials.email },
+        const identifier = credentials.email.trim().toLowerCase();
+        let user = await prisma.user.findUnique({
+          where: { email: identifier },
         });
+        if (!user && !identifier.includes("@")) {
+          user = await prisma.user.findUnique({
+            where: { email: `${identifier}@trust.app` },
+          });
+        }
         if (!user) return null;
 
         const valid = await bcrypt.compare(
