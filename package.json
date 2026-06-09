@@ -10,6 +10,7 @@
     "lint": "next lint",
     "db:setup": "prisma db push && prisma db seed",
     "db:seed": "prisma db seed",
+    "db:sync-turso": "node scripts/sync-turso.mjs",
     "logo:export": "node scripts/export-logo.mjs",
     "postinstall": "prisma generate"
   },

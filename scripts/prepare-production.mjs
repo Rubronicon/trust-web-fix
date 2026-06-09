@@ -1,12 +1,11 @@
 /**
  * Production build for Netlify/Vercel with Turso.
- * Prisma CLI only accepts file: URLs for SQLite, so we generate SQL
- * from the schema and apply it to Turso via libsql.
  */
 import { execSync } from "child_process";
+import { readFileSync } from "fs";
 import { createClient } from "@libsql/client";
 
-async function main() {
+function getTursoClient() {
   const tursoUrl = process.env.TURSO_DATABASE_URL;
   const tursoToken = process.env.TURSO_AUTH_TOKEN;
 
@@ -15,50 +14,48 @@ async function main() {
     process.exit(1);
   }
 
+  const httpUrl = tursoUrl.startsWith("libsql://")
+    ? tursoUrl.replace("libsql://", "https://")
+    : tursoUrl;
+
+  return createClient({ url: httpUrl, authToken: tursoToken });
+}
+
+async function applySchema(client) {
+  const sql = readFileSync("prisma/schema.sql", "utf-8");
+  const statements = sql
+    .split("\n")
+    .filter((line) => !line.trim().startsWith("--"))
+    .join("\n")
+    .split(";")
+    .map((s) => s.trim())
+    .filter((s) => s.length > 0);
+
+  console.log(`Applying ${statements.length} SQL statements to Turso...`);
+
+  for (const statement of statements) {
+    await client.execute(statement);
+    console.log("OK:", statement.slice(0, 50).replace(/\s+/g, " ") + "...");
+  }
+}
+
+async function main() {
   if (!process.env.NEXTAUTH_SECRET) {
     console.warn("WARNING: NEXTAUTH_SECRET is not set. Auth will not work.");
   }
 
-  // Prisma CLI requires a file: URL — never use libsql:// here
   process.env.DATABASE_URL = "file:/tmp/prisma-build.db";
 
   console.log("Running prisma generate...");
   execSync("npx prisma generate", { stdio: "inherit" });
 
-  console.log("Generating schema SQL...");
-  const sql = execSync(
-    "npx prisma migrate diff --from-empty --to-schema-datamodel prisma/schema.prisma --script",
-    { encoding: "utf-8", env: process.env }
-  );
+  const client = getTursoClient();
+  await applySchema(client);
 
-  console.log("Applying schema to Turso...");
-  const httpUrl = tursoUrl.startsWith("libsql://")
-    ? tursoUrl.replace("libsql://", "https://")
-    : tursoUrl;
-  const client = createClient({ url: httpUrl, authToken: tursoToken });
-
-  const statements = sql
-    .split(";")
-    .map((s) => s.trim())
-    .filter((s) => s.length > 0 && !s.startsWith("--"));
-
-  for (const statement of statements) {
-    try {
-      await client.execute(statement);
-    } catch (err) {
-      const msg = err?.message || String(err);
-      if (msg.includes("already exists")) {
-        console.log("Skipping (already exists):", statement.slice(0, 60) + "...");
-        continue;
-      }
-      throw err;
-    }
-  }
-
-  console.log("Running prisma db seed...");
+  console.log("Running prisma db seed (Turso)...");
   execSync("npx prisma db seed", {
     stdio: "inherit",
-    env: { ...process.env, DATABASE_URL: "file:/tmp/prisma-build.db" },
+    env: { ...process.env, NODE_ENV: "production" },
   });
 
   console.log("Running next build...");
