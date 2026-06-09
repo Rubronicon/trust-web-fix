@@ -1,10 +1,9 @@
-import { getServerSession } from "next-auth";
 import { NextResponse } from "next/server";
-import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/db";
+import { safeGetServerSession } from "@/lib/session";
 
 export async function POST(request: Request) {
-  const session = await getServerSession(authOptions);
+  const session = await safeGetServerSession();
   if (!session?.user?.id) {
     return NextResponse.json({ errorKey: "notLoggedIn" }, { status: 401 });
   }

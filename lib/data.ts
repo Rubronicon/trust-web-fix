@@ -1,13 +1,11 @@
-import { getServerSession } from "next-auth";
-import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/db";
-import { formatRelativeDate } from "@/lib/i18n/dates";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
-import { localizeRecommendation } from "@/lib/i18n/recommendation-content";
 import { getLocale } from "@/lib/i18n/server";
 import { localizeProfessional } from "@/lib/i18n/professionals";
+import { mapRecommendationRow } from "@/lib/map-recommendation";
 import { mapProfessional } from "@/lib/map-professional";
 import { toPublicProfessional } from "@/lib/public-professional";
+import { safeGetServerSession } from "@/lib/session";
 import type {
   Category,
   Friendship,
@@ -39,11 +37,16 @@ export async function getCategories(): Promise<Category[]> {
 }
 
 export async function getProfessionals(): Promise<Professional[]> {
+  const locale = await getLocale();
   const data = await prisma.professional.findMany({
     orderBy: { rating: "desc" },
   });
 
-  return data.map(mapProfessional);
+  return data.map((row) => {
+    const mapped = mapProfessional(row);
+    const localized = localizeProfessional(mapped, locale);
+    return toPublicProfessional(localized);
+  });
 }
 
 export async function getProfessionalDetail(
@@ -51,7 +54,7 @@ export async function getProfessionalDetail(
 ): Promise<ProfessionalDetail | null> {
   const locale = await getLocale();
   const t = getDictionary(locale);
-  const session = await getServerSession(authOptions);
+  const session = await safeGetServerSession();
   const userId = session?.user?.id;
 
   const row = await prisma.professional.findUnique({
@@ -81,22 +84,19 @@ export async function getProfessionalDetail(
   }
 
   const basePro = mapProfessional(row);
-  const hebrewProName = row.name;
+  const publicPro = toPublicProfessional(localizeProfessional(basePro, locale));
 
-  const recommendations: Recommendation[] = row.recommendations.map((r) => {
-    const rec: Recommendation = {
-      id: r.id,
-      userId: r.userId,
-      friendName: r.user.fullName,
-      friendAvatar: r.user.avatarChar,
-      professional: basePro,
-      comment: r.comment,
-      date: formatRelativeDate(r.createdAt, t),
-      likes: r.likes,
-      isFriend: userId ? friendIds.has(r.userId) || r.userId === userId : false,
-    };
-    return localizeRecommendation(rec, locale, hebrewProName);
-  });
+  const recommendations: Recommendation[] = row.recommendations.map((r) =>
+    mapRecommendationRow(
+      { ...r, professional: row },
+      locale,
+      t,
+      {
+        isFriend: userId ? friendIds.has(r.userId) || r.userId === userId : false,
+        sharedProfessional: basePro,
+      }
+    )
+  );
 
   const friendRecommendations = recommendations.filter((r) => r.isFriend);
   const userHasRecommended = userId
@@ -104,7 +104,7 @@ export async function getProfessionalDetail(
     : false;
 
   return {
-    professional: localizeProfessional(basePro, locale),
+    professional: publicPro,
     categoryIcon: row.category.icon,
     recommendations,
     friendRecommendations,
@@ -121,29 +121,13 @@ export async function getRecommendations(): Promise<Recommendation[]> {
     orderBy: { createdAt: "desc" },
   });
 
-  return data.map((r) => {
-    const hebrewProName = r.professional.name;
-    const recommendation: Recommendation = {
-      id: r.id,
-      userId: r.userId,
-      friendName: r.user.fullName,
-      friendAvatar: r.user.avatarChar,
-      professional: mapProfessional(r.professional),
-      comment: r.comment,
-      date: formatRelativeDate(r.createdAt, t),
-      likes: r.likes,
-      isFriend: true,
-    };
-    const localized = localizeRecommendation(recommendation, locale, hebrewProName);
-    return {
-      ...localized,
-      professional: toPublicProfessional(localized.professional),
-    };
-  });
+  return data.map((r) =>
+    mapRecommendationRow(r, locale, t, { isFriend: true })
+  );
 }
 
 export async function getCurrentUser(): Promise<Profile | null> {
-  const session = await getServerSession(authOptions);
+  const session = await safeGetServerSession();
   if (!session?.user?.id) return null;
 
   const user = await prisma.user.findUnique({
@@ -162,7 +146,7 @@ export async function getCurrentUser(): Promise<Profile | null> {
 }
 
 export async function getFriends(userId?: string): Promise<Friendship[]> {
-  const session = await getServerSession(authOptions);
+  const session = await safeGetServerSession();
   const uid = userId || session?.user?.id;
   if (!uid) return [];
 
@@ -192,7 +176,7 @@ export async function getFriends(userId?: string): Promise<Friendship[]> {
 }
 
 export async function getFriendRequests(): Promise<Friendship[]> {
-  const session = await getServerSession(authOptions);
+  const session = await safeGetServerSession();
   if (!session?.user?.id) return [];
 
   const data = await prisma.friendship.findMany({
@@ -218,7 +202,7 @@ export async function getFriendRequests(): Promise<Friendship[]> {
 }
 
 export async function searchUsers(query: string): Promise<Profile[]> {
-  const session = await getServerSession(authOptions);
+  const session = await safeGetServerSession();
   if (!session?.user?.id || query.length < 2) return [];
 
   const users = await prisma.user.findMany({
@@ -237,7 +221,7 @@ export async function searchUsers(query: string): Promise<Profile[]> {
 }
 
 export async function getAllUsersForFriendsPage(): Promise<Profile[]> {
-  const session = await getServerSession(authOptions);
+  const session = await safeGetServerSession();
   if (!session?.user?.id) return [];
 
   const users = await prisma.user.findMany({

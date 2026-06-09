@@ -1,15 +1,17 @@
 import PageHeader from "@/components/PageHeader";
 import ProfessionalRequestForm from "@/components/ProfessionalRequestForm";
+import { getCategories, getCurrentUser } from "@/lib/data";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/server";
-import { getCategories, getCurrentUser } from "@/lib/data";
+import { safeLoad } from "@/lib/safe-data";
+import type { Category, Profile } from "@/lib/types";
 
 export default async function RequestPage() {
   const locale = await getLocale();
   const t = getDictionary(locale);
   const [categories, user] = await Promise.all([
-    getCategories(),
-    getCurrentUser(),
+    safeLoad("RequestPage getCategories", getCategories, [] as Category[]),
+    safeLoad("RequestPage getCurrentUser", getCurrentUser, null as Profile | null),
   ]);
 
   return (

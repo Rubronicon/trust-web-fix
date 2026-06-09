@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
-import { getServerSession } from "next-auth";
-import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/db";
+import { safeGetServerSession } from "@/lib/session";
 import { isValidCountry } from "@/lib/countries";
 import { canonicalLocation } from "@/lib/i18n/locations";
 
@@ -18,7 +17,7 @@ export async function POST(req: Request) {
       return NextResponse.json({ errorKey: "missingFields" }, { status: 400 });
     }
 
-    const session = await getServerSession(authOptions);
+    const session = await safeGetServerSession();
     const userId = session?.user?.id;
 
     if (!userId) {

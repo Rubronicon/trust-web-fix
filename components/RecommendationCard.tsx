@@ -45,7 +45,7 @@ export default function RecommendationCard({
           </div>
         </div>
         <div className="flex flex-wrap gap-1.5">
-          {professional.tags.map((tag) => (
+          {(professional.tags ?? []).map((tag) => (
             <span key={tag} className="badge">
               {tag}
             </span>

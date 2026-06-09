@@ -1,11 +1,10 @@
-import { getServerSession } from "next-auth";
 import { NextResponse } from "next/server";
-import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/db";
+import { safeGetServerSession } from "@/lib/session";
 import type { UserRole } from "@/lib/types";
 
 export async function getSessionUser() {
-  const session = await getServerSession(authOptions);
+  const session = await safeGetServerSession();
   if (!session?.user?.id) return null;
 
   const user = await prisma.user.findUnique({

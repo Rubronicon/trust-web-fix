@@ -35,7 +35,7 @@ export default function ProfessionalCard({
       </p>
 
       <div className="flex flex-wrap gap-1.5">
-        {pro.tags.map((tag) => (
+        {(pro.tags ?? []).map((tag) => (
           <span key={tag} className="badge">
             {tag}
           </span>

@@ -2,6 +2,8 @@ import { notFound } from "next/navigation";
 import ProfessionalDetailView from "@/components/ProfessionalDetail";
 import { getCurrentUser, getProfessionalDetail } from "@/lib/data";
 import { getServerI18n } from "@/lib/i18n/server";
+import { safeLoad } from "@/lib/safe-data";
+import type { Profile } from "@/lib/types";
 
 export default async function ProfessionalPage({
   params,
@@ -11,8 +13,8 @@ export default async function ProfessionalPage({
   const { id } = await params;
   const [{ locale }, detail, user] = await Promise.all([
     getServerI18n(),
-    getProfessionalDetail(id),
-    getCurrentUser(),
+    safeLoad("ProfessionalPage getProfessionalDetail", () => getProfessionalDetail(id), null),
+    safeLoad("ProfessionalPage getCurrentUser", getCurrentUser, null as Profile | null),
   ]);
 
   if (!detail) notFound();

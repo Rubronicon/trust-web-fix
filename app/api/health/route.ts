@@ -21,6 +21,11 @@ export async function GET() {
       include: { user: true, professional: true },
       take: 1,
     });
+    await prisma.friendship.findMany({
+      include: { requester: true, addressee: true },
+      take: 1,
+    });
+    await prisma.professionalRequest.count();
     checks.database = "ok";
     return NextResponse.json({ status: "healthy", checks });
   } catch (err) {

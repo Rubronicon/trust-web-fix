@@ -7,7 +7,12 @@ export default async function AdminLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const admin = await requireAdmin();
+  let admin = null;
+  try {
+    admin = await requireAdmin();
+  } catch (error) {
+    console.error("AdminLayout requireAdmin failed:", error);
+  }
   if (!admin) redirect("/auth/login?callbackUrl=/admin");
 
   return (
