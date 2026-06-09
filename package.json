@@ -27,8 +27,7 @@
   },
   "overrides": {
     "@prisma/adapter-libsql": {
-      "@libsql/client": "$@libsql/client",
-      "@libsql/hrana-client": "$@libsql/hrana-client"
+      "@libsql/client": "$@libsql/client"
     }
   },
   "dependencies": {
