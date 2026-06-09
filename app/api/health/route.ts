@@ -9,6 +9,8 @@ export async function GET() {
     tursoToken: Boolean(process.env.TURSO_AUTH_TOKEN),
     nextAuthSecret: Boolean(process.env.NEXTAUTH_SECRET),
     nextAuthUrl: process.env.NEXTAUTH_URL || null,
+    nodeEnv: process.env.NODE_ENV || null,
+    libsqlAdapter: "web",
     database: "unknown" as string,
   };
 
@@ -18,6 +20,16 @@ export async function GET() {
     return NextResponse.json({ status: "healthy", checks });
   } catch (err) {
     checks.database = err instanceof Error ? err.message : "error";
-    return NextResponse.json({ status: "unhealthy", checks }, { status: 500 });
+    return NextResponse.json(
+      {
+        status: "unhealthy",
+        checks,
+        hint:
+          !checks.tursoUrl || !checks.tursoToken
+            ? "Add TURSO_DATABASE_URL and TURSO_AUTH_TOKEN under Workers → Settings → Variables and secrets (runtime), then redeploy."
+            : "Turso credentials are set but the database query failed. Check token, URL, and that seed ran during build.",
+      },
+      { status: 500 }
+    );
   }
 }

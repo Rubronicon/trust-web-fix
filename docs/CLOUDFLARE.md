@@ -51,7 +51,9 @@ openssl rand -base64 32
 
 > If Cloudflare auto-detects Next.js and sets `npm run build`, change it to `npm run build:cloudflare`.
 
-### 2. Add environment variables
+### 2. Add environment variables (runtime — required for the live site)
+
+> **500 errors after deploy?** Build variables only run during `npm run build:cloudflare`. The live Worker needs the same secrets under **Settings → Variables and secrets** (runtime). If `/api/health` shows `tursoUrl: false`, add them here and redeploy.
 
 In the project → **Settings → Variables and secrets**, add:
 
@@ -155,6 +157,13 @@ The free plan limits Workers to ~3 MiB gzipped. If the build exceeds this:
 1. Check build logs for bundle size
 2. Consider Cloudflare Workers Paid ($5/mo) for a 10 MiB limit
 3. Or trim heavy dependencies
+
+### Site shows 500 Internal Server Error
+
+1. Open `https://your-worker-url.workers.dev/api/health`
+2. If `tursoUrl` or `tursoToken` is `false` → add **runtime** variables (see step 2 above), not only **Build** variables under Settings → Builds
+3. If env vars are `true` but `database` has an error → check Turso token and that build logs show “Seed complete”
+4. Set `NEXTAUTH_URL` to your exact Worker URL and redeploy
 
 ### Login doesn’t work
 

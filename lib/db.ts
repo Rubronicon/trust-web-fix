@@ -1,5 +1,6 @@
 import { PrismaClient } from "@prisma/client";
-import { PrismaLibSQL } from "@prisma/adapter-libsql";
+import { PrismaLibSQL as PrismaLibSQLNode } from "@prisma/adapter-libsql";
+import { PrismaLibSQL as PrismaLibSQLWeb } from "@prisma/adapter-libsql/web";
 
 const globalForPrisma = globalThis as unknown as { prisma: PrismaClient };
 
@@ -11,6 +12,14 @@ function normalizeTursoUrl(url: string): string {
   return url;
 }
 
+function useWebLibsqlAdapter(): boolean {
+  return (
+    process.env.CF_PAGES === "1" ||
+    process.env.CLOUDFLARE_WORKER === "1" ||
+    process.env.NODE_ENV === "production"
+  );
+}
+
 function createPrismaClient(): PrismaClient {
   const tursoUrl = process.env.TURSO_DATABASE_URL;
   const tursoToken = process.env.TURSO_AUTH_TOKEN;
@@ -19,15 +28,17 @@ function createPrismaClient(): PrismaClient {
 
   if (isProduction && !tursoUrl && !sqliteUrl) {
     throw new Error(
-      "Production database not configured. Set DATABASE_URL (SQLite on VPS) or TURSO_DATABASE_URL + TURSO_AUTH_TOKEN."
+      "Production database not configured. Set TURSO_DATABASE_URL + TURSO_AUTH_TOKEN in Worker Variables and secrets (runtime), not only Build variables."
     );
   }
 
   if (tursoUrl && tursoToken) {
-    const adapter = new PrismaLibSQL({
+    const config = {
       url: normalizeTursoUrl(tursoUrl),
       authToken: tursoToken,
-    });
+    };
+    const LibsqlAdapter = useWebLibsqlAdapter() ? PrismaLibSQLWeb : PrismaLibSQLNode;
+    const adapter = new LibsqlAdapter(config);
     return new PrismaClient({ adapter });
   }
 

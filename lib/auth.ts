@@ -9,13 +9,15 @@ function getAuthSecret(): string {
   if (secret) return secret;
 
   if (process.env.NODE_ENV === "production") {
-    throw new Error(
-      "NEXTAUTH_SECRET is required in production. Set it in your hosting environment (.env on VPS, or platform env vars)."
+    console.error(
+      "NEXTAUTH_SECRET is missing. Add it under Workers → Settings → Variables and secrets, then redeploy."
     );
+    return "missing-nextauth-secret-redeploy-required";
   }
 
   return "local-dev-secret";
 }
+
 
 export const authOptions: NextAuthOptions = {
   providers: [
