@@ -14,6 +14,7 @@ model User {
   fullName         String
   avatarChar       String           @default("?")
   country          String           @default("IL")
+  role             String           @default("user")
   createdAt        DateTime         @default(now())
   recommendations  Recommendation[]
   sentRequests     Friendship[]     @relation("SentRequests")
@@ -40,6 +41,7 @@ model Professional {
   country         String           @default("IL")
   description     String
   tags            String           @default("[]")
+  translations    String           @default("{}")
   recommendations Recommendation[]
 }
 

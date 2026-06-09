@@ -1,6 +1,7 @@
 import { PrismaClient } from "@prisma/client";
 import { PrismaLibSQL } from "@prisma/adapter-libsql";
 import bcrypt from "bcryptjs";
+import { buildTranslationsFromPrimary } from "../lib/i18n/professional-catalog";
 
 function createPrisma() {
   const tursoUrl = process.env.TURSO_DATABASE_URL;
@@ -69,14 +70,25 @@ async function seedCatalog() {
     const existing = await prisma.professional.findFirst({
       where: { name: pro.name, field: pro.field },
     });
+    const translations = JSON.stringify(
+      buildTranslationsFromPrimary(pro.name, pro.field, pro.description, pro.tags)
+    );
     if (existing) {
       await prisma.professional.update({
         where: { id: existing.id },
-        data: { country: pro.country ?? "IL" },
+        data: {
+          country: pro.country ?? "IL",
+          translations,
+        },
       });
     } else {
       await prisma.professional.create({
-        data: { ...pro, country: pro.country ?? "IL", tags: JSON.stringify(pro.tags) },
+        data: {
+          ...pro,
+          country: pro.country ?? "IL",
+          tags: JSON.stringify(pro.tags),
+          translations,
+        },
       });
     }
   }
@@ -88,15 +100,22 @@ async function seedDemoContent() {
 
   for (const u of demoUsers) {
     const hash = await bcrypt.hash(u.password, 10);
+    const isAdmin = u.email === "yuli@trust.app";
     const user = await prisma.user.upsert({
       where: { email: u.email },
-      update: { fullName: u.fullName, avatarChar: u.avatarChar, country: "IL" },
+      update: {
+        fullName: u.fullName,
+        avatarChar: u.avatarChar,
+        country: "IL",
+        role: isAdmin ? "admin" : "user",
+      },
       create: {
         email: u.email,
         passwordHash: hash,
         fullName: u.fullName,
         avatarChar: u.avatarChar,
         country: "IL",
+        role: isAdmin ? "admin" : "user",
       },
     });
     userRecords.push(user);

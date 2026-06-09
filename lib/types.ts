@@ -1,3 +1,5 @@
+import type { ProfessionalI18n } from "@/lib/i18n/professional-catalog";
+
 export type Category = {
   id: string;
   name: string;
@@ -17,6 +19,7 @@ export type Professional = {
   country: string;
   description: string;
   tags: string[];
+  translations?: ProfessionalI18n;
 };
 
 export type Recommendation = {
@@ -29,12 +32,15 @@ export type Recommendation = {
   likes: number;
 };
 
+export type UserRole = "user" | "admin";
+
 export type Profile = {
   id: string;
   fullName: string;
   avatarChar: string;
   email?: string;
   country?: string;
+  role?: UserRole;
 };
 
 export type Friendship = {

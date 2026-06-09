@@ -1,3 +1,4 @@
+import type { UserRole } from "@/lib/types";
 import "next-auth";
 
 declare module "next-auth" {
@@ -7,7 +8,12 @@ declare module "next-auth" {
       name?: string | null;
       email?: string | null;
       avatarChar?: string;
+      role?: UserRole;
     };
+  }
+
+  interface User {
+    role?: UserRole;
   }
 }
 
@@ -15,5 +21,6 @@ declare module "next-auth/jwt" {
   interface JWT {
     id?: string;
     avatarChar?: string;
+    role?: UserRole;
   }
 }

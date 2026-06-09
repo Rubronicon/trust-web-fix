@@ -27,6 +27,14 @@ export default function UserMenu({ user }: { user: Profile | null }) {
 
   return (
     <div className="flex items-center gap-3">
+      {user.role === "admin" && (
+        <Link
+          href="/admin"
+          className="hidden text-xs font-medium text-calm-600 hover:text-calm-700 sm:block"
+        >
+          {t.nav.admin}
+        </Link>
+      )}
       <Link
         href="/profile"
         className="flex items-center gap-2 rounded-lg px-2 py-1 hover:bg-trust-50 transition-colors"

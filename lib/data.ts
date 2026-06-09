@@ -5,12 +5,14 @@ import { formatRelativeDate } from "@/lib/i18n/dates";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 import { localizeRecommendation } from "@/lib/i18n/recommendation-content";
 import { getLocale } from "@/lib/i18n/server";
+import { parseProfessionalI18n } from "@/lib/i18n/professionals";
 import type {
   Category,
   Friendship,
   Professional,
   Profile,
   Recommendation,
+  UserRole,
 } from "./types";
 
 function parseTags(tags: string): string[] {
@@ -57,6 +59,7 @@ export async function getProfessionals(): Promise<Professional[]> {
     country: p.country,
     description: p.description,
     tags: parseTags(p.tags),
+    translations: parseProfessionalI18n(p.translations),
   }));
 }
 
@@ -86,6 +89,7 @@ export async function getRecommendations(): Promise<Recommendation[]> {
         country: r.professional.country,
         description: r.professional.description,
         tags: parseTags(r.professional.tags),
+        translations: parseProfessionalI18n(r.professional.translations),
       },
       comment: r.comment,
       date: formatRelativeDate(r.createdAt, t),
@@ -110,6 +114,7 @@ export async function getCurrentUser(): Promise<Profile | null> {
     avatarChar: user.avatarChar,
     email: user.email,
     country: user.country,
+    role: user.role as UserRole,
   };
 }
 

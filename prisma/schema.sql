@@ -6,6 +6,7 @@ CREATE TABLE IF NOT EXISTS "User" (
     "fullName" TEXT NOT NULL,
     "avatarChar" TEXT NOT NULL DEFAULT '?',
     "country" TEXT NOT NULL DEFAULT 'IL',
+    "role" TEXT NOT NULL DEFAULT 'user',
     "createdAt" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
@@ -27,6 +28,7 @@ CREATE TABLE IF NOT EXISTS "Professional" (
     "country" TEXT NOT NULL DEFAULT 'IL',
     "description" TEXT NOT NULL,
     "tags" TEXT NOT NULL DEFAULT '[]',
+    "translations" TEXT NOT NULL DEFAULT '{}',
     CONSTRAINT "Professional_categoryId_fkey" FOREIGN KEY ("categoryId") REFERENCES "Category" ("id") ON DELETE RESTRICT ON UPDATE CASCADE
 );
 
@@ -56,4 +58,6 @@ CREATE UNIQUE INDEX IF NOT EXISTS "Friendship_requesterId_addresseeId_key" ON "F
 
 -- Migrations for existing databases (ignored if column already exists)
 ALTER TABLE "User" ADD COLUMN "country" TEXT NOT NULL DEFAULT 'IL';
+ALTER TABLE "User" ADD COLUMN "role" TEXT NOT NULL DEFAULT 'user';
 ALTER TABLE "Professional" ADD COLUMN "country" TEXT NOT NULL DEFAULT 'IL';
+ALTER TABLE "Professional" ADD COLUMN "translations" TEXT NOT NULL DEFAULT '{}';
