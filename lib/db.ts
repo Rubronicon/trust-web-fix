@@ -3,7 +3,7 @@ import { PrismaLibSQL } from "@prisma/adapter-libsql";
 
 const globalForPrisma = globalThis as unknown as { prisma: PrismaClient };
 
-/** Netlify/Vercel serverless works more reliably with HTTPS than libsql:// WebSockets */
+/** Use HTTPS for Turso in serverless/edge (avoids WebSocket issues on Workers) */
 function normalizeTursoUrl(url: string): string {
   if (url.startsWith("libsql://")) {
     return url.replace("libsql://", "https://");
