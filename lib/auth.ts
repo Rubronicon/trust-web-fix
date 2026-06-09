@@ -3,6 +3,22 @@ import CredentialsProvider from "next-auth/providers/credentials";
 import bcrypt from "bcryptjs";
 import { prisma } from "@/lib/db";
 
+function getAuthSecret(): string {
+  const secret = process.env.NEXTAUTH_SECRET;
+  if (secret) return secret;
+
+  if (
+    process.env.NODE_ENV === "production" &&
+    (process.env.NETLIFY || process.env.VERCEL)
+  ) {
+    throw new Error(
+      "NEXTAUTH_SECRET is required in production. Add it in Netlify environment variables."
+    );
+  }
+
+  return "local-dev-secret";
+}
+
 export const authOptions: NextAuthOptions = {
   providers: [
     CredentialsProvider({
@@ -56,9 +72,5 @@ export const authOptions: NextAuthOptions = {
   pages: {
     signIn: "/auth/login",
   },
-  secret:
-    process.env.NEXTAUTH_SECRET ||
-    (process.env.NODE_ENV === "production"
-      ? undefined
-      : "local-dev-secret"),
+  secret: getAuthSecret(),
 };

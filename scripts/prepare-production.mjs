@@ -32,7 +32,10 @@ async function main() {
   );
 
   console.log("Applying schema to Turso...");
-  const client = createClient({ url: tursoUrl, authToken: tursoToken });
+  const httpUrl = tursoUrl.startsWith("libsql://")
+    ? tursoUrl.replace("libsql://", "https://")
+    : tursoUrl;
+  const client = createClient({ url: httpUrl, authToken: tursoToken });
 
   const statements = sql
     .split(";")

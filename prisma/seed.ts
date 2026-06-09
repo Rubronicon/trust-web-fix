@@ -7,7 +7,10 @@ function createPrisma() {
   const tursoToken = process.env.TURSO_AUTH_TOKEN;
 
   if (tursoUrl && tursoToken) {
-    const adapter = new PrismaLibSQL({ url: tursoUrl, authToken: tursoToken });
+    const url = tursoUrl.startsWith("libsql://")
+      ? tursoUrl.replace("libsql://", "https://")
+      : tursoUrl;
+    const adapter = new PrismaLibSQL({ url, authToken: tursoToken });
     return new PrismaClient({ adapter });
   }
 
