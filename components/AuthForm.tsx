@@ -158,12 +158,13 @@ export default function AuthForm({
           <input
             type="password"
             required
-            minLength={6}
+            minLength={isLogin ? undefined : 6}
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             className="input"
             placeholder={t.auth.passwordPlaceholder}
             dir="ltr"
+            autoComplete={isLogin ? "current-password" : "new-password"}
           />
         </div>
 
