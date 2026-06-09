@@ -174,7 +174,8 @@ const en = {
   country: {
     label: "Country",
     select: "Select country",
-    hint: "Where you are located — independent of display language",
+    all: "All countries",
+    hint: "Choose which country to browse — independent of your display language",
   },
   locations: {
     all: "All",

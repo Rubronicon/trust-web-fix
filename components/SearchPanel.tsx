@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import CountrySelector from "@/components/CountrySelector";
 import ProfessionalCard from "@/components/ProfessionalCard";
 import { useLocale, useTranslations } from "@/components/LocaleProvider";
-import type { CountryCode } from "@/lib/countries";
+import type { SearchCountry } from "@/lib/types";
 import { getLocalizedCategory } from "@/lib/i18n/categories";
 import { getLocationOptions } from "@/lib/i18n/locations";
 import { localizeProfessionals } from "@/lib/i18n/professionals";
@@ -18,11 +18,10 @@ export default function SearchPanel({
 }: {
   professionals: Professional[];
   categories: Category[];
-  selectedCountry: CountryCode;
+  selectedCountry: SearchCountry;
 }) {
   const { locale } = useLocale();
   const t = useTranslations();
-  const locations = getLocationOptions(locale, t.locations.all);
 
   const defaultFilters: SearchFilters = {
     query: "",
@@ -34,6 +33,11 @@ export default function SearchPanel({
   };
 
   const [filters, setFilters] = useState<SearchFilters>(defaultFilters);
+
+  const locations = useMemo(
+    () => getLocationOptions(locale, filters.country, t.locations.all),
+    [locale, filters.country, t.locations.all]
+  );
 
   useEffect(() => {
     setFilters((prev) => ({
@@ -69,16 +73,21 @@ export default function SearchPanel({
       .sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
   }, [professionals, filters, locale, allLocationLabels]);
 
-  function handleCountryChange(country: CountryCode) {
-    setFilters((prev) => ({ ...prev, country }));
+  function handleCountryChange(country: SearchCountry) {
+    setFilters((prev) => ({
+      ...prev,
+      country,
+      location: t.locations.all,
+    }));
   }
 
   return (
     <div className="animate-fade-in">
       <div className="card mb-6 space-y-4">
         <CountrySelector
-          value={filters.country as CountryCode}
+          value={filters.country}
           onChange={handleCountryChange}
+          allowAll
           persist
         />
         <p className="text-xs text-trust-400 -mt-2">{t.country.hint}</p>

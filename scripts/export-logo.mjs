@@ -1,11 +1,16 @@
-import { readFileSync, writeFileSync } from "fs";
-import { Resvg } from "@resvg/resvg-js";
+/**
+ * Logo source of truth: public/logo.png (brand wordmark).
+ * Favicon / app icon: app/icon.png, public/favicon.ico
+ *
+ * After replacing public/logo.png, regenerate icons with:
+ *   python scripts/generate-icons.py
+ */
+import { existsSync } from "fs";
 
-const svg = readFileSync("public/logo.svg", "utf-8");
-const resvg = new Resvg(svg, {
-  fitTo: { mode: "width", value: 512 },
-});
-const pngData = resvg.render();
-const pngBuffer = pngData.asPng();
-writeFileSync("public/logo.png", pngBuffer);
-console.log("Created public/logo.png (512x512)");
+if (!existsSync("public/logo.png")) {
+  console.error("Missing public/logo.png");
+  process.exit(1);
+}
+
+console.log("Logo: public/logo.png");
+console.log("To regenerate favicon/app icon, run: python scripts/generate-icons.py");

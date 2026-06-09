@@ -1,10 +1,14 @@
 import { NextResponse } from "next/server";
-import { COUNTRY_COOKIE, isValidCountry } from "@/lib/countries";
+import {
+  COUNTRY_COOKIE,
+  SEARCH_COUNTRY_ALL,
+  isValidCountry,
+} from "@/lib/countries";
 
 export async function POST(request: Request) {
   const { country } = await request.json();
 
-  if (!country || !isValidCountry(country)) {
+  if (country !== SEARCH_COUNTRY_ALL && (!country || !isValidCountry(country))) {
     return NextResponse.json({ error: "invalid_country" }, { status: 400 });
   }
 

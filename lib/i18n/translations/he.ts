@@ -176,7 +176,8 @@ const he: TranslationDict = {
   country: {
     label: "מדינה",
     select: "בחרו מדינה",
-    hint: "איפה אתם נמצאים — בנפרד משפת התצוגה",
+    all: "כל המדינות",
+    hint: "בחרו באיזו מדינה לחפש — בלי קשר לשפת התצוגה",
   },
   locations: {
     all: "הכל",

@@ -175,7 +175,8 @@ const fr: TranslationDict = {
   country: {
     label: "Pays",
     select: "Choisir le pays",
-    hint: "L'endroit où vous êtes situé — indépendant de la langue d'affichage",
+    all: "Tous les pays",
+    hint: "Choisissez le pays à parcourir — indépendamment de la langue d'affichage",
   },
   locations: {
     all: "Tous",

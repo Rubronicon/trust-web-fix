@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useTranslations } from "@/components/LocaleProvider";
 import CountrySelector from "@/components/CountrySelector";
-import { DEFAULT_COUNTRY, type CountryCode } from "@/lib/countries";
+import type { CountryCode } from "@/lib/countries";
 import { resolveApiError } from "@/lib/i18n/api-errors";
 
 type Mode = "login" | "signup";
@@ -23,7 +23,7 @@ export default function AuthForm({
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [fullName, setFullName] = useState("");
-  const [country, setCountry] = useState<CountryCode>(DEFAULT_COUNTRY);
+  const [country, setCountry] = useState<CountryCode | "">("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
@@ -120,7 +120,8 @@ export default function AuthForm({
             </div>
             <CountrySelector
               value={country}
-              onChange={setCountry}
+              onChange={(c) => c !== "all" && setCountry(c)}
+              required
               className="[&_label]:text-sm [&_label]:text-trust-700 [&_select]:rounded-xl [&_select]:py-2.5"
             />
           </>

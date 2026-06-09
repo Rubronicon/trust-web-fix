@@ -16,7 +16,10 @@ export async function POST(request: Request) {
       return NextResponse.json(apiError("passwordTooShort"), { status: 400 });
     }
 
-    const userCountry = country && isValidCountry(country) ? country : "IL";
+    if (!country || !isValidCountry(country)) {
+      return NextResponse.json(apiError("missingFields"), { status: 400 });
+    }
+    const userCountry = country;
 
     const existing = await prisma.user.findUnique({ where: { email } });
     if (existing) {

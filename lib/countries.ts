@@ -15,8 +15,8 @@ export const COUNTRIES = [
 
 export type CountryCode = (typeof COUNTRIES)[number];
 
-export const DEFAULT_COUNTRY: CountryCode = "IL";
 export const COUNTRY_COOKIE = "trust_country";
+export const SEARCH_COUNTRY_ALL = "all" as const;
 
 export const countryConfig: Record<
   CountryCode,

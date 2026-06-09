@@ -24,11 +24,8 @@ export default function Navbar({ user }: { user: Profile | null }) {
   return (
     <header className="sticky top-0 z-50 border-b border-trust-100/80 bg-white/85 backdrop-blur-md">
       <nav className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
-        <Link href="/" className="flex items-center gap-2 shrink-0 group">
-          <Logo size={38} />
-          <span className="text-xl font-bold bg-gradient-to-l from-trust-700 to-calm-600 bg-clip-text text-transparent">
-            Trust
-          </span>
+        <Link href="/" className="flex shrink-0 items-center group" aria-label="Trust">
+          <Logo height={40} priority className="sm:h-10" />
         </Link>
 
         <div className="hidden items-center gap-0.5 md:flex flex-1 justify-center max-w-2xl mx-2">

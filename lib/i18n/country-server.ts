@@ -1,29 +1,25 @@
 import { cookies } from "next/headers";
-import { getServerSession } from "next-auth";
-import { authOptions } from "@/lib/auth";
-import { prisma } from "@/lib/db";
 import {
   COUNTRY_COOKIE,
-  DEFAULT_COUNTRY,
+  SEARCH_COUNTRY_ALL,
   isValidCountry,
   type CountryCode,
 } from "@/lib/countries";
+import type { SearchCountry } from "@/lib/types";
 
-export async function getCountry(): Promise<CountryCode> {
-  const session = await getServerSession(authOptions);
-  if (session?.user?.id) {
-    const user = await prisma.user.findUnique({
-      where: { id: session.user.id },
-      select: { country: true },
-    });
-    if (user?.country && isValidCountry(user.country)) {
-      return user.country;
-    }
-  }
-
+/** Search/browse country from cookie only — never tied to UI language. */
+export async function getSearchCountry(): Promise<SearchCountry> {
   const cookieStore = await cookies();
   const value = cookieStore.get(COUNTRY_COOKIE)?.value;
+
+  if (value === SEARCH_COUNTRY_ALL) return "all";
   if (value && isValidCountry(value)) return value;
 
-  return DEFAULT_COUNTRY;
+  return "all";
 }
+
+export async function getCountry(): Promise<SearchCountry> {
+  return getSearchCountry();
+}
+
+export type { CountryCode };

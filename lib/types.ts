@@ -48,10 +48,12 @@ export type Friendship = {
 
 export type SortOption = "rating-desc" | "rating-asc" | "reviews-desc" | "name-asc";
 
+export type SearchCountry = import("@/lib/countries").CountryCode | "all";
+
 export type SearchFilters = {
   query: string;
   categoryId: string;
-  country: string;
+  country: SearchCountry;
   location: string;
   minRating: number;
   sort: SortOption;

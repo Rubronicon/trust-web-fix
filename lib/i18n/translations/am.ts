@@ -176,7 +176,8 @@ const am: TranslationDict = {
   country: {
     label: "ሀገር",
     select: "ሀገር ይምረጡ",
-    hint: "ያሉበት ቦታ — ከማሳያ ቋንቋ ጋር ያልተያያዘ",
+    all: "ሁሉም ሀገሮች",
+    hint: "ለመፈለግ የሚፈልጉትን ሀገር ይምረጡ — ከማሳያ ቋንቋ ጋር ያልተያያዘ",
   },
   locations: {
     all: "ሁሉም",

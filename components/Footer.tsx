@@ -11,12 +11,9 @@ export default function Footer() {
     <footer className="border-t border-trust-100/80 bg-white/80 backdrop-blur-sm">
       <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
         <div className="flex flex-col items-center gap-4 text-center sm:flex-row sm:justify-between sm:text-start">
-          <div className="flex items-center gap-2">
-            <Logo size={32} />
-            <span className="font-bold bg-gradient-to-l from-trust-700 to-calm-600 bg-clip-text text-transparent">
-              Trust
-            </span>
-          </div>
+          <Link href="/" className="flex items-center" aria-label="Trust">
+            <Logo height={36} />
+          </Link>
 
           <p className="text-sm text-trust-500">{t.footer.tagline}</p>
 

@@ -15,8 +15,11 @@ export default function Hero() {
 
       <div className="relative mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28">
         <div className="mx-auto max-w-2xl text-center">
-          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-calm-200 bg-white/70 px-4 py-1.5 text-sm text-trust-600 backdrop-blur-sm animate-fade-in">
-            <Logo size={22} />
+          <div className="mb-8 flex justify-center animate-fade-in">
+            <Logo height={56} className="sm:h-16" priority />
+          </div>
+
+          <div className="mb-6 inline-flex items-center rounded-full border border-calm-200 bg-white/70 px-4 py-1.5 text-sm text-trust-600 backdrop-blur-sm animate-fade-in">
             <span>{t.hero.badge}</span>
           </div>
 
