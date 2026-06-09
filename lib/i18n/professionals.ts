@@ -52,6 +52,7 @@ export function localizeProfessional(
     field: block.field,
     description: block.description,
     tags: block.tags,
+    address: block.address ?? professional.address,
     location: localizeLocation(professional.location, locale),
   };
 }

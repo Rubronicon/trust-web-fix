@@ -58,6 +58,10 @@ model Professional {
   location        String
   country         String           @default("IL")
   description     String
+  address         String           @default("")
+  phone           String           @default("")
+  email           String           @default("")
+  website         String           @default("")
   tags            String           @default("[]")
   translations    String           @default("{}")
   recommendations Recommendation[]

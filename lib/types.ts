@@ -18,18 +18,32 @@ export type Professional = {
   location: string;
   country: string;
   description: string;
+  address: string;
+  phone: string;
+  email: string;
+  website: string;
   tags: string[];
   translations?: ProfessionalI18n;
 };
 
 export type Recommendation = {
   id: string;
+  userId: string;
   friendName: string;
   friendAvatar: string;
   professional: Professional;
   comment: string;
   date: string;
   likes: number;
+  isFriend?: boolean;
+};
+
+export type ProfessionalDetail = {
+  professional: Professional;
+  categoryIcon: string;
+  recommendations: Recommendation[];
+  friendRecommendations: Recommendation[];
+  userHasRecommended: boolean;
 };
 
 export type UserRole = "user" | "admin";

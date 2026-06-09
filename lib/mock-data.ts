@@ -45,6 +45,8 @@ export const categories: Category[] = [
   },
 ];
 
+const emptyContact = { address: "", phone: "", email: "", website: "" };
+
 export const professionals: Professional[] = [
   {
     id: "1",
@@ -57,6 +59,10 @@ export const professionals: Professional[] = [
     country: "IL",
     description: "מומחית בטיפול בחרדה ודיכאון, גישה חמה ואמפתית.",
     tags: ["חרדה", "דיכאון", "CBT"],
+    address: "רחוב דיזנגוף 120, תל אביב",
+    phone: "03-555-1234",
+    email: "sarah.cohen@example.co.il",
+    website: "www.sarahcohen.co.il",
   },
   {
     id: "2",
@@ -69,6 +75,8 @@ export const professionals: Professional[] = [
     country: "IL",
     description: "עבודה מדויקת, מחירים הוגנים, זמינות גבוהה.",
     tags: ["דחוף", "מומלץ", "אמין"],
+    ...emptyContact,
+    phone: "052-555-7890",
   },
   {
     id: "3",
@@ -81,6 +89,10 @@ export const professionals: Professional[] = [
     country: "IL",
     description: "מקשיבה, סבלנית, ומסבירה הכל בפשטות.",
     tags: ["משפחה", "ילדים", "מקצועית"],
+    address: "רחוב סוקולוב 45, הרצליה",
+    phone: "09-555-4567",
+    email: "michal@example.co.il",
+    website: "",
   },
   {
     id: "4",
@@ -93,6 +105,7 @@ export const professionals: Professional[] = [
     country: "IL",
     description: "שיפוצים קטנים וגדולים, עבודה נקייה ומסודרת.",
     tags: ["שיפוצים", "נקי", "מדויק"],
+    ...emptyContact,
   },
   {
     id: "5",
@@ -105,6 +118,10 @@ export const professionals: Professional[] = [
     country: "IL",
     description: "מתמחה בדיני עבודה ונדל״ן, ייצוג מקצועי ואכפתי.",
     tags: ["עבודה", "נדל״ן", "מומחית"],
+    address: "רחוב רוטשילד 22, תל אביב",
+    phone: "03-555-9012",
+    email: "ronit@example.co.il",
+    website: "ronitbarak.co.il",
   },
   {
     id: "6",
@@ -117,6 +134,7 @@ export const professionals: Professional[] = [
     country: "IL",
     description: "טיפול קוגניטיבי-התנהגותי לילדים ומבוגרים.",
     tags: ["CBT", "ילדים", "חרדה"],
+    ...emptyContact,
   },
   {
     id: "7",
@@ -129,6 +147,7 @@ export const professionals: Professional[] = [
     country: "IL",
     description: "טיפולי פנים מתקדמים, גישה עדינה ומקצועית.",
     tags: ["פנים", "אנטי אייג׳ינג", "מומלצת"],
+    ...emptyContact,
   },
   {
     id: "8",
@@ -141,6 +160,7 @@ export const professionals: Professional[] = [
     country: "IL",
     description: "עבודות חשמל לבית ולעסק, זמין גם בסופ״ש.",
     tags: ["דחוף", "מוסמך", "אמין"],
+    ...emptyContact,
   },
   {
     id: "9",
@@ -153,6 +173,7 @@ export const professionals: Professional[] = [
     country: "IL",
     description: "הכנה לבגרות ושיחה יומיומית, סבלנות וחום.",
     tags: ["בגרות", "שיחה", "מומלצת"],
+    ...emptyContact,
   },
   {
     id: "10",
@@ -165,12 +186,14 @@ export const professionals: Professional[] = [
     country: "IL",
     description: "תיקון מחשבים, התקנות ורשתות — שירות עד הבית.",
     tags: ["תיקון", "רשתות", "מהיר"],
+    ...emptyContact,
   },
 ];
 
 export const recommendations: Recommendation[] = [
   {
     id: "1",
+    userId: "mock-noa",
     friendName: "נועה",
     friendAvatar: "נ",
     professional: professionals[0],
@@ -181,6 +204,7 @@ export const recommendations: Recommendation[] = [
   },
   {
     id: "2",
+    userId: "mock-dani",
     friendName: "דני",
     friendAvatar: "ד",
     professional: professionals[1],
@@ -191,6 +215,7 @@ export const recommendations: Recommendation[] = [
   },
   {
     id: "3",
+    userId: "mock-michal",
     friendName: "מיכל",
     friendAvatar: "מ",
     professional: professionals[2],
@@ -201,6 +226,7 @@ export const recommendations: Recommendation[] = [
   },
   {
     id: "4",
+    userId: "mock-amit",
     friendName: "עמית",
     friendAvatar: "ע",
     professional: professionals[3],
@@ -211,6 +237,7 @@ export const recommendations: Recommendation[] = [
   },
   {
     id: "5",
+    userId: "mock-lior",
     friendName: "ליאור",
     friendAvatar: "ל",
     professional: professionals[4],

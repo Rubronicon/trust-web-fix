@@ -5,6 +5,7 @@ export type ProfessionalI18nBlock = {
   field: string;
   description: string;
   tags: string[];
+  address?: string;
 };
 
 export type ProfessionalI18n = Partial<Record<Locale, ProfessionalI18nBlock>>;
@@ -17,6 +18,7 @@ export const PROFESSIONAL_CATALOG: Record<string, ProfessionalI18n> = {
       field: "פסיכיאטרית",
       description: "מומחית בטיפול בחרדה ודיכאון, גישה חמה ואמפתית.",
       tags: ["חרדה", "דיכאון", "CBT"],
+      address: "רחוב דיזנגוף 120, תל אביב",
     },
     en: {
       name: "Dr. Sarah Cohen",
@@ -24,36 +26,42 @@ export const PROFESSIONAL_CATALOG: Record<string, ProfessionalI18n> = {
       description:
         "Specialist in anxiety and depression treatment, warm and empathetic approach.",
       tags: ["Anxiety", "Depression", "CBT"],
+      address: "120 Dizengoff St, Tel Aviv",
     },
     ru: {
       name: "Др. Сара Коэн",
       field: "Психиатр",
       description: "Специалист по лечению тревоги и депрессии, тёплый и эмпатичный подход.",
       tags: ["Тревога", "Депрессия", "КПТ"],
+      address: "ул. Дизенгоф, 120, Тель-Авив",
     },
     fr: {
       name: "Dr Sarah Cohen",
       field: "Psychiatre",
       description: "Spécialiste du traitement de l'anxiété et de la dépression.",
       tags: ["Anxiété", "Dépression", "TCC"],
+      address: "120 rue Dizengoff, Tel Aviv",
     },
     ar: {
       name: "د. سارة كوهين",
       field: "طبيبة نفسية",
       description: "متخصصة في علاج القلق والاكتئاب، نهج دافئ ومتعاطف.",
       tags: ["قلق", "اكتئاب", "CBT"],
+      address: "شارع ديزنغوف 120، تل أبيب",
     },
     am: {
       name: "ዶ/ር ሳራ ኮሄን",
       field: "ስነ-አእምሮ ሐኪም",
       description: "በጭንቀት እና በድpression ሕክምና ላይ ልዩ ባለሙያ።",
       tags: ["ጭንቀት", "ድpression", "CBT"],
+      address: "ዲዘንጎፍ መንገድ 120፣ ቴል አቪቭ",
     },
     es: {
       name: "Dra. Sarah Cohen",
       field: "Psiquiatra",
       description: "Especialista en ansiedad y depresión, enfoque cálido y empático.",
       tags: ["Ansiedad", "Depresión", "TCC"],
+      address: "Calle Dizengoff 120, Tel Aviv",
     },
   },
   "יוסי לוי": {
@@ -66,13 +74,13 @@ export const PROFESSIONAL_CATALOG: Record<string, ProfessionalI18n> = {
     es: { name: "Yossi Levi", field: "Fontanero", description: "Trabajo preciso, precios justos, alta disponibilidad.", tags: ["Urgente", "Recomendado", "Fiable"] },
   },
   "ד״ר מיכל אברהם": {
-    he: { name: "ד״ר מיכל אברהם", field: "רופאת משפחה", description: "מקשיבה, סבלנית, ומסבירה הכל בפשטות.", tags: ["משפחה", "ילדים", "מקצועית"] },
-    en: { name: "Dr. Michal Abraham", field: "Family doctor", description: "Attentive, patient, and explains everything simply.", tags: ["Family", "Children", "Professional"] },
-    ru: { name: "Др. Михаль Авраам", field: "Семейный врач", description: "Внимательная, терпеливая, всё объясняет просто.", tags: ["Семья", "Дети", "Профессионал"] },
-    fr: { name: "Dr Michal Abraham", field: "Médecin de famille", description: "À l'écoute, patiente, explique tout simplement.", tags: ["Famille", "Enfants", "Professionnelle"] },
-    ar: { name: "د. ميخال أبراهام", field: "طبيبة عائلية", description: "منصتة، صبورة، وتشرح كل شيء ببساطة.", tags: ["عائلة", "أطفال", "محترفة"] },
-    am: { name: "ዶ/ር ሚካል አብርሃም", field: "የቤተሰብ ዶክተር", description: "ሰምታ፣ ትዕግስታ ያለች፣ ሁሉን በቀላሉ ታስረዳለች።", tags: ["ቤተሰብ", "ልጆች", "ሙያዊ"] },
-    es: { name: "Dra. Michal Abraham", field: "Médica de familia", description: "Atenta, paciente y explica todo con sencillez.", tags: ["Familia", "Niños", "Profesional"] },
+    he: { name: "ד״ר מיכל אברהם", field: "רופאת משפחה", description: "מקשיבה, סבלנית, ומסבירה הכל בפשטות.", tags: ["משפחה", "ילדים", "מקצועית"], address: "רחוב סוקולוב 45, הרצליה" },
+    en: { name: "Dr. Michal Abraham", field: "Family doctor", description: "Attentive, patient, and explains everything simply.", tags: ["Family", "Children", "Professional"], address: "45 Sokolov St, Herzliya" },
+    ru: { name: "Др. Михаль Авраам", field: "Семейный врач", description: "Внимательная, терпеливая, всё объясняет просто.", tags: ["Семья", "Дети", "Профессионал"], address: "ул. Соколов, 45, Герцлия" },
+    fr: { name: "Dr Michal Abraham", field: "Médecin de famille", description: "À l'écoute, patiente, explique tout simplement.", tags: ["Famille", "Enfants", "Professionnelle"], address: "45 rue Sokolov, Herzliya" },
+    ar: { name: "د. ميخال أبراهام", field: "طبيبة عائلية", description: "منصتة، صبورة، وتشرح كل شيء ببساطة.", tags: ["عائلة", "أطفال", "محترفة"], address: "شارع سوكولوف 45، هرتسليا" },
+    am: { name: "ዶ/ር ሚካል አብርሃም", field: "የቤተሰብ ዶክተር", description: "ሰምታ፣ ትዕግስታ ያለች፣ ሁሉን በቀላሉ ታስረዳለች።", tags: ["ቤተሰብ", "ልጆች", "ሙያዊ"], address: "ሶኮሎቭ መንገድ 45፣ ሄርዝሊያ" },
+    es: { name: "Dra. Michal Abraham", field: "Médica de familia", description: "Atenta, paciente y explica todo con sencillez.", tags: ["Familia", "Niños", "Profesional"], address: "Calle Sokolov 45, Herzliya" },
   },
   "אבי שמש": {
     he: { name: "אבי שמש", field: "שיפוצניק", description: "שיפוצים קטנים וגדולים, עבודה נקייה ומסודרת.", tags: ["שיפוצים", "נקי", "מדויק"] },
@@ -84,13 +92,13 @@ export const PROFESSIONAL_CATALOG: Record<string, ProfessionalI18n> = {
     es: { name: "Avi Shemesh", field: "Manitas", description: "Reformas pequeñas y grandes, trabajo limpio y ordenado.", tags: ["Reformas", "Limpio", "Preciso"] },
   },
   "עו״ד רונית ברק": {
-    he: { name: "עו״ד רונית ברק", field: "עורכת דין", description: "מתמחה בדיני עבודה ונדל״ן, ייצוג מקצועי ואכפתי.", tags: ["עבודה", "נדל״ן", "מומחית"] },
-    en: { name: "Adv. Ronit Barak", field: "Lawyer", description: "Specializes in labor and real estate law, professional and caring representation.", tags: ["Labor", "Real estate", "Expert"] },
-    ru: { name: "Адв. Ронит Барак", field: "Адвокат", description: "Специализация: трудовое и недвижимое право.", tags: ["Труд", "Недвижимость", "Эксперт"] },
-    fr: { name: "Me Ronit Barak", field: "Avocate", description: "Droit du travail et immobilier, représentation professionnelle.", tags: ["Travail", "Immobilier", "Experte"] },
-    ar: { name: "المحامية رونيت باراك", field: "محامية", description: "متخصصة في قانون العمل والعقارات.", tags: ["عمل", "عقارات", "خبيرة"] },
-    am: { name: "አቶ ሮኒት ባራክ", field: "ጠበቃ", description: "በስራ እና በንግድ ንብረት ሕግ ላይ ልዩ ባለሙያ።", tags: ["ስራ", "ንግድ ንብረት", "ባለሙያ"] },
-    es: { name: "Abg. Ronit Barak", field: "Abogada", description: "Especialista en derecho laboral e inmobiliario, representación profesional y cercana.", tags: ["Laboral", "Inmobiliario", "Experta"] },
+    he: { name: "עו״ד רונית ברק", field: "עורכת דין", description: "מתמחה בדיני עבודה ונדל״ן, ייצוג מקצועי ואכפתי.", tags: ["עבודה", "נדל״ן", "מומחית"], address: "רחוב רוטשילד 22, תל אביב" },
+    en: { name: "Adv. Ronit Barak", field: "Lawyer", description: "Specializes in labor and real estate law, professional and caring representation.", tags: ["Labor", "Real estate", "Expert"], address: "22 Rothschild Blvd, Tel Aviv" },
+    ru: { name: "Адв. Ронит Барак", field: "Адвокат", description: "Специализация: трудовое и недвижимое право.", tags: ["Труд", "Недвижимость", "Эксперт"], address: "бул. Ротшильд, 22, Тель-Авив" },
+    fr: { name: "Me Ronit Barak", field: "Avocate", description: "Droit du travail et immobilier, représentation professionnelle.", tags: ["Travail", "Immobilier", "Experte"], address: "22 bd Rothschild, Tel Aviv" },
+    ar: { name: "المحامية رونيت باراك", field: "محامية", description: "متخصصة في قانون العمل والعقارات.", tags: ["عمل", "عقارات", "خبيرة"], address: "شارع روتشيلد 22، تل أبيب" },
+    am: { name: "አቶ ሮኒት ባራክ", field: "ጠበቃ", description: "በስራ እና በንግድ ንብረት ሕግ ላይ ልዩ ባለሙያ።", tags: ["ስራ", "ንግድ ንብረት", "ባለሙያ"], address: "ሮትሺልድ መንገድ 22፣ ቴል አቪቭ" },
+    es: { name: "Abg. Ronit Barak", field: "Abogada", description: "Especialista en derecho laboral e inmobiliario, representación profesional y cercana.", tags: ["Laboral", "Inmobiliario", "Experta"], address: "Bulevar Rothschild 22, Tel Aviv" },
   },
   "ד״ר אלון פרץ": {
     he: { name: "ד״ר אלון פרץ", field: "פסיכולוג קליני", description: "טיפול קוגניטיבי-התנהגותי לילדים ומבוגרים.", tags: ["CBT", "ילדים", "חרדה"] },
@@ -168,11 +176,21 @@ export function buildTranslationsFromPrimary(
   tags: string[]
 ): ProfessionalI18n {
   const catalog = PROFESSIONAL_CATALOG[name];
-  if (catalog) return catalog;
+  if (catalog) return { ...catalog };
 
   const he: ProfessionalI18nBlock = { name, field, description, tags };
   return {
     he,
     en: { name, field, description, tags },
   };
+}
+
+/** Full catalog translations for seeding — always prefers the curated 7-locale catalog. */
+export function seedTranslationsFor(
+  name: string,
+  field: string,
+  description: string,
+  tags: string[]
+): ProfessionalI18n {
+  return buildTranslationsFromPrimary(name, field, description, tags);
 }

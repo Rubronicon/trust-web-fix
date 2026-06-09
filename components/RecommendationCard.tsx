@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { StarIcon } from "@/components/icons";
 import { useTranslations } from "@/components/LocaleProvider";
 import type { Recommendation } from "@/lib/types";
@@ -27,7 +28,10 @@ export default function RecommendationCard({
         </div>
       </div>
 
-      <div className="mb-4 rounded-xl border border-trust-100 bg-trust-50/50 p-4">
+      <Link
+        href={`/professional/${professional.id}`}
+        className="mb-4 block rounded-xl border border-trust-100 bg-trust-50/50 p-4 transition-colors hover:border-trust-200"
+      >
         <div className="mb-2 flex items-center justify-between gap-2">
           <div className="min-w-0">
             <h3 className="font-semibold text-trust-900 truncate">{professional.name}</h3>
@@ -47,9 +51,9 @@ export default function RecommendationCard({
             </span>
           ))}
         </div>
-      </div>
+      </Link>
 
-      <p className="mb-4 text-sm leading-relaxed text-trust-700">{comment}</p>
+      <p className="mb-4 text-sm leading-relaxed text-trust-700 whitespace-pre-wrap">{comment}</p>
 
       <div className="flex items-center gap-4 border-t border-trust-100 pt-3 text-sm text-trust-500">
         <button type="button" className="btn-ghost !px-0 !py-0 text-sm">

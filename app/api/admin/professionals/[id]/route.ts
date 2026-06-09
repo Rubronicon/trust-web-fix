@@ -13,6 +13,10 @@ function serializeProfessional(p: {
   location: string;
   country: string;
   description: string;
+  address: string;
+  phone: string;
+  email: string;
+  website: string;
   tags: string;
   translations: string;
 }) {
@@ -62,6 +66,10 @@ export async function PATCH(
       location: body.location ?? existing.location,
       country: body.country ?? existing.country,
       description,
+      address: body.address ?? existing.address,
+      phone: body.phone ?? existing.phone,
+      email: body.email ?? existing.email,
+      website: body.website ?? existing.website,
       tags: JSON.stringify(tags),
       translations: JSON.stringify(translations),
     },

@@ -18,6 +18,10 @@ export type AdminProfessional = {
   location: string;
   country: string;
   description: string;
+  address: string;
+  phone: string;
+  email: string;
+  website: string;
   tags: string[];
   translations: ProfessionalI18n;
 };
@@ -31,6 +35,10 @@ const emptyForm: AdminProfessional = {
   location: "",
   country: "IL",
   description: "",
+  address: "",
+  phone: "",
+  email: "",
+  website: "",
   tags: [],
   translations: {},
 };
@@ -88,6 +96,7 @@ export default function ProfessionalForm({
           field: form.field,
           description: form.description,
           tags: form.tags,
+          address: form.address,
         },
       };
       await onSave({ ...form, translations });
@@ -172,6 +181,42 @@ export default function ProfessionalForm({
         />
       </div>
 
+      <div className="grid gap-4 sm:grid-cols-2">
+        <div>
+          <label className="mb-1 block text-xs font-medium text-trust-500">{t.admin.address}</label>
+          <input
+            value={form.address}
+            onChange={(e) => setForm({ ...form, address: e.target.value })}
+            className="w-full rounded-lg border border-trust-200 px-3 py-2 text-sm"
+          />
+        </div>
+        <div>
+          <label className="mb-1 block text-xs font-medium text-trust-500">{t.admin.phone}</label>
+          <input
+            value={form.phone}
+            onChange={(e) => setForm({ ...form, phone: e.target.value })}
+            className="w-full rounded-lg border border-trust-200 px-3 py-2 text-sm"
+          />
+        </div>
+        <div>
+          <label className="mb-1 block text-xs font-medium text-trust-500">{t.admin.email}</label>
+          <input
+            type="email"
+            value={form.email}
+            onChange={(e) => setForm({ ...form, email: e.target.value })}
+            className="w-full rounded-lg border border-trust-200 px-3 py-2 text-sm"
+          />
+        </div>
+        <div>
+          <label className="mb-1 block text-xs font-medium text-trust-500">{t.admin.website}</label>
+          <input
+            value={form.website}
+            onChange={(e) => setForm({ ...form, website: e.target.value })}
+            className="w-full rounded-lg border border-trust-200 px-3 py-2 text-sm"
+          />
+        </div>
+      </div>
+
       <div>
         <label className="mb-1 block text-xs font-medium text-trust-500">{t.admin.tags}</label>
         <input
@@ -247,6 +292,12 @@ export default function ProfessionalForm({
                       rows={2}
                       value={block?.description ?? ""}
                       onChange={(e) => updateTranslation(locale, "description", e.target.value)}
+                      className="w-full rounded-lg border border-trust-200 px-3 py-2 text-sm"
+                    />
+                    <input
+                      placeholder={t.admin.address}
+                      value={block?.address ?? ""}
+                      onChange={(e) => updateTranslation(locale, "address", e.target.value)}
                       className="w-full rounded-lg border border-trust-200 px-3 py-2 text-sm"
                     />
                     <input

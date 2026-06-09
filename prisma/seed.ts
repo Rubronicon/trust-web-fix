@@ -1,7 +1,7 @@
 import { PrismaClient } from "@prisma/client";
 import { PrismaLibSQL } from "@prisma/adapter-libsql";
 import bcrypt from "bcryptjs";
-import { buildTranslationsFromPrimary } from "../lib/i18n/professional-catalog";
+import { seedTranslationsFor } from "../lib/i18n/professional-catalog";
 
 function createPrisma() {
   const tursoUrl = process.env.TURSO_DATABASE_URL;
@@ -20,8 +20,7 @@ function createPrisma() {
 
 const prisma = createPrisma();
 
-const isProduction = process.env.NODE_ENV === "production";
-const seedDemo = process.env.SEED_DEMO_DATA === "true";
+const skipDemo = process.env.SEED_DEMO_DATA === "false";
 
 const categories = [
   { id: "health", name: "בריאות", icon: "🩺", description: "רופאים, פסיכיאטרים, פיזיותרפיסטים ועוד" },
@@ -33,11 +32,11 @@ const categories = [
 ];
 
 const professionals = [
-  { name: "ד״ר שרה כהן", field: "פסיכיאטרית", categoryId: "health", country: "IL", rating: 4.9, reviewCount: 47, location: "תל אביב", description: "מומחית בטיפול בחרדה ודיכאון, גישה חמה ואמפתית.", tags: ["חרדה", "דיכאון", "CBT"] },
-  { name: "יוסי לוי", field: "אינסטלטור", categoryId: "home", country: "IL", rating: 4.8, reviewCount: 63, location: "רמת גן", description: "עבודה מדויקת, מחירים הוגנים, זמינות גבוהה.", tags: ["דחוף", "מומלץ", "אמין"] },
-  { name: "ד״ר מיכל אברהם", field: "רופאת משפחה", categoryId: "health", country: "IL", rating: 5.0, reviewCount: 31, location: "הרצליה", description: "מקשיבה, סבלנית, ומסבירה הכל בפשטות.", tags: ["משפחה", "ילדים", "מקצועית"] },
+  { name: "ד״ר שרה כהן", field: "פסיכיאטרית", categoryId: "health", country: "IL", rating: 4.9, reviewCount: 47, location: "תל אביב", description: "מומחית בטיפול בחרדה ודיכאון, גישה חמה ואמפתית.", tags: ["חרדה", "דיכאון", "CBT"], address: "רחוב דיזנגוף 120, תל אביב", phone: "03-555-1234", email: "sarah.cohen@example.co.il", website: "www.sarahcohen.co.il" },
+  { name: "יוסי לוי", field: "אינסטלטור", categoryId: "home", country: "IL", rating: 4.8, reviewCount: 63, location: "רמת גן", description: "עבודה מדויקת, מחירים הוגנים, זמינות גבוהה.", tags: ["דחוף", "מומלץ", "אמין"], phone: "052-555-7890" },
+  { name: "ד״ר מיכל אברהם", field: "רופאת משפחה", categoryId: "health", country: "IL", rating: 5.0, reviewCount: 31, location: "הרצליה", description: "מקשיבה, סבלנית, ומסבירה הכל בפשטות.", tags: ["משפחה", "ילדים", "מקצועית"], address: "רחוב סוקולוב 45, הרצליה", phone: "09-555-4567", email: "michal@example.co.il" },
   { name: "אבי שמש", field: "שיפוצניק", categoryId: "home", country: "IL", rating: 4.7, reviewCount: 28, location: "חולון", description: "שיפוצים קטנים וגדולים, עבודה נקייה ומסודרת.", tags: ["שיפוצים", "נקי", "מדויק"] },
-  { name: "עו״ד רונית ברק", field: "עורכת דין", categoryId: "legal", country: "IL", rating: 4.9, reviewCount: 19, location: "תל אביב", description: "מתמחה בדיני עבודה ונדל״ן, ייצוג מקצועי ואכפתי.", tags: ["עבודה", "נדל״ן", "מומחית"] },
+  { name: "עו״ד רונית ברק", field: "עורכת דין", categoryId: "legal", country: "IL", rating: 4.9, reviewCount: 19, location: "תל אביב", description: "מתמחה בדיני עבודה ונדל״ן, ייצוג מקצועי ואכפתי.", tags: ["עבודה", "נדל״ן", "מומחית"], address: "רחוב רוטשילד 22, תל אביב", phone: "03-555-9012", email: "ronit@example.co.il", website: "ronitbarak.co.il" },
   { name: "ד״ר אלון פרץ", field: "פסיכולוג קליני", categoryId: "health", country: "IL", rating: 4.6, reviewCount: 22, location: "ירושלים", description: "טיפול קוגניטיבי-התנהגותי לילדים ומבוגרים.", tags: ["CBT", "ילדים", "חרדה"] },
   { name: "מאיה גולן", field: "קוסמטיקאית", categoryId: "beauty", country: "IL", rating: 4.8, reviewCount: 41, location: "תל אביב", description: "טיפולי פנים מתקדמים, גישה עדינה ומקצועית.", tags: ["פנים", "אנטי אייג׳ינג", "מומלצת"] },
   { name: "רועי דהן", field: "חשמלאי", categoryId: "home", country: "IL", rating: 4.5, reviewCount: 35, location: "פתח תקווה", description: "עבודות חשמל לבית ולעסק, זמין גם בסופ״ש.", tags: ["דחוף", "מוסמך", "אמין"] },
@@ -71,25 +70,32 @@ async function seedCatalog() {
       where: { name: pro.name, field: pro.field },
     });
     const translations = JSON.stringify(
-      buildTranslationsFromPrimary(pro.name, pro.field, pro.description, pro.tags)
+      seedTranslationsFor(pro.name, pro.field, pro.description, pro.tags)
     );
+    const data = {
+      name: pro.name,
+      field: pro.field,
+      categoryId: pro.categoryId,
+      rating: pro.rating,
+      reviewCount: pro.reviewCount,
+      location: pro.location,
+      country: pro.country ?? "IL",
+      description: pro.description,
+      tags: JSON.stringify(pro.tags),
+      translations,
+      address: pro.address ?? "",
+      phone: pro.phone ?? "",
+      email: pro.email ?? "",
+      website: pro.website ?? "",
+    };
+
     if (existing) {
       await prisma.professional.update({
         where: { id: existing.id },
-        data: {
-          country: pro.country ?? "IL",
-          translations,
-        },
+        data,
       });
     } else {
-      await prisma.professional.create({
-        data: {
-          ...pro,
-          country: pro.country ?? "IL",
-          tags: JSON.stringify(pro.tags),
-          translations,
-        },
-      });
+      await prisma.professional.create({ data });
     }
   }
 }
@@ -200,15 +206,13 @@ async function main() {
   await seedCatalog();
   await seedAdminUser();
 
-  if (isProduction && !seedDemo) {
-    console.log("Production: catalog and admin user seeded. Admin login: trsutadmin / admin");
+  if (skipDemo) {
+    console.log("Demo content skipped (SEED_DEMO_DATA=false). Admin login: trsutadmin / admin");
   } else {
     await seedDemoContent();
-    console.log("Demo users and sample content seeded.");
-    if (!isProduction) {
-      console.log("Local demo login: yuli@trust.app / demo1234");
-      console.log("Admin login: trsutadmin / admin");
-    }
+    console.log("Demo users, friendships, and recommendations seeded.");
+    console.log("Demo login: yuli@trust.app / demo1234");
+    console.log("Admin login: trsutadmin / admin");
   }
 
   console.log("Seed complete!");

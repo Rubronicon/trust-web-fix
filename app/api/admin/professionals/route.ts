@@ -13,6 +13,10 @@ function serializeProfessional(p: {
   location: string;
   country: string;
   description: string;
+  address: string;
+  phone: string;
+  email: string;
+  website: string;
   tags: string;
   translations: string;
 }) {
@@ -47,6 +51,10 @@ export async function POST(request: Request) {
     location,
     country = "IL",
     description,
+    address = "",
+    phone = "",
+    email = "",
+    website = "",
     tags = [],
     translations,
   } = body;
@@ -70,6 +78,10 @@ export async function POST(request: Request) {
       location,
       country,
       description,
+      address,
+      phone,
+      email,
+      website,
       tags: JSON.stringify(tags),
       translations: JSON.stringify(i18n),
     },

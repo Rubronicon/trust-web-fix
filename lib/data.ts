@@ -5,23 +5,17 @@ import { formatRelativeDate } from "@/lib/i18n/dates";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 import { localizeRecommendation } from "@/lib/i18n/recommendation-content";
 import { getLocale } from "@/lib/i18n/server";
-import { parseProfessionalI18n } from "@/lib/i18n/professionals";
+import { localizeProfessional } from "@/lib/i18n/professionals";
+import { mapProfessional } from "@/lib/map-professional";
 import type {
   Category,
   Friendship,
   Professional,
+  ProfessionalDetail,
   Profile,
   Recommendation,
   UserRole,
 } from "./types";
-
-function parseTags(tags: string): string[] {
-  try {
-    return JSON.parse(tags);
-  } catch {
-    return [];
-  }
-}
 
 export async function getCategories(): Promise<Category[]> {
   const cats = await prisma.category.findMany();
@@ -48,19 +42,73 @@ export async function getProfessionals(): Promise<Professional[]> {
     orderBy: { rating: "desc" },
   });
 
-  return data.map((p) => ({
-    id: p.id,
-    name: p.name,
-    field: p.field,
-    categoryId: p.categoryId,
-    rating: p.rating,
-    reviewCount: p.reviewCount,
-    location: p.location,
-    country: p.country,
-    description: p.description,
-    tags: parseTags(p.tags),
-    translations: parseProfessionalI18n(p.translations),
-  }));
+  return data.map(mapProfessional);
+}
+
+export async function getProfessionalDetail(
+  id: string
+): Promise<ProfessionalDetail | null> {
+  const locale = await getLocale();
+  const t = getDictionary(locale);
+  const session = await getServerSession(authOptions);
+  const userId = session?.user?.id;
+
+  const row = await prisma.professional.findUnique({
+    where: { id },
+    include: {
+      category: true,
+      recommendations: {
+        include: { user: true },
+        orderBy: { createdAt: "desc" },
+      },
+    },
+  });
+
+  if (!row) return null;
+
+  const friendIds = new Set<string>();
+  if (userId) {
+    const friendships = await prisma.friendship.findMany({
+      where: {
+        status: "accepted",
+        OR: [{ requesterId: userId }, { addresseeId: userId }],
+      },
+    });
+    for (const f of friendships) {
+      friendIds.add(f.requesterId === userId ? f.addresseeId : f.requesterId);
+    }
+  }
+
+  const basePro = mapProfessional(row);
+  const hebrewProName = row.name;
+
+  const recommendations: Recommendation[] = row.recommendations.map((r) => {
+    const rec: Recommendation = {
+      id: r.id,
+      userId: r.userId,
+      friendName: r.user.fullName,
+      friendAvatar: r.user.avatarChar,
+      professional: basePro,
+      comment: r.comment,
+      date: formatRelativeDate(r.createdAt, t),
+      likes: r.likes,
+      isFriend: userId ? friendIds.has(r.userId) || r.userId === userId : false,
+    };
+    return localizeRecommendation(rec, locale, hebrewProName);
+  });
+
+  const friendRecommendations = recommendations.filter((r) => r.isFriend);
+  const userHasRecommended = userId
+    ? recommendations.some((r) => r.userId === userId)
+    : false;
+
+  return {
+    professional: localizeProfessional(basePro, locale),
+    categoryIcon: row.category.icon,
+    recommendations,
+    friendRecommendations,
+    userHasRecommended,
+  };
 }
 
 export async function getRecommendations(): Promise<Recommendation[]> {
@@ -76,24 +124,14 @@ export async function getRecommendations(): Promise<Recommendation[]> {
     const hebrewProName = r.professional.name;
     const recommendation: Recommendation = {
       id: r.id,
+      userId: r.userId,
       friendName: r.user.fullName,
       friendAvatar: r.user.avatarChar,
-      professional: {
-        id: r.professional.id,
-        name: hebrewProName,
-        field: r.professional.field,
-        categoryId: r.professional.categoryId,
-        rating: r.professional.rating,
-        reviewCount: r.professional.reviewCount,
-        location: r.professional.location,
-        country: r.professional.country,
-        description: r.professional.description,
-        tags: parseTags(r.professional.tags),
-        translations: parseProfessionalI18n(r.professional.translations),
-      },
+      professional: mapProfessional(r.professional),
       comment: r.comment,
       date: formatRelativeDate(r.createdAt, t),
       likes: r.likes,
+      isFriend: true,
     };
     return localizeRecommendation(recommendation, locale, hebrewProName);
   });

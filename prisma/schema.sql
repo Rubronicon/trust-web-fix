@@ -28,6 +28,10 @@ CREATE TABLE IF NOT EXISTS "Professional" (
     "location" TEXT NOT NULL,
     "country" TEXT NOT NULL DEFAULT 'IL',
     "description" TEXT NOT NULL,
+    "address" TEXT NOT NULL DEFAULT '',
+    "phone" TEXT NOT NULL DEFAULT '',
+    "email" TEXT NOT NULL DEFAULT '',
+    "website" TEXT NOT NULL DEFAULT '',
     "tags" TEXT NOT NULL DEFAULT '[]',
     "translations" TEXT NOT NULL DEFAULT '{}',
     CONSTRAINT "Professional_categoryId_fkey" FOREIGN KEY ("categoryId") REFERENCES "Category" ("id") ON DELETE RESTRICT ON UPDATE CASCADE
@@ -63,6 +67,10 @@ ALTER TABLE "User" ADD COLUMN "role" TEXT NOT NULL DEFAULT 'user';
 ALTER TABLE "Professional" ADD COLUMN "country" TEXT NOT NULL DEFAULT 'IL';
 ALTER TABLE "Professional" ADD COLUMN "translations" TEXT NOT NULL DEFAULT '{}';
 ALTER TABLE "User" ADD COLUMN "status" TEXT NOT NULL DEFAULT 'active';
+ALTER TABLE "Professional" ADD COLUMN "address" TEXT NOT NULL DEFAULT '';
+ALTER TABLE "Professional" ADD COLUMN "phone" TEXT NOT NULL DEFAULT '';
+ALTER TABLE "Professional" ADD COLUMN "email" TEXT NOT NULL DEFAULT '';
+ALTER TABLE "Professional" ADD COLUMN "website" TEXT NOT NULL DEFAULT '';
 
 CREATE TABLE IF NOT EXISTS "ProfessionalRequest" (
     "id" TEXT NOT NULL PRIMARY KEY,

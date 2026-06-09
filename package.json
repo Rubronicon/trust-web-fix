@@ -8,7 +8,7 @@
     "build:production": "node scripts/prepare-production.mjs",
     "build:cloudflare": "node scripts/prepare-cloudflare.mjs",
     "build:vps": "node scripts/build-vps.mjs",
-    "preview:cloudflare": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
+    "preview:cloudflare": "node scripts/patch-opennext-workerd.mjs && opennextjs-cloudflare build && opennextjs-cloudflare preview",
     "deploy:cloudflare": "node scripts/prepare-cloudflare.mjs && opennextjs-cloudflare deploy",
     "start": "next start",
     "lint": "next lint",
@@ -24,6 +24,12 @@
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"
+  },
+  "overrides": {
+    "@prisma/adapter-libsql": {
+      "@libsql/client": "$@libsql/client",
+      "@libsql/hrana-client": "$@libsql/hrana-client"
+    }
   },
   "dependencies": {
     "@libsql/client": "^0.14.0",

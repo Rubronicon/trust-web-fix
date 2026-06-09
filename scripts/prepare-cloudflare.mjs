@@ -63,13 +63,14 @@ async function main() {
   const client = getTursoClient();
   await applySchema(client);
 
-  if (process.env.SEED_DEMO_DATA === "true") {
-    console.log("Running prisma db seed (Turso)...");
-    execSync("npx prisma db seed", {
-      stdio: "inherit",
-      env: { ...process.env, NODE_ENV: "production" },
-    });
-  }
+  console.log("Running prisma db seed (Turso)...");
+  execSync("npx prisma db seed", {
+    stdio: "inherit",
+    env: { ...process.env, NODE_ENV: "production" },
+  });
+
+  console.log("Patching OpenNext workerd bundling for @libsql/isomorphic-ws...");
+  execSync("node scripts/patch-opennext-workerd.mjs", { stdio: "inherit" });
 
   console.log("Running OpenNext Cloudflare build...");
   execSync("npx opennextjs-cloudflare build", { stdio: "inherit" });

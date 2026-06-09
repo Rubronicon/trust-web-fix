@@ -135,7 +135,7 @@ Plain vars can go in `wrangler.jsonc` under `"vars"` or in the dashboard.
 | `TURSO_AUTH_TOKEN` | Yes | Turso auth token |
 | `NEXTAUTH_SECRET` | Yes | Long random string |
 | `NEXTAUTH_URL` | Yes | Exact public URL (with `https://`) |
-| `SEED_DEMO_DATA` | No | Set `true` once to seed demo users |
+| `SEED_DEMO_DATA` | No | Set `false` to skip demo users on deploy (demo data seeds by default) |
 
 ---
 
@@ -169,9 +169,15 @@ The free plan limits Workers to ~3 MiB gzipped. If the build exceeds this:
 
 ### Build fails: `Could not resolve "@libsql/isomorphic-ws"`
 
-Known OpenNext + Turso bundling issue. The repo lists `@libsql/isomorphic-ws` and `@libsql/client` in `serverExternalPackages` in `next.config.ts` so OpenNext copies Workers-compatible files into the bundle.
+Known OpenNext + Turso/Prisma bundling issue. OpenNext must copy the `workerd` entry (`web.mjs`) for `@libsql/isomorphic-ws` into `.open-next/server-functions/.../node_modules/`. If only `package.json` is copied, esbuild fails with `./web.mjs was not found`.
 
-Pull latest `main` and redeploy. Build command must be `npm run build:cloudflare`.
+This repo fixes it three ways:
+
+1. `serverExternalPackages` in `next.config.ts` lists all `@libsql/*` packages used by Prisma
+2. `package.json` `overrides` dedupe nested `@libsql/client` inside `@prisma/adapter-libsql`
+3. `scripts/patch-opennext-workerd.mjs` runs before OpenNext build (via `npm run build:cloudflare`) to force-copy workerd files
+
+Build command must be `npm run build:cloudflare`. If you build locally on Windows, use WSL/Linux Node or the patch script (Windows path separators can also break the copy).
 
 ### `process.env` empty at runtime
 

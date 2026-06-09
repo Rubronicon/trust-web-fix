@@ -3,9 +3,9 @@ export function isProduction() {
 }
 
 export function shouldSeedDemoData() {
-  return process.env.SEED_DEMO_DATA === "true";
+  return process.env.SEED_DEMO_DATA !== "false";
 }
 
 export function showDemoLoginHint() {
-  return !isProduction() || shouldSeedDemoData();
+  return shouldSeedDemoData();
 }

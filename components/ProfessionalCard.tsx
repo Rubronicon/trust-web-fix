@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { StarIcon } from "@/components/icons";
 import { useLocale, useTranslations } from "@/components/LocaleProvider";
 import { localizeProfessional } from "@/lib/i18n/professionals";
@@ -15,7 +16,7 @@ export default function ProfessionalCard({
   const pro = localizeProfessional(professional, locale);
 
   return (
-    <div className="card">
+    <Link href={`/professional/${pro.id}`} className="card block transition-shadow hover:shadow-md">
       <div className="mb-3 flex items-start justify-between gap-3">
         <div className="min-w-0">
           <h3 className="font-semibold text-trust-900 truncate">{pro.name}</h3>
@@ -42,8 +43,8 @@ export default function ProfessionalCard({
       </div>
 
       <p className="mt-4 text-xs text-trust-400">
-        {pro.reviewCount} {t.search.reviews}
+        {pro.reviewCount} {t.search.reviews} · {t.professional.viewProfile}
       </p>
-    </div>
+    </Link>
   );
 }

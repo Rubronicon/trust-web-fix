@@ -7,9 +7,12 @@ const nextConfig: NextConfig = {
   serverExternalPackages: [
     "@prisma/client",
     ".prisma/client",
-    "@libsql/client",
-    "@libsql/isomorphic-ws",
     "@prisma/adapter-libsql",
+    "@libsql/client",
+    "@libsql/core",
+    "@libsql/hrana-client",
+    "@libsql/isomorphic-fetch",
+    "@libsql/isomorphic-ws",
   ],
 };
 
