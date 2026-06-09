@@ -46,7 +46,7 @@ openssl rand -base64 32
 |---------|-------|
 | **Framework preset** | None (or Next.js if offered) |
 | **Build command** | `npm run build:cloudflare` |
-| **Deploy command** | `npx wrangler deploy` |
+| **Deploy command** | `npx wrangler deploy` (or leave default) |
 | **Root directory** | `/` |
 
 > If Cloudflare auto-detects Next.js and sets `npm run build`, change it to `npm run build:cloudflare`.
@@ -60,7 +60,7 @@ In the project → **Settings → Variables and secrets**, add:
 | `TURSO_DATABASE_URL` | `libsql://your-db.turso.io` | No |
 | `TURSO_AUTH_TOKEN` | your Turso token | **Yes** |
 | `NEXTAUTH_SECRET` | output of `openssl rand -base64 32` | **Yes** |
-| `NODE_VERSION` | `22` | No — Wrangler requires Node 22+ for deploy |
+| `NODE_VERSION` | `22` (recommended) or `20` | No — use `22` if possible; repo pins Wrangler 4.86 for Node 20 compatibility |
 
 Do **not** set `NEXTAUTH_URL` yet — you need the deployed URL first.
 
@@ -181,13 +181,14 @@ Build command must be `npm run build:cloudflare`. If you build locally on Window
 
 ### Deploy fails: `Wrangler requires at least Node.js v22.0.0`
 
-Your build succeeded but `npx wrangler deploy` runs on a separate Node version. In **Settings → Variables and secrets**, set:
+Wrangler 4.87+ requires Node 22. This repo pins **Wrangler 4.86.0** so deploy works on Node 20.
 
-| Variable | Value |
-|----------|-------|
-| `NODE_VERSION` | `22` |
+If you still see this error after pulling latest `main`, either:
 
-Remove or update any `NODE_VERSION=20` entry, then redeploy.
+1. **Redeploy** so `npm ci` installs Wrangler 4.86 (not 4.99), or
+2. In **Settings → Builds → Build variables**, set `NODE_VERSION` to `22` (or delete `NODE_VERSION=20` to use the default 22.16.0).
+
+> Build variables live under **Settings → Builds**, not only **Variables and secrets** (runtime).
 
 ### `process.env` empty at runtime
 
