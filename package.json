@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "build:production": "prisma generate && prisma db push && prisma db seed && next build",
     "start": "next start",
     "lint": "next lint",
     "db:setup": "prisma db push && prisma db seed",
@@ -16,6 +17,7 @@
     "seed": "tsx prisma/seed.ts"
   },
   "dependencies": {
+    "@prisma/adapter-libsql": "^6.8.2",
     "@prisma/client": "^6.8.2",
     "bcryptjs": "^3.0.2",
     "next": "^15.1.0",
