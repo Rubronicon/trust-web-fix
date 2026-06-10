@@ -110,6 +110,11 @@
     @apply w-full rounded-xl border border-trust-200 bg-white px-3 py-2.5 text-sm text-trust-800 transition-all focus:border-calm-500 focus:outline-none focus:ring-2 focus:ring-calm-100;
   }
 
+  /* Used by ProSignupForm, ContactProForm, VisitReceiptForm, ProDashboardContent */
+  .input-field {
+    @apply w-full rounded-xl border border-trust-200 bg-white px-4 py-2.5 text-sm text-trust-900 placeholder:text-trust-400 transition-all focus:border-calm-500 focus:outline-none focus:ring-2 focus:ring-calm-100;
+  }
+
   .label {
     @apply mb-1.5 block text-xs font-medium tracking-wide text-trust-500;
   }

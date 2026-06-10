@@ -282,6 +282,7 @@ const fr: TranslationDict = {
     intro: "Fill in your business details. Our team will review your application and email you when you're approved.",
     accountSection: "Your account",
     businessSection: "Business details",
+    contactSection: "Contact details",
     name: "Your name as shown on Trust",
     businessName: "Business / clinic name (optional)",
     field: "Field / specialty",

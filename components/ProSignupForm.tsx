@@ -126,12 +126,13 @@ export default function ProSignupForm({
   }
 
   return (
-    <form onSubmit={handleSubmit} className="card space-y-4">
+    <form onSubmit={handleSubmit} className="card space-y-5">
       <p className="text-sm text-trust-600">{t.proSignup.intro}</p>
 
+      {/* ── Account section (guests only) ── */}
       {!user && (
-        <div className="space-y-4 rounded-xl border border-trust-100 bg-trust-50/50 p-4">
-          <h3 className="font-semibold text-trust-800">{t.proSignup.accountSection}</h3>
+        <div className="space-y-3 rounded-xl border border-trust-100 bg-trust-50/50 p-4">
+          <h3 className="text-sm font-semibold text-trust-800">{t.proSignup.accountSection}</h3>
           <input
             className="input-field"
             placeholder={t.auth.fullName}
@@ -165,87 +166,96 @@ export default function ProSignupForm({
         </div>
       )}
 
-      <h3 className="font-semibold text-trust-800">{t.proSignup.businessSection}</h3>
+      {/* ── Business info section ── */}
+      <div className="space-y-3 rounded-xl border border-trust-100 bg-trust-50/50 p-4">
+        <h3 className="text-sm font-semibold text-trust-800">{t.proSignup.businessSection}</h3>
 
-      <input
-        className="input-field"
-        placeholder={t.proSignup.name}
-        value={name}
-        onChange={(e) => setName(e.target.value)}
-        required
-      />
-      <input
-        className="input-field"
-        placeholder={t.proSignup.businessName}
-        value={businessName}
-        onChange={(e) => setBusinessName(e.target.value)}
-      />
-      <input
-        className="input-field"
-        placeholder={t.proSignup.field}
-        value={field}
-        onChange={(e) => setField(e.target.value)}
-        required
-      />
+        <input
+          className="input-field"
+          placeholder={t.proSignup.name}
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          required
+        />
+        <input
+          className="input-field"
+          placeholder={t.proSignup.businessName}
+          value={businessName}
+          onChange={(e) => setBusinessName(e.target.value)}
+        />
+        <input
+          className="input-field"
+          placeholder={t.proSignup.field}
+          value={field}
+          onChange={(e) => setField(e.target.value)}
+          required
+        />
 
-      <select
-        className="input-field"
-        value={categoryId}
-        onChange={(e) => setCategoryId(e.target.value)}
-      >
-        <option value="">{t.proSignup.selectCategory}</option>
-        {categoryOptions.map((c) => (
-          <option key={c.id} value={c.id}>
-            {getLocalizedCategory(t, c.id).name}
-          </option>
-        ))}
-      </select>
+        <select
+          className="input-field"
+          value={categoryId}
+          onChange={(e) => setCategoryId(e.target.value)}
+        >
+          <option value="">{t.proSignup.selectCategory}</option>
+          {categoryOptions.map((c) => (
+            <option key={c.id} value={c.id}>
+              {getLocalizedCategory(t, c.id).name}
+            </option>
+          ))}
+        </select>
 
-      <CountrySelector value={country} onChange={(c) => c !== "all" && setCountry(c)} />
+        {/* Country + City side-by-side */}
+        <div className="grid grid-cols-2 gap-3">
+          <CountrySelector value={country} onChange={(c) => c !== "all" && setCountry(c)} showLabel={false} />
+          <select
+            className="input-field"
+            value={location}
+            onChange={(e) => setLocation(e.target.value)}
+            required
+          >
+            <option value="">{t.proSignup.selectCity}</option>
+            {cities.map((city) => (
+              <option key={city} value={city}>
+                {city}
+              </option>
+            ))}
+          </select>
+        </div>
 
-      <select
-        className="input-field"
-        value={location}
-        onChange={(e) => setLocation(e.target.value)}
-        required
-      >
-        <option value="">{t.proSignup.selectCity}</option>
-        {cities.map((city) => (
-          <option key={city} value={city}>
-            {city}
-          </option>
-        ))}
-      </select>
+        <textarea
+          className="input-field min-h-[100px]"
+          placeholder={t.proSignup.description}
+          value={description}
+          onChange={(e) => setDescription(e.target.value)}
+          required
+        />
+      </div>
 
-      <textarea
-        className="input-field min-h-[100px]"
-        placeholder={t.proSignup.description}
-        value={description}
-        onChange={(e) => setDescription(e.target.value)}
-        required
-      />
+      {/* ── Contact info section ── */}
+      <div className="space-y-3 rounded-xl border border-trust-100 bg-trust-50/50 p-4">
+        <h3 className="text-sm font-semibold text-trust-800">{t.proSignup.contactSection || "Contact"}</h3>
+        <input
+          className="input-field"
+          placeholder={t.proSignup.phone}
+          value={phone}
+          onChange={(e) => setPhone(e.target.value)}
+        />
+        <input
+          type="email"
+          className="input-field"
+          placeholder={t.proSignup.businessEmail}
+          value={businessEmail}
+          onChange={(e) => setBusinessEmail(e.target.value)}
+        />
+        <input
+          className="input-field"
+          placeholder={t.proSignup.website}
+          value={website}
+          onChange={(e) => setWebsite(e.target.value)}
+        />
+      </div>
 
-      <input
-        className="input-field"
-        placeholder={t.proSignup.phone}
-        value={phone}
-        onChange={(e) => setPhone(e.target.value)}
-      />
-      <input
-        type="email"
-        className="input-field"
-        placeholder={t.proSignup.businessEmail}
-        value={businessEmail}
-        onChange={(e) => setBusinessEmail(e.target.value)}
-      />
-      <input
-        className="input-field"
-        placeholder={t.proSignup.website}
-        value={website}
-        onChange={(e) => setWebsite(e.target.value)}
-      />
-
-      {error && <p className="text-sm text-red-600">{error}</p>}
+      {error && <p className="rounded-lg bg-red-50 px-4 py-2.5 text-sm text-red-600">{error}</p>}
 
       <button type="submit" className="btn-primary w-full" disabled={loading}>
         {loading ? t.proSignup.submitting : t.proSignup.submit}

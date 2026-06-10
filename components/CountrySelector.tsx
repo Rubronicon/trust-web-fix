@@ -20,6 +20,7 @@ export default function CountrySelector({
   required = false,
   className = "",
   compact = false,
+  showLabel = true,
 }: {
   value: SearchCountry | "";
   onChange?: (country: SearchCountry) => void;
@@ -28,6 +29,7 @@ export default function CountrySelector({
   required?: boolean;
   className?: string;
   compact?: boolean;
+  showLabel?: boolean;
 }) {
   const { locale } = useLocale();
   const t = useTranslations();
@@ -62,7 +64,7 @@ export default function CountrySelector({
 
   return (
     <div className={className}>
-      {!compact && (
+      {!compact && showLabel && (
         <label className="label">{t.country.label}</label>
       )}
       <select
