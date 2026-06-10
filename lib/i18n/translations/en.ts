@@ -430,7 +430,7 @@ const en = {
       en: "English",
       ru: "Russian",
       fr: "French",
-      ar: "Arabic",
+      ar: "Palestinian Arabic",
       am: "Amharic",
       es: "Spanish",
     },

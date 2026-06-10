@@ -426,7 +426,7 @@ const fr: TranslationDict = {
     rating: "Note",
     reviewCount: "Nombre de recommandations",
     translations: "Traductions (autres langues)",
-    localeLabels: { he: "Hébreu", en: "Anglais", ru: "Russe", fr: "Français", ar: "Arabe", am: "Amharique", es: "Espagnol" },
+    localeLabels: { he: "Hébreu", en: "Anglais", ru: "Russe", fr: "Français", ar: "Arabe palestinien", am: "Amharique", es: "Espagnol" },
     save: "Enregistrer",
     saving: "Enregistrement...",
     cancel: "Annuler",

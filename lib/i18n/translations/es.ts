@@ -432,7 +432,7 @@ const es: TranslationDict = {
       en: "Inglés",
       ru: "Ruso",
       fr: "Francés",
-      ar: "Árabe",
+      ar: "Árabe palestino",
       am: "Amárico",
       es: "Español",
     },

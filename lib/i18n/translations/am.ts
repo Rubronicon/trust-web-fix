@@ -427,7 +427,7 @@ const am: TranslationDict = {
     rating: "ደረጃ",
     reviewCount: "የምክሮች ብዛት",
     translations: "ትርጉሞች (ሌሎች ቋንቋዎች)",
-    localeLabels: { he: "ዕብራይስጥ", en: "እንግሊዝኛ", ru: "ራሽያ", fr: "ፈረንሳይኛ", ar: "ዓረብኛ", am: "አማርኛ", es: "ስፓንሽ" },
+    localeLabels: { he: "ዕብራይስጥ", en: "እንግሊዝኛ", ru: "ራሽያ", fr: "ፈረንሳይኛ", ar: "ፓሌስቲንያዊ ዓረብኛ", am: "አማርኛ", es: "ስፓንሽ" },
     save: "አስቀምጥ",
     saving: "በማስቀመጥ ላይ...",
     cancel: "ሰርዝ",
