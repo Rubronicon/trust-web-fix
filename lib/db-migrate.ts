@@ -1,9 +1,72 @@
 import { prisma } from "@/lib/db";
 
 /**
- * Idempotent schema updates for Turso/SQLite (safe to run on every cold start).
- * Mirrors prisma/schema.sql migration section — embedded for Cloudflare Workers (no fs).
+ * Base tables — required when Turso was never seeded (runtime self-heal).
+ * ALTER TABLE migrations below assume these exist.
  */
+const BASE_TABLE_STATEMENTS = [
+  `CREATE TABLE IF NOT EXISTS "User" (
+    "id" TEXT NOT NULL PRIMARY KEY,
+    "email" TEXT NOT NULL,
+    "passwordHash" TEXT NOT NULL,
+    "fullName" TEXT NOT NULL,
+    "avatarChar" TEXT NOT NULL DEFAULT '?',
+    "country" TEXT NOT NULL DEFAULT 'IL',
+    "role" TEXT NOT NULL DEFAULT 'user',
+    "status" TEXT NOT NULL DEFAULT 'active',
+    "createdAt" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+  )`,
+  `CREATE TABLE IF NOT EXISTS "Category" (
+    "id" TEXT NOT NULL PRIMARY KEY,
+    "name" TEXT NOT NULL,
+    "icon" TEXT NOT NULL,
+    "description" TEXT NOT NULL
+  )`,
+  `CREATE TABLE IF NOT EXISTS "Professional" (
+    "id" TEXT NOT NULL PRIMARY KEY,
+    "name" TEXT NOT NULL,
+    "field" TEXT NOT NULL,
+    "categoryId" TEXT NOT NULL,
+    "rating" REAL NOT NULL DEFAULT 0,
+    "reviewCount" INTEGER NOT NULL DEFAULT 0,
+    "location" TEXT NOT NULL,
+    "country" TEXT NOT NULL DEFAULT 'IL',
+    "description" TEXT NOT NULL,
+    "address" TEXT NOT NULL DEFAULT '',
+    "phone" TEXT NOT NULL DEFAULT '',
+    "email" TEXT NOT NULL DEFAULT '',
+    "website" TEXT NOT NULL DEFAULT '',
+    "tags" TEXT NOT NULL DEFAULT '[]',
+    "translations" TEXT NOT NULL DEFAULT '{}',
+    "lgbtqFriendly" INTEGER NOT NULL DEFAULT 0,
+    "wheelchairAccessible" INTEGER NOT NULL DEFAULT 0,
+    "womenOwned" INTEGER NOT NULL DEFAULT 0,
+    "imageUrl" TEXT NOT NULL DEFAULT '',
+    CONSTRAINT "Professional_categoryId_fkey" FOREIGN KEY ("categoryId") REFERENCES "Category" ("id") ON DELETE RESTRICT ON UPDATE CASCADE
+  )`,
+  `CREATE TABLE IF NOT EXISTS "Recommendation" (
+    "id" TEXT NOT NULL PRIMARY KEY,
+    "userId" TEXT NOT NULL,
+    "professionalId" TEXT NOT NULL,
+    "comment" TEXT NOT NULL,
+    "likes" INTEGER NOT NULL DEFAULT 0,
+    "createdAt" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT "Recommendation_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User" ("id") ON DELETE CASCADE ON UPDATE CASCADE,
+    CONSTRAINT "Recommendation_professionalId_fkey" FOREIGN KEY ("professionalId") REFERENCES "Professional" ("id") ON DELETE CASCADE ON UPDATE CASCADE
+  )`,
+  `CREATE TABLE IF NOT EXISTS "Friendship" (
+    "id" TEXT NOT NULL PRIMARY KEY,
+    "requesterId" TEXT NOT NULL,
+    "addresseeId" TEXT NOT NULL,
+    "status" TEXT NOT NULL DEFAULT 'pending',
+    "createdAt" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT "Friendship_requesterId_fkey" FOREIGN KEY ("requesterId") REFERENCES "User" ("id") ON DELETE CASCADE ON UPDATE CASCADE,
+    CONSTRAINT "Friendship_addresseeId_fkey" FOREIGN KEY ("addresseeId") REFERENCES "User" ("id") ON DELETE CASCADE ON UPDATE CASCADE
+  )`,
+  `CREATE UNIQUE INDEX IF NOT EXISTS "User_email_key" ON "User"("email")`,
+  `CREATE UNIQUE INDEX IF NOT EXISTS "Friendship_requesterId_addresseeId_key" ON "Friendship"("requesterId", "addresseeId")`,
+];
+
 const MIGRATION_STATEMENTS = [
   `ALTER TABLE "User" ADD COLUMN "country" TEXT NOT NULL DEFAULT 'IL'`,
   `ALTER TABLE "User" ADD COLUMN "role" TEXT NOT NULL DEFAULT 'user'`,
@@ -80,15 +143,22 @@ function isIgnorableMigrationError(error: unknown): boolean {
   );
 }
 
-async function runMigrations(): Promise<void> {
-  for (const sql of MIGRATION_STATEMENTS) {
-    try {
-      await prisma.$executeRawUnsafe(sql);
-    } catch (error) {
-      if (!isIgnorableMigrationError(error)) {
-        console.error("db-migrate statement failed:", sql.slice(0, 60), error);
-      }
+async function runStatement(sql: string): Promise<void> {
+  try {
+    await prisma.$executeRawUnsafe(sql);
+  } catch (error) {
+    if (!isIgnorableMigrationError(error)) {
+      console.error("db-migrate statement failed:", sql.slice(0, 60), error);
     }
+  }
+}
+
+async function runMigrations(): Promise<void> {
+  for (const sql of BASE_TABLE_STATEMENTS) {
+    await runStatement(sql);
+  }
+  for (const sql of MIGRATION_STATEMENTS) {
+    await runStatement(sql);
   }
 }
 

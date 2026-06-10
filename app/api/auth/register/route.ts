@@ -9,6 +9,7 @@ import {
   sendVerificationEmail,
 } from "@/lib/email-verification";
 import { apiError } from "@/lib/i18n/api-errors";
+import { ensureProductionAuthUrl } from "@/lib/runtime-env";
 
 async function createRegisteredUser(data: {
   email: string;
@@ -18,24 +19,39 @@ async function createRegisteredUser(data: {
   country: string;
   emailVerified: Date | null;
 }) {
-  try {
-    return await prisma.user.create({ data });
-  } catch (error) {
-    console.error("user.create with verification fields failed, retrying minimal:", error);
-    return prisma.user.create({
-      data: {
-        email: data.email,
-        passwordHash: data.passwordHash,
-        fullName: data.fullName,
-        avatarChar: data.avatarChar,
-        country: data.country,
-      },
-    });
+  const attempts = [
+    data,
+    {
+      email: data.email,
+      passwordHash: data.passwordHash,
+      fullName: data.fullName,
+      avatarChar: data.avatarChar,
+      country: data.country,
+    },
+    {
+      email: data.email,
+      passwordHash: data.passwordHash,
+      fullName: data.fullName,
+      avatarChar: data.avatarChar,
+    },
+  ];
+
+  let lastError: unknown;
+  for (const payload of attempts) {
+    try {
+      return await prisma.user.create({ data: payload });
+    } catch (error) {
+      lastError = error;
+      console.error("user.create attempt failed:", error);
+    }
   }
+
+  throw lastError;
 }
 
 export async function POST(request: Request) {
   try {
+    ensureProductionAuthUrl(request.url);
     await ensureDbSchema();
 
     const { email, password, fullName, country } = await request.json();

@@ -55,6 +55,10 @@ async function main() {
     console.warn("WARNING: NEXTAUTH_SECRET is not set. Auth will not work.");
   }
 
+  // Do not bake local auth/db URLs into the Worker bundle — runtime vars must win.
+  delete process.env.NEXTAUTH_URL;
+  delete process.env.DATABASE_URL;
+
   process.env.DATABASE_URL = "file:/tmp/prisma-build.db";
 
   console.log("Running prisma generate...");

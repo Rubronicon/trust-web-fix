@@ -24,13 +24,6 @@ function createPrismaClient(): PrismaClient {
   const tursoUrl = process.env.TURSO_DATABASE_URL;
   const tursoToken = process.env.TURSO_AUTH_TOKEN;
   const isProduction = process.env.NODE_ENV === "production";
-  const sqliteUrl = process.env.DATABASE_URL?.startsWith("file:");
-
-  if (isProduction && !tursoUrl && !sqliteUrl) {
-    throw new Error(
-      "Production database not configured. Set TURSO_DATABASE_URL + TURSO_AUTH_TOKEN in Worker Variables and secrets (runtime), not only Build variables."
-    );
-  }
 
   if (tursoUrl && tursoToken) {
     const config = {
@@ -42,8 +35,14 @@ function createPrismaClient(): PrismaClient {
     return new PrismaClient({ adapter });
   }
 
+  if (isProduction) {
+    throw new Error(
+      "Production database not configured. Set TURSO_DATABASE_URL + TURSO_AUTH_TOKEN as Cloudflare Worker runtime variables (not only build variables), then redeploy."
+    );
+  }
+
   return new PrismaClient({
-    log: isProduction ? [] : ["error"],
+    log: ["error"],
   });
 }
 

@@ -55,8 +55,15 @@ export default function AuthForm({
               ? t.api.accountDisabled
               : result.error === "emailNotVerified"
                 ? t.auth.emailNotVerified
-                : t.auth.wrongCredentials
+                : result.error === "Configuration"
+                  ? t.auth.genericError
+                  : t.auth.wrongCredentials
           );
+          return;
+        }
+
+        if (result && !result.ok) {
+          setError(t.auth.wrongCredentials);
           return;
         }
 

@@ -37,7 +37,7 @@ function toAuthUser(user: {
   email: string;
   fullName: string;
   avatarChar: string;
-  role: string;
+  role?: string | null;
 }) {
   return {
     id: user.id,
@@ -63,6 +63,7 @@ export const authOptions: NextAuthOptions = {
           await ensureDbSchema();
         } catch (error) {
           console.error("ensureDbSchema failed during login:", error);
+          return null;
         }
 
         const isAdminAttempt = isAdminLoginEmail(credentials.email);
@@ -121,7 +122,7 @@ export const authOptions: NextAuthOptions = {
         }
         if (!user) return null;
 
-        if (user.status === "disabled") {
+        if (user.status && user.status === "disabled") {
           throw new Error("accountDisabled");
         }
 
