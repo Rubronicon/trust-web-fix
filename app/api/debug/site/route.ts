@@ -9,6 +9,7 @@ import {
   getRecommendations,
   getUserStats,
 } from "@/lib/data";
+import { ensureAdminUser, findAdminUser } from "@/lib/ensure-admin";
 import { prisma } from "@/lib/db";
 import { getCountry } from "@/lib/i18n/country-server";
 import { safeGetServerSession } from "@/lib/session";
@@ -84,6 +85,17 @@ export async function GET() {
         const user = await prisma.user.findFirst({ select: { id: true } });
         if (!user) return null;
         return getUserStats(user.id);
+      }),
+      runCheck("adminUser", async () => {
+        const admin = await findAdminUser();
+        return admin
+          ? { email: admin.email, role: admin.role, status: admin.status }
+          : null;
+      }),
+      runCheck("ensureAdminUser", async () => {
+        await ensureAdminUser();
+        const admin = await findAdminUser();
+        return admin?.email ?? null;
       }),
     ])
   );

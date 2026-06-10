@@ -25,6 +25,19 @@ model User {
   receivedRequests      Friendship[]          @relation("ReceivedRequests")
   professionalRequests  ProfessionalRequest[]
   savedProfessionals    SavedProfessional[]
+  contactRequests       ContactRequest[]
+}
+
+model ContactRequest {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  message   String
+  locale    String   @default("en")
+  status    String   @default("pending")
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  createdAt DateTime @default(now())
 }
 
 model ProfessionalRequest {

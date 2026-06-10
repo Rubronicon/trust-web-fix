@@ -1,42 +1,73 @@
 import bcrypt from "bcryptjs";
 import { prisma } from "@/lib/db";
 
-const ADMIN_EMAIL = "trustadmin@trust.app";
-const LEGACY_ADMIN_EMAIL = "trsutadmin@trust.app";
+export const ADMIN_EMAIL = "trustadmin@trust.app";
+export const LEGACY_ADMIN_EMAIL = "trsutadmin@trust.app";
 
 export function getAdminPassword(): string {
   return process.env.ADMIN_PASSWORD || "admin";
 }
 
+export function isAdminPassword(password: string): boolean {
+  return password === getAdminPassword();
+}
+
+export async function findAdminUser() {
+  const canonical = await prisma.user.findUnique({ where: { email: ADMIN_EMAIL } });
+  if (canonical) return canonical;
+
+  return prisma.user.findUnique({ where: { email: LEGACY_ADMIN_EMAIL } });
+}
+
 /** Ensures the demo admin account exists with the expected password (production self-heal). */
 export async function ensureAdminUser(): Promise<void> {
   const hash = await bcrypt.hash(getAdminPassword(), 10);
-  const adminData = {
+  const coreData = {
     passwordHash: hash,
     fullName: "Trust Admin",
     avatarChar: "A",
     role: "admin",
     status: "active",
-    emailVerified: new Date(),
   };
 
-  await prisma.user.upsert({
-    where: { email: ADMIN_EMAIL },
-    update: adminData,
-    create: {
-      email: ADMIN_EMAIL,
-      ...adminData,
-      country: "IL",
-    },
-  });
+  try {
+    await prisma.user.upsert({
+      where: { email: ADMIN_EMAIL },
+      update: { ...coreData, emailVerified: new Date() },
+      create: {
+        email: ADMIN_EMAIL,
+        ...coreData,
+        country: "IL",
+        emailVerified: new Date(),
+      },
+    });
+  } catch (error) {
+    console.error("ensureAdminUser full upsert failed, retrying without emailVerified:", error);
+    await prisma.user.upsert({
+      where: { email: ADMIN_EMAIL },
+      update: coreData,
+      create: {
+        email: ADMIN_EMAIL,
+        ...coreData,
+        country: "IL",
+      },
+    });
+  }
 
   const legacy = await prisma.user.findUnique({
     where: { email: LEGACY_ADMIN_EMAIL },
   });
   if (legacy) {
-    await prisma.user.update({
-      where: { id: legacy.id },
-      data: adminData,
-    });
+    try {
+      await prisma.user.update({
+        where: { id: legacy.id },
+        data: { ...coreData, emailVerified: new Date() },
+      });
+    } catch {
+      await prisma.user.update({
+        where: { id: legacy.id },
+        data: coreData,
+      });
+    }
   }
 }

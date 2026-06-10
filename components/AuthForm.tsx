@@ -8,7 +8,7 @@ import { useTranslations } from "@/components/LocaleProvider";
 import CountrySelector from "@/components/CountrySelector";
 import type { CountryCode } from "@/lib/countries";
 import { resolveApiError } from "@/lib/i18n/api-errors";
-import { ADMIN_LOGIN_USERNAMES } from "@/lib/login-aliases";
+import { isAdminLoginEmail } from "@/lib/login-aliases";
 
 type Mode = "login" | "signup";
 
@@ -63,7 +63,7 @@ export default function AuthForm({
         const dest =
           callbackUrl?.startsWith("/")
             ? callbackUrl
-            : ADMIN_LOGIN_USERNAMES.has(normalizedEmail)
+            : isAdminLoginEmail(normalizedEmail)
               ? "/admin"
               : "/profile";
         router.push(dest);

@@ -45,6 +45,35 @@ export async function notifyFriendRequest(
   });
 }
 
+export function getContactInboxEmail(): string | null {
+  return process.env.CONTACT_EMAIL || process.env.SUPPORT_EMAIL || null;
+}
+
+export async function notifyContactRequest(payload: {
+  name: string;
+  email: string;
+  message: string;
+  locale: string;
+}) {
+  const inbox = getContactInboxEmail();
+  if (!inbox) {
+    console.log("[contact request — set CONTACT_EMAIL]", payload.email, payload.message);
+    return false;
+  }
+
+  return sendEmail({
+    to: inbox,
+    subject: `Trust contact: ${payload.name}`,
+    html: `
+      <p><strong>Name:</strong> ${payload.name}</p>
+      <p><strong>Email:</strong> ${payload.email}</p>
+      <p><strong>Language:</strong> ${payload.locale}</p>
+      <p><strong>Message:</strong></p>
+      <p>${payload.message.replace(/\n/g, "<br>")}</p>
+    `,
+  });
+}
+
 export async function notifySavedProfessionalActivity(
   userEmail: string,
   professionalName: string,

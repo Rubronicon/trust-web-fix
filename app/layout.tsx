@@ -3,6 +3,7 @@ import { Heebo, Noto_Sans_Arabic, Noto_Sans_Ethiopic } from "next/font/google";
 import NavbarWrapper from "@/components/NavbarWrapper";
 import MobileBottomNav from "@/components/MobileBottomNav";
 import Footer from "@/components/Footer";
+import ChatWidget from "@/components/ChatWidget";
 import PwaInstallPrompt from "@/components/PwaInstallPrompt";
 import SessionProvider from "@/components/SessionProvider";
 import { LocaleProvider } from "@/components/LocaleProvider";
@@ -70,6 +71,7 @@ export default async function RootLayout({
               <Footer />
               <MobileBottomNav />
               <PwaInstallPrompt />
+              <ChatWidget />
             </div>
           </LocaleProvider>
         </SessionProvider>

@@ -94,6 +94,18 @@ ALTER TABLE "Recommendation" ADD COLUMN "scoreQuality" INTEGER;
 ALTER TABLE "Recommendation" ADD COLUMN "scorePunctuality" INTEGER;
 ALTER TABLE "Recommendation" ADD COLUMN "scoreValue" INTEGER;
 
+CREATE TABLE IF NOT EXISTS "ContactRequest" (
+    "id" TEXT NOT NULL PRIMARY KEY,
+    "name" TEXT NOT NULL,
+    "email" TEXT NOT NULL,
+    "message" TEXT NOT NULL,
+    "locale" TEXT NOT NULL DEFAULT 'en',
+    "status" TEXT NOT NULL DEFAULT 'pending',
+    "userId" TEXT,
+    "createdAt" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT "ContactRequest_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User" ("id") ON DELETE SET NULL ON UPDATE CASCADE
+);
+
 CREATE TABLE IF NOT EXISTS "SavedProfessional" (
     "id" TEXT NOT NULL PRIMARY KEY,
     "userId" TEXT NOT NULL,
