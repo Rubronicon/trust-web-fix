@@ -51,9 +51,16 @@ openssl rand -base64 32
 
 > If Cloudflare auto-detects Next.js and sets `npm run build`, change it to `npm run build:cloudflare`.
 
-### 2. Add environment variables (runtime — required for the live site)
+### 2. Add environment variables (runtime — required for login/signup)
 
-> **500 errors after deploy?** Build variables only run during `npm run build:cloudflare`. The live Worker needs the same secrets under **Settings → Variables and secrets** (runtime). If `/api/health` shows `tursoUrl: false`, add them here and redeploy.
+> **Login or sign-up failing?** This is almost always missing **runtime** secrets. Build variables only exist during `npm run build:cloudflare` — they are **not** available when users visit the site. You must add the same values under **Settings → Variables and secrets** (runtime).
+
+| Where in Cloudflare | Used when | Needed for live site? |
+|---------------------|-----------|------------------------|
+| **Settings → Builds → Build variables** | `npm run build:cloudflare` only | Build + Turso seed |
+| **Settings → Variables and secrets** | Every user request | **Yes — login, sign-up, database** |
+
+Open `/api/health` on your live URL. If `tursoUrl` or `tursoToken` is `false`, add them under **Variables and secrets** (not only Builds), then redeploy.
 
 In the project → **Settings → Variables and secrets**, add:
 
@@ -165,11 +172,18 @@ The free plan limits Workers to ~3 MiB gzipped. If the build exceeds this:
 3. If env vars are `true` but `database` has an error → check Turso token and that build logs show “Seed complete”
 4. Set `NEXTAUTH_URL` to your exact Worker URL and redeploy
 
-### Login doesn’t work
+### Login or sign-up doesn’t work
 
-- `NEXTAUTH_URL` must match the URL in the browser exactly
-- `NEXTAUTH_SECRET` must be set in Cloudflare variables (as a secret)
-- Redeploy after changing env vars
+1. Open `https://your-worker-url.workers.dev/api/health` — look at `checks` and `hints`
+2. Open `/api/auth/diagnose` for a deeper check (database + bcrypt)
+3. Confirm all three runtime values are set under **Variables and secrets**:
+   - `TURSO_DATABASE_URL`
+   - `TURSO_AUTH_TOKEN` (secret)
+   - `NEXTAUTH_SECRET` (secret)
+4. Set `NEXTAUTH_URL` to the exact URL in the browser (with `https://`)
+5. **Redeploy** after changing any variable — saving alone is not enough
+
+Common mistake: Turso and auth secrets added only under **Build variables**. The build succeeds (and seeds Turso), but login fails because the live Worker has no database credentials.
 
 ### Database errors
 

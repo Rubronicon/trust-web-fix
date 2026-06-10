@@ -9,7 +9,10 @@ import {
   sendVerificationEmail,
 } from "@/lib/email-verification";
 import { apiError } from "@/lib/i18n/api-errors";
-import { ensureProductionAuthUrl } from "@/lib/runtime-env";
+import {
+  ensureProductionAuthUrl,
+  getRuntimeConfigStatus,
+} from "@/lib/runtime-env";
 
 async function createRegisteredUser(data: {
   email: string;
@@ -52,6 +55,13 @@ async function createRegisteredUser(data: {
 export async function POST(request: Request) {
   try {
     ensureProductionAuthUrl(request.url);
+
+    const config = getRuntimeConfigStatus();
+    if (!config.databaseReady) {
+      console.error("register blocked: Turso runtime vars missing", config);
+      return NextResponse.json(apiError("signupFailed"), { status: 503 });
+    }
+
     await ensureDbSchema();
 
     const { email, password, fullName, country } = await request.json();

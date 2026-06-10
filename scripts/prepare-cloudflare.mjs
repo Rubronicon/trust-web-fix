@@ -55,8 +55,9 @@ async function main() {
     console.warn("WARNING: NEXTAUTH_SECRET is not set. Auth will not work.");
   }
 
-  // Do not bake local auth/db URLs into the Worker bundle — runtime vars must win.
+  // Do not bake auth/db secrets into the Worker bundle — runtime vars must win.
   delete process.env.NEXTAUTH_URL;
+  delete process.env.NEXTAUTH_SECRET;
   delete process.env.DATABASE_URL;
 
   process.env.DATABASE_URL = "file:/tmp/prisma-build.db";
@@ -78,6 +79,9 @@ async function main() {
 
   console.log("Running OpenNext Cloudflare build...");
   execSync("npx opennextjs-cloudflare build", { stdio: "inherit" });
+
+  console.log("Stripping baked auth/db env from worker bundle...");
+  execSync("node scripts/patch-opennext-env.mjs", { stdio: "inherit" });
 }
 
 main().catch((err) => {

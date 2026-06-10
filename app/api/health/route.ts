@@ -4,7 +4,8 @@ import { ensureDbSchema } from "@/lib/db-migrate";
 import {
   ensureProductionAuthUrl,
   getEffectiveAuthUrl,
-  isLocalAuthUrl,
+  getRuntimeConfigHints,
+  getRuntimeConfigStatus,
 } from "@/lib/runtime-env";
 
 export const dynamic = "force-dynamic";
@@ -12,19 +13,31 @@ export const dynamic = "force-dynamic";
 export async function GET(request: Request) {
   ensureProductionAuthUrl(request.url);
 
+  const config = getRuntimeConfigStatus();
   const checks = {
-    tursoUrl: Boolean(process.env.TURSO_DATABASE_URL),
-    tursoToken: Boolean(process.env.TURSO_AUTH_TOKEN),
-    nextAuthSecret: Boolean(process.env.NEXTAUTH_SECRET),
-    nextAuthUrl: process.env.NEXTAUTH_URL || null,
+    tursoUrl: config.tursoUrl,
+    tursoToken: config.tursoToken,
+    nextAuthSecret: config.nextAuthSecret,
+    nextAuthUrl: config.nextAuthUrl,
     effectiveAuthUrl: getEffectiveAuthUrl(),
-    authUrlLooksLocal: isLocalAuthUrl(process.env.NEXTAUTH_URL),
+    authUrlLooksLocal: config.authUrlLooksLocal,
     requestOrigin: new URL(request.url).origin,
     nodeEnv: process.env.NODE_ENV || null,
     libsqlAdapter: "web",
     database: "unknown" as string,
     userCount: null as number | null,
   };
+
+  const hints = getRuntimeConfigHints(config);
+
+  if (!config.databaseReady) {
+    return NextResponse.json({
+      status: "misconfigured",
+      checks,
+      hints,
+      diagnoseUrl: "/api/auth/diagnose",
+    });
+  }
 
   try {
     await ensureDbSchema();
@@ -41,23 +54,24 @@ export async function GET(request: Request) {
     });
     await prisma.professionalRequest.count();
     checks.database = "ok";
-    return NextResponse.json({ status: "healthy", checks });
+
+    const healthy = config.authReady;
+    return NextResponse.json({
+      status: healthy ? "healthy" : "misconfigured",
+      checks,
+      hints: healthy ? [] : hints,
+      diagnoseUrl: "/api/auth/diagnose",
+    });
   } catch (err) {
     checks.database = err instanceof Error ? err.message : "error";
-    return NextResponse.json(
-      {
-        status: "unhealthy",
-        checks,
-        hint:
-          !checks.tursoUrl || !checks.tursoToken
-            ? "Add TURSO_DATABASE_URL and TURSO_AUTH_TOKEN under Workers → Settings → Variables and secrets (runtime), then redeploy."
-            : !checks.nextAuthSecret
-              ? "Set NEXTAUTH_SECRET as a Worker secret."
-              : checks.authUrlLooksLocal
-                ? "Set NEXTAUTH_URL to your live Worker URL (https://trustglobal.<subdomain>.workers.dev)."
-                : "Turso credentials are set but the database query failed. Check token, URL, and /api/auth/diagnose.",
-      },
-      { status: 500 }
-    );
+    return NextResponse.json({
+      status: "unhealthy",
+      checks,
+      hints: [
+        ...hints,
+        "Turso credentials are set but the database query failed. Check token, URL, and /api/auth/diagnose.",
+      ],
+      diagnoseUrl: "/api/auth/diagnose",
+    });
   }
 }

@@ -18,15 +18,15 @@ import { shouldSeedDemoData } from "@/lib/env";
 import { isAdminLoginEmail, resolveLoginEmail } from "@/lib/login-aliases";
 import type { UserRole } from "@/lib/types";
 
-function getAuthSecret(): string {
+function getAuthSecret(): string | undefined {
   const secret = process.env.NEXTAUTH_SECRET;
   if (secret) return secret;
 
   if (process.env.NODE_ENV === "production") {
     console.error(
-      "NEXTAUTH_SECRET is missing. Add it under Workers → Settings → Variables and secrets, then redeploy."
+      "NEXTAUTH_SECRET is missing at runtime. Add it under Workers → Settings → Variables and secrets, then redeploy."
     );
-    return "missing-nextauth-secret-redeploy-required";
+    return undefined;
   }
 
   return "local-dev-secret";
@@ -48,7 +48,9 @@ function toAuthUser(user: {
   };
 }
 
-export const authOptions: NextAuthOptions = {
+/** Built per request so Cloudflare runtime secrets are read after process.env is populated. */
+export function getAuthOptions(): NextAuthOptions {
+  return {
   providers: [
     CredentialsProvider({
       name: "credentials",
@@ -206,3 +208,4 @@ export const authOptions: NextAuthOptions = {
   },
   secret: getAuthSecret(),
 };
+}

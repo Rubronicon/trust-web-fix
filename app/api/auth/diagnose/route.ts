@@ -2,20 +2,26 @@ import { NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
 import { prisma } from "@/lib/db";
 import { ensureDbSchema } from "@/lib/db-migrate";
-import { ensureProductionAuthUrl, getEffectiveAuthUrl, isLocalAuthUrl } from "@/lib/runtime-env";
+import {
+  ensureProductionAuthUrl,
+  getEffectiveAuthUrl,
+  getRuntimeConfigHints,
+  getRuntimeConfigStatus,
+} from "@/lib/runtime-env";
 
 export const dynamic = "force-dynamic";
 
 export async function GET(request: Request) {
   ensureProductionAuthUrl(request.url);
 
+  const config = getRuntimeConfigStatus();
   const env = {
-    tursoUrl: Boolean(process.env.TURSO_DATABASE_URL),
-    tursoToken: Boolean(process.env.TURSO_AUTH_TOKEN),
-    nextAuthSecret: Boolean(process.env.NEXTAUTH_SECRET),
-    nextAuthUrl: process.env.NEXTAUTH_URL ?? null,
+    tursoUrl: config.tursoUrl,
+    tursoToken: config.tursoToken,
+    nextAuthSecret: config.nextAuthSecret,
+    nextAuthUrl: config.nextAuthUrl,
     effectiveAuthUrl: getEffectiveAuthUrl(),
-    authUrlLooksLocal: isLocalAuthUrl(process.env.NEXTAUTH_URL),
+    authUrlLooksLocal: config.authUrlLooksLocal,
     nodeEnv: process.env.NODE_ENV ?? null,
     requestOrigin: new URL(request.url).origin,
   };
@@ -55,29 +61,15 @@ export async function GET(request: Request) {
   }
 
   const healthy =
-    env.tursoUrl &&
-    env.tursoToken &&
-    env.nextAuthSecret &&
-    checks.userTable?.ok &&
-    checks.bcrypt?.ok;
+    config.authReady && checks.userTable?.ok && checks.bcrypt?.ok;
 
   return NextResponse.json(
     {
       status: healthy ? "ok" : "error",
       env,
       checks,
-      hints: [
-        !env.tursoUrl || !env.tursoToken
-          ? "Set TURSO_DATABASE_URL and TURSO_AUTH_TOKEN as Worker runtime variables."
-          : null,
-        !env.nextAuthSecret
-          ? "Set NEXTAUTH_SECRET as a Worker secret."
-          : null,
-        env.authUrlLooksLocal
-          ? "NEXTAUTH_URL was localhost — auto-fixed per request. Also set it in Cloudflare to your live URL."
-          : null,
-      ].filter(Boolean),
+      hints: getRuntimeConfigHints(config),
     },
-    { status: healthy ? 200 : 500 }
+    { status: healthy ? 200 : 503 }
   );
 }
