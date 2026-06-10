@@ -5,7 +5,3 @@ export function isProduction() {
 export function shouldSeedDemoData() {
   return process.env.SEED_DEMO_DATA !== "false";
 }
-
-export function showDemoLoginHint() {
-  return shouldSeedDemoData();
-}

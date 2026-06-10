@@ -125,7 +125,6 @@ const he: TranslationDict = {
     wrongCredentials: "שם משתמש/אימייל או סיסמה שגויים",
     signupSuccess: "נרשמת בהצלחה! התחברו עם האימייל והסיסמה.",
     genericError: "שגיאה — נסו שוב",
-    demoHint: "משתמש דמו: yuli@trust.app / demo1234",
     emailNotVerified: "יש לאמת את האימייל לפני ההתחברות. בדקו בתיבת הדואר שלכם את קישור האימות.",
     verifyEmailSent: "החשבון נוצר! בדקו באימייל לאימות החשבון לפני ההתחברות.",
     verifyEmailTitle: "מאמתים את האימייל שלכם…",

@@ -124,7 +124,6 @@ const fr: TranslationDict = {
     wrongCredentials: "E-mail ou mot de passe incorrect",
     signupSuccess: "Inscription réussie ! Connectez-vous avec votre e-mail et votre mot de passe.",
     genericError: "Une erreur est survenue — veuillez réessayer",
-    demoHint: "Démo : yuli@trust.app / demo1234",
     emailNotVerified: "Veuillez vérifier votre e-mail avant de vous connecter. Consultez votre boîte de réception pour le lien de vérification.",
     verifyEmailSent: "Compte créé ! Vérifiez votre e-mail pour activer votre compte avant de vous connecter.",
     verifyEmailTitle: "Vérification de votre e-mail…",

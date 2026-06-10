@@ -12,13 +12,7 @@ import { isAdminLoginEmail } from "@/lib/login-aliases";
 
 type Mode = "login" | "signup";
 
-export default function AuthForm({
-  mode,
-  showDemoHint = false,
-}: {
-  mode: Mode;
-  showDemoHint?: boolean;
-}) {
+export default function AuthForm({ mode }: { mode: Mode }) {
   const t = useTranslations();
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -132,12 +126,6 @@ export default function AuthForm({
       <p className="mb-6 text-sm text-trust-500 text-center">
         {isLogin ? t.auth.loginSubtitle : t.auth.signupSubtitle}
       </p>
-
-      {isLogin && showDemoHint && (
-        <div className="mb-4 rounded-lg bg-calm-50 border border-calm-200 px-4 py-3 text-sm text-calm-800">
-          <p>{t.auth.demoHint}</p>
-        </div>
-      )}
 
       <form onSubmit={handleSubmit} className="space-y-4">
         {!isLogin && (

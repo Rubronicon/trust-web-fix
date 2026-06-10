@@ -125,7 +125,6 @@ const es: TranslationDict = {
     wrongCredentials: "Usuario/correo o contraseña incorrectos",
     signupSuccess: "¡Registro completado! Inicia sesión con tu correo y contraseña.",
     genericError: "Algo salió mal — inténtalo de nuevo",
-    demoHint: "Demo: yuli@trust.app / demo1234",
     emailNotVerified: "Verifica tu correo antes de iniciar sesión. Revisa tu bandeja de entrada para el enlace de verificación.",
     verifyEmailSent: "¡Cuenta creada! Revisa tu correo para verificar tu cuenta antes de iniciar sesión.",
     verifyEmailTitle: "Verificando tu correo…",

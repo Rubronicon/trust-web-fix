@@ -124,7 +124,6 @@ const ru: TranslationDict = {
     wrongCredentials: "Неверный email или пароль",
     signupSuccess: "Регистрация успешна! Войдите с вашим email и паролем.",
     genericError: "Что-то пошло не так — попробуйте снова",
-    demoHint: "Демо: yuli@trust.app / demo1234",
     emailNotVerified: "Подтвердите email перед входом. Проверьте почту — там должна быть ссылка для подтверждения.",
     verifyEmailSent: "Аккаунт создан! Проверьте почту и подтвердите email перед входом.",
     verifyEmailTitle: "Подтверждаем ваш email…",

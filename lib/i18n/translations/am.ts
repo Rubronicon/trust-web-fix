@@ -125,7 +125,6 @@ const am: TranslationDict = {
     wrongCredentials: "የተሳሳተ ኢሜይል ወይም የይለፍ ቃል",
     signupSuccess: "በተሳካ ሁኔታ ተመዝግበዋል! በኢሜይል እና በይለፍ ቃልዎ ይግቡ።",
     genericError: "የሆነ ችግኝ ተፈጥሯል — እባክዎ እንደገና ይሞክሩ",
-    demoHint: "ዴሞ: yuli@trust.app / demo1234",
     emailNotVerified: "መግባትዎን ከመጀመርዎ በፊት ኢሜይልዎን ያረጋግጡ። የማረጋገጫ መልክተውን ለማግኘት የገቢ መልእክት ጨዋታዎን ይመልከቱ።",
     verifyEmailSent: "መለያ ተፈጥሯል! መግባትዎን ከመጀመርዎ በፊት መለያዎን ለማረጋገጥ ኢሜይልዎን ይመልከቱ።",
     verifyEmailTitle: "ኢሜይልዎን በማረጋገጥ ላይ…",

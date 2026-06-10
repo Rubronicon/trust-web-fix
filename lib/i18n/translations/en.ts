@@ -123,7 +123,6 @@ const en = {
     wrongCredentials: "Incorrect username/email or password",
     signupSuccess: "Signed up! Log in with your email and password.",
     genericError: "Something went wrong — please try again",
-    demoHint: "Demo user: yuli@trust.app / demo1234",
     emailNotVerified: "Please verify your email before logging in. Check your inbox for the verification link.",
     verifyEmailSent: "Account created! Check your email to verify your account before logging in.",
     verifyEmailTitle: "Verifying your email…",
