@@ -1,6 +1,7 @@
 import { mapInclusionFromRow } from "@/lib/inclusion-attributes";
 import { DEMO_CATEGORIES, DEMO_PROFESSIONALS } from "@/lib/demo-catalog";
 import { prisma } from "@/lib/db";
+import { ensureDbSchema } from "@/lib/db-migrate";
 import { shouldSeedDemoData } from "@/lib/env";
 import { seedTranslationsFor } from "@/lib/i18n/professional-catalog";
 
@@ -18,11 +19,19 @@ export async function ensureDemoContent(): Promise<void> {
   await ensurePromise;
 }
 
+async function countVisibleProfessionals(): Promise<number> {
+  try {
+    return await prisma.professional.count({ where: { isHidden: false } });
+  } catch {
+    return await prisma.professional.count();
+  }
+}
+
 async function runEnsureDemoContent(): Promise<void> {
+  await ensureDbSchema();
+
   const categoryCount = await prisma.category.count();
-  const visibleProCount = await prisma.professional.count({
-    where: { isHidden: false },
-  });
+  const visibleProCount = await countVisibleProfessionals();
 
   if (categoryCount > 0 && visibleProCount > 0) return;
 
@@ -64,17 +73,38 @@ async function runEnsureDemoContent(): Promise<void> {
       ...mapInclusionFromRow(pro),
     };
 
-    if (existing) {
-      await prisma.professional.update({
-        where: { id: existing.id },
-        data: {
-          ...data,
-          isPlaceholder: existing.isPlaceholder || true,
-          isHidden: existing.isHidden,
-        },
-      });
-    } else {
-      await prisma.professional.create({ data });
+    try {
+      if (existing) {
+        await prisma.professional.update({
+          where: { id: existing.id },
+          data: {
+            ...data,
+            isPlaceholder: existing.isPlaceholder || true,
+            isHidden: existing.isHidden,
+          },
+        });
+      } else {
+        await prisma.professional.create({ data });
+      }
+    } catch (error) {
+      console.error(`ensureDemoContent pro ${pro.name} failed, retrying minimal:`, error);
+      const minimal = {
+        name: pro.name,
+        field: pro.field,
+        categoryId: pro.categoryId,
+        rating: pro.rating,
+        reviewCount: pro.reviewCount,
+        location: pro.location,
+        country: pro.country ?? "IL",
+        description: pro.description,
+        tags: JSON.stringify(pro.tags),
+        translations,
+      };
+      if (existing) {
+        await prisma.professional.update({ where: { id: existing.id }, data: minimal });
+      } else {
+        await prisma.professional.create({ data: minimal });
+      }
     }
   }
 }

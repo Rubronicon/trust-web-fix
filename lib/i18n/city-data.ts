@@ -91,13 +91,13 @@ const CORE_CITIES = [
 
   // Ethiopia
   city("et-addis-ababa", "ET", "Addis Ababa", { en: "Addis Ababa", he: "אדיס אבבה", am: "አዲስ አበባ", ar: "أديس أبابا" }),
-  city("et-dire-dawa", "ET", "Dire Dawa", { en: "Dire Dawa", am: "ድሬ ዳዋ" }),
-  city("et-mekelle", "ET", "Mekelle", { en: "Mekelle", am: "መቀሌ" }),
-  city("et-gondar", "ET", "Gondar", { en: "Gondar", am: "ጎንደር" }),
-  city("et-hawassa", "ET", "Hawassa", { en: "Hawassa", am: "ሐዋሳ" }),
-  city("et-bahir-dar", "ET", "Bahir Dar", { en: "Bahir Dar", am: "ባሕር ዳር" }),
-  city("et-adama", "ET", "Adama", { en: "Adama", am: "አዳማ" }),
-  city("et-jimma", "ET", "Jimma", { en: "Jimma", am: "ጅማ" }),
+  city("et-dire-dawa", "ET", "Dire Dawa", { en: "Dire Dawa", he: "דירה דאווה", am: "ድሬ ዳዋ", fr: "Dire Daoua", ar: "ديري داوا" }),
+  city("et-mekelle", "ET", "Mekelle", { en: "Mekelle", he: "מקלה", am: "መቀሌ", fr: "Mekele", ar: "ميكيلي" }),
+  city("et-gondar", "ET", "Gondar", { en: "Gondar", he: "גונדר", am: "ጎንደር", fr: "Gondar", ar: "غوندار" }),
+  city("et-hawassa", "ET", "Hawassa", { en: "Hawassa", he: "הוואסה", am: "ሐዋሳ", fr: "Hawassa", ar: "هاواسا" }),
+  city("et-bahir-dar", "ET", "Bahir Dar", { en: "Bahir Dar", he: "בהיר דאר", am: "ባሕር ዳር", fr: "Bahir Dar", ar: "باهير دار" }),
+  city("et-adama", "ET", "Adama", { en: "Adama", he: "אדמה", am: "አዳማ", fr: "Adama", ar: "أداما" }),
+  city("et-jimma", "ET", "Jimma", { en: "Jimma", he: "ג'ימה", am: "ጅማ", fr: "Jimma", ar: "جيما" }),
 
   // Saudi Arabia
   city("sa-riyadh", "SA", "Riyadh", { en: "Riyadh", he: "ריאד", ar: "الرياض", ru: "Эр-Рияд" }),

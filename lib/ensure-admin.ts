@@ -1,5 +1,6 @@
 import bcrypt from "bcryptjs";
 import { prisma } from "@/lib/db";
+import { ensureDbSchema } from "@/lib/db-migrate";
 
 export const ADMIN_EMAIL = "trustadmin@trust.app";
 export const LEGACY_ADMIN_EMAIL = "trsutadmin@trust.app";
@@ -21,6 +22,8 @@ export async function findAdminUser() {
 
 /** Ensures the demo admin account exists with the expected password (production self-heal). */
 export async function ensureAdminUser(): Promise<void> {
+  await ensureDbSchema();
+
   const hash = await bcrypt.hash(getAdminPassword(), 10);
   const coreData = {
     passwordHash: hash,
@@ -43,15 +46,34 @@ export async function ensureAdminUser(): Promise<void> {
     });
   } catch (error) {
     console.error("ensureAdminUser full upsert failed, retrying without emailVerified:", error);
-    await prisma.user.upsert({
-      where: { email: ADMIN_EMAIL },
-      update: coreData,
-      create: {
-        email: ADMIN_EMAIL,
-        ...coreData,
-        country: "IL",
-      },
-    });
+    try {
+      await prisma.user.upsert({
+        where: { email: ADMIN_EMAIL },
+        update: coreData,
+        create: {
+          email: ADMIN_EMAIL,
+          ...coreData,
+          country: "IL",
+        },
+      });
+    } catch (minimalError) {
+      console.error("ensureAdminUser minimal upsert failed:", minimalError);
+      await prisma.user.upsert({
+        where: { email: ADMIN_EMAIL },
+        update: {
+          passwordHash: hash,
+          fullName: "Trust Admin",
+          avatarChar: "A",
+        },
+        create: {
+          email: ADMIN_EMAIL,
+          passwordHash: hash,
+          fullName: "Trust Admin",
+          avatarChar: "A",
+          country: "IL",
+        },
+      });
+    }
   }
 
   const legacy = await prisma.user.findUnique({

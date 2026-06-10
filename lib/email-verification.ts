@@ -5,7 +5,12 @@ import { sendEmail } from "@/lib/email";
 const VERIFY_EXPIRY_HOURS = 24;
 
 export function isEmailVerificationRequired(): boolean {
-  return Boolean(process.env.RESEND_API_KEY);
+  if (process.env.EMAIL_VERIFICATION === "false") return false;
+  if (process.env.EMAIL_VERIFICATION === "true") {
+    return Boolean(process.env.RESEND_API_KEY);
+  }
+  // Only require verification when email can actually be sent from a configured sender.
+  return Boolean(process.env.RESEND_API_KEY && process.env.EMAIL_FROM);
 }
 
 function verificationBaseUrl(): string {

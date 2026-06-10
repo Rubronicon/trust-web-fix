@@ -11,6 +11,7 @@ import {
 } from "@/lib/data";
 import { ensureAdminUser, findAdminUser } from "@/lib/ensure-admin";
 import { prisma } from "@/lib/db";
+import { ensureDbSchema } from "@/lib/db-migrate";
 import { getCountry } from "@/lib/i18n/country-server";
 import { safeGetServerSession } from "@/lib/session";
 
@@ -38,6 +39,12 @@ async function runCheck(
 }
 
 export async function GET() {
+  try {
+    await ensureDbSchema();
+  } catch (error) {
+    console.error("ensureDbSchema in debug failed:", error);
+  }
+
   const env = {
     tursoUrl: Boolean(process.env.TURSO_DATABASE_URL),
     tursoToken: Boolean(process.env.TURSO_AUTH_TOKEN),

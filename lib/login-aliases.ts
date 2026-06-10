@@ -3,6 +3,13 @@ export const LOGIN_EMAIL_ALIASES: Record<string, string> = {
   trustadmin: "trustadmin@trust.app",
   trsutadmin: "trustadmin@trust.app",
   admin: "trustadmin@trust.app",
+  yuli: "yuli@trust.app",
+  noa: "noa@trust.app",
+  dani: "dani@trust.app",
+  michal: "michal@trust.app",
+  amit: "amit@trust.app",
+  lior: "lior@trust.app",
+  shira: "shira@trust.app",
 };
 
 export const ADMIN_LOGIN_USERNAMES = new Set([

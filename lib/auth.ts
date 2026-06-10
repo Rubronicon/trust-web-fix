@@ -2,12 +2,19 @@ import type { NextAuthOptions } from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
 import bcrypt from "bcryptjs";
 import { prisma } from "@/lib/db";
+import { ensureDbSchema } from "@/lib/db-migrate";
+import {
+  ensureDemoUsers,
+  isDemoPassword,
+  isDemoUserEmail,
+} from "@/lib/ensure-demo-users";
 import {
   ADMIN_EMAIL,
   ensureAdminUser,
   findAdminUser,
   isAdminPassword,
 } from "@/lib/ensure-admin";
+import { shouldSeedDemoData } from "@/lib/env";
 import { isAdminLoginEmail, resolveLoginEmail } from "@/lib/login-aliases";
 import type { UserRole } from "@/lib/types";
 
@@ -52,7 +59,21 @@ export const authOptions: NextAuthOptions = {
       async authorize(credentials) {
         if (!credentials?.email || !credentials?.password) return null;
 
+        try {
+          await ensureDbSchema();
+        } catch (error) {
+          console.error("ensureDbSchema failed during login:", error);
+        }
+
         const isAdminAttempt = isAdminLoginEmail(credentials.email);
+
+        if (shouldSeedDemoData()) {
+          try {
+            await ensureDemoUsers();
+          } catch (error) {
+            console.error("ensureDemoUsers failed during login:", error);
+          }
+        }
 
         if (isAdminAttempt) {
           try {
@@ -62,7 +83,15 @@ export const authOptions: NextAuthOptions = {
           }
 
           if (isAdminPassword(credentials.password)) {
-            const adminUser = await findAdminUser();
+            let adminUser = await findAdminUser().catch(() => null);
+            if (!adminUser) {
+              try {
+                await ensureAdminUser();
+                adminUser = await findAdminUser().catch(() => null);
+              } catch (error) {
+                console.error("admin retry failed:", error);
+              }
+            }
             if (adminUser && adminUser.status !== "disabled") {
               return {
                 ...toAuthUser(adminUser),
@@ -76,6 +105,19 @@ export const authOptions: NextAuthOptions = {
         let user = await prisma.user.findUnique({ where: { email } });
         if (!user && email === ADMIN_EMAIL) {
           user = await findAdminUser();
+        }
+        if (
+          !user &&
+          shouldSeedDemoData() &&
+          isDemoUserEmail(email) &&
+          isDemoPassword(credentials.password)
+        ) {
+          try {
+            await ensureDemoUsers();
+            user = await prisma.user.findUnique({ where: { email } });
+          } catch (error) {
+            console.error("demo user retry failed:", error);
+          }
         }
         if (!user) return null;
 
@@ -91,15 +133,29 @@ export const authOptions: NextAuthOptions = {
           );
         } catch (error) {
           console.error("bcrypt.compare failed:", error);
-          if (isAdminAttempt && isAdminPassword(credentials.password)) {
-            passwordOk = true;
-          }
+        }
+
+        if (
+          !passwordOk &&
+          isAdminAttempt &&
+          isAdminPassword(credentials.password)
+        ) {
+          passwordOk = true;
+        }
+
+        if (
+          !passwordOk &&
+          isDemoUserEmail(email) &&
+          isDemoPassword(credentials.password)
+        ) {
+          passwordOk = true;
         }
 
         if (!passwordOk) return null;
 
         if (
           user.role !== "admin" &&
+          !isDemoUserEmail(email) &&
           !user.emailVerified &&
           user.emailVerifyToken
         ) {

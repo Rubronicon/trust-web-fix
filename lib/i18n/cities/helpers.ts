@@ -25,7 +25,7 @@ export function city(
     id,
     country,
     canonical,
-    he: labels.he ?? (country === "IL" ? canonical : labels.en),
+    he: labels.he ?? (country === "IL" ? canonical : ""),
     en: labels.en,
     ar: labels.ar ?? labels.en,
     ru: labels.ru ?? labels.en,

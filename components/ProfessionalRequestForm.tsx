@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import CountrySelector from "@/components/CountrySelector";
 import { useLocale, useTranslations } from "@/components/LocaleProvider";
+import { DEMO_CATEGORIES } from "@/lib/demo-catalog";
 import { getLocalizedCategory } from "@/lib/i18n/categories";
 import { getLocationOptions } from "@/lib/i18n/locations";
 import { resolveApiError } from "@/lib/i18n/api-errors";
@@ -30,6 +31,17 @@ export default function ProfessionalRequestForm({
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState(false);
+
+  const categoryOptions = useMemo(() => {
+    if (categories.length > 0) return categories;
+    return DEMO_CATEGORIES.map((c) => ({
+      id: c.id,
+      name: c.name,
+      icon: c.icon,
+      description: c.description,
+      count: 0,
+    }));
+  }, [categories]);
 
   const cities = useMemo(
     () => getLocationOptions(locale, country, "").slice(1),
@@ -140,7 +152,7 @@ export default function ProfessionalRequestForm({
           className="select"
         >
           <option value="">{t.professionalRequest.selectCategory}</option>
-          {categories.map((c) => {
+          {categoryOptions.map((c) => {
             const loc = getLocalizedCategory(t, c.id, c);
             return (
               <option key={c.id} value={c.id}>

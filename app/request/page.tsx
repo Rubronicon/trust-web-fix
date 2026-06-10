@@ -6,6 +6,8 @@ import { getLocale } from "@/lib/i18n/server";
 import { safeLoad } from "@/lib/safe-data";
 import type { Category, Profile } from "@/lib/types";
 
+export const dynamic = "force-dynamic";
+
 export default async function RequestPage() {
   const locale = await getLocale();
   const t = getDictionary(locale);

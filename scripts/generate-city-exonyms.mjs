@@ -35,8 +35,8 @@ let out = `import type { Locale } from "../types";
 export const CITY_EXONYMS: Record<string, Partial<Record<Locale, string>>> = {\n`;
 
 for (const en of names) {
-  const { ru, fr, es, ar, am } = resolveExonyms(en);
-  out += `  "${esc(en)}": { ru: "${esc(ru)}", fr: "${esc(fr)}", es: "${esc(es)}", ar: "${esc(ar)}", am: "${esc(am)}" },\n`;
+  const { he, ru, fr, es, ar, am } = resolveExonyms(en);
+  out += `  "${esc(en)}": { he: "${esc(he)}", ru: "${esc(ru)}", fr: "${esc(fr)}", es: "${esc(es)}", ar: "${esc(ar)}", am: "${esc(am)}" },\n`;
 }
 
 out += `};\n`;

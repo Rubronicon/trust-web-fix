@@ -3,6 +3,7 @@ import { PrismaLibSQL } from "@prisma/adapter-libsql";
 import bcrypt from "bcryptjs";
 import { DEMO_CATEGORIES, DEMO_PROFESSIONALS } from "../lib/demo-catalog";
 import { ensureAdminUser } from "../lib/ensure-admin";
+import { DEMO_PASSWORD, DEMO_USERS } from "../lib/ensure-demo-users";
 import { mapInclusionFromRow } from "../lib/inclusion-attributes";
 import { seedTranslationsFor } from "../lib/i18n/professional-catalog";
 
@@ -27,16 +28,6 @@ function createPrisma() {
 const prisma = createPrisma();
 
 const skipDemo = process.env.SEED_DEMO_DATA === "false";
-
-const demoUsers = [
-  { email: "yuli@trust.app", fullName: "יולי", password: "demo1234", avatarChar: "י" },
-  { email: "noa@trust.app", fullName: "נועה כהן", password: "demo1234", avatarChar: "נ" },
-  { email: "dani@trust.app", fullName: "דני לוי", password: "demo1234", avatarChar: "ד" },
-  { email: "michal@trust.app", fullName: "מיכל אברהם", password: "demo1234", avatarChar: "מ" },
-  { email: "amit@trust.app", fullName: "עמית שמש", password: "demo1234", avatarChar: "ע" },
-  { email: "lior@trust.app", fullName: "ליאור ברק", password: "demo1234", avatarChar: "ל" },
-  { email: "shira@trust.app", fullName: "שירה גולן", password: "demo1234", avatarChar: "ש" },
-];
 
 async function seedCatalog() {
   for (const cat of categories) {
@@ -93,11 +84,12 @@ async function seedDemoContent() {
   const proRecords = await prisma.professional.findMany();
   const userRecords = [];
 
-  for (const u of demoUsers) {
-    const hash = await bcrypt.hash(u.password, 10);
+  for (const u of DEMO_USERS) {
+    const hash = await bcrypt.hash(DEMO_PASSWORD, 10);
     const user = await prisma.user.upsert({
       where: { email: u.email },
       update: {
+        passwordHash: hash,
         fullName: u.fullName,
         avatarChar: u.avatarChar,
         country: "IL",

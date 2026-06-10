@@ -1,5 +1,8 @@
 import { NextResponse } from "next/server";
 import { ensureAdminUser, findAdminUser } from "@/lib/ensure-admin";
+import { ensureDbSchema } from "@/lib/db-migrate";
+import { ensureDemoContent } from "@/lib/ensure-demo-content";
+import { ensureDemoUsers } from "@/lib/ensure-demo-users";
 
 export const dynamic = "force-dynamic";
 
@@ -27,6 +30,9 @@ export async function POST(request: Request) {
   }
 
   try {
+    await ensureDbSchema();
+    await ensureDemoContent();
+    await ensureDemoUsers();
     await ensureAdminUser();
     const admin = await findAdminUser();
     return NextResponse.json({

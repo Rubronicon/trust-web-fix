@@ -78,6 +78,19 @@ const KNOWN = {
   Acre: { ru: "Акка", fr: "Acre", es: "Acre", ar: "عكا", am: "አኮ" },
   Akko: { ru: "Акко", fr: "Acre", es: "Acre", ar: "عكا", am: "አኮ" },
   Tiberias: { ru: "Тверия", fr: "Tibériade", es: "Tiberíades", ar: "طبريا", am: "ጥቤርያስ" },
+  "Addis Ababa": { he: "אדיס אבבה", ru: "Аддис-Абеба", fr: "Addis-Abeba", es: "Addis Abeba", ar: "أديس أبابا", am: "አዲስ አበባ" },
+  "Dire Dawa": { he: "דירה דאווה", ru: "Дыре-Дава", fr: "Dire Daoua", es: "Dire Dawa", ar: "ديري داوا", am: "ድሬ ዳዋ" },
+  Mekelle: { he: "מקלה", ru: "Мекеле", fr: "Mekele", es: "Mekele", ar: "ميكيلي", am: "መቀሌ" },
+  Gondar: { he: "גונדר", ru: "Гондэр", fr: "Gondar", es: "Gondar", ar: "غوندار", am: "ጎንደር" },
+  Hawassa: { he: "הוואסה", ru: "Хавасса", fr: "Hawassa", es: "Hawassa", ar: "هاواسا", am: "ሐዋሳ" },
+  "Bahir Dar": { he: "בהיר דאר", ru: "Бахр-Дар", fr: "Bahir Dar", es: "Bahir Dar", ar: "باهير دار", am: "ባሕር ዳር" },
+  Adama: { he: "אדמה", ru: "Адама", fr: "Adama", es: "Adama", ar: "أداما", am: "አዳማ" },
+  Jimma: { he: "ג'ימה", ru: "Джимма", fr: "Jimma", es: "Jimma", ar: "جيما", am: "ጅማ" },
+  Dessie: { he: "דסיה", ru: "Дессе", fr: "Dessie", es: "Dessie", ar: "ديسي", am: "ደሴ" },
+  Harar: { he: "הרר", ru: "Харар", fr: "Harar", es: "Harar", ar: "هرر", am: "ሐረር" },
+  Jijiga: { he: "ג'יג'יגה", ru: "Джиджига", fr: "Jijiga", es: "Jijiga", ar: "جيجيجا", am: "ጅጅጋ" },
+  Shashamane: { he: "שאשמנה", ru: "Шашамане", fr: "Shashamane", es: "Shashamane", ar: "شاشاماني", am: "ሻሸመኔ" },
+  "Debre Markos": { he: "דברה מרקוס", ru: "Дебре-Маркос", fr: "Debre Markos", es: "Debre Markos", ar: "ديبري ماركوس", am: "ደብረ ማርቆስ" },
 };
 
 const SPANISH_OVERRIDES = {
@@ -182,14 +195,41 @@ export function transliterateLatinToArabic(text) {
  * @param {string} en English city name
  * @param {Partial<Record<string, string>>} [overrides] explicit labels from source data
  */
+export function transliterateLatinToHebrew(text) {
+  const map = {
+    a: "א", b: "ב", c: "ק", d: "ד", e: "ה", f: "ף", g: "ג", h: "ה",
+    i: "י", j: "ג'", k: "ק", l: "ל", m: "מ", n: "נ", o: "ו", p: "פ",
+    q: "ק", r: "ר", s: "ס", t: "ט", u: "ו", v: "ב", w: "ו", x: "קס",
+    y: "י", z: "ז", "'": "", "-": "-", " ": " ", ".": ".",
+  };
+  return text
+    .split(" ")
+    .map((word) => {
+      let out = "";
+      const lower = word.toLowerCase();
+      for (let i = 0; i < lower.length; i++) {
+        const two = lower.slice(i, i + 2);
+        if (two === "ch") { out += "צ'"; i += 1; continue; }
+        if (two === "sh") { out += "ש"; i += 1; continue; }
+        if (two === "th") { out += "ת"; i += 1; continue; }
+        if (two === "ph") { out += "פ"; i += 1; continue; }
+        if (two === "kh") { out += "ח"; i += 1; continue; }
+        out += map[lower[i]] ?? lower[i];
+      }
+      return out;
+    })
+    .join(" ");
+}
+
 export function resolveExonyms(en, overrides = {}) {
   const known = KNOWN[en] ?? {};
+  const he = overrides.he ?? known.he ?? transliterateLatinToHebrew(en);
   const ru = overrides.ru ?? known.ru ?? transliterateLatinToRussian(en);
   const fr = overrides.fr ?? known.fr ?? FRENCH_OVERRIDES[en] ?? en;
   const es = overrides.es ?? known.es ?? SPANISH_OVERRIDES[en] ?? en;
   const ar = overrides.ar ?? known.ar ?? transliterateLatinToArabic(en);
   const am = overrides.am ?? known.am ?? transliterateLatinToAmharic(en);
-  return { ru, fr, es, ar, am };
+  return { he, ru, fr, es, ar, am };
 }
 
 /** Phonetic Latin → Amharic for generated exonyms */

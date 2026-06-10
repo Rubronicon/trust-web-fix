@@ -33,14 +33,24 @@ export default function ChatWidget() {
     message: "",
   });
   const scrollRef = useRef<HTMLDivElement>(null);
-  const greeted = useRef(false);
 
   useEffect(() => {
-    if (open && !greeted.current) {
-      greeted.current = true;
-      setMessages([{ id: "welcome", role: "bot", text: c.greeting }]);
-    }
-  }, [open, c.greeting]);
+    if (!open) return;
+
+    setMessages((prev) => {
+      const welcomeIdx = prev.findIndex((m) => m.id === "welcome");
+      if (welcomeIdx >= 0) {
+        if (prev[welcomeIdx].text === c.greeting) return prev;
+        const next = [...prev];
+        next[welcomeIdx] = { ...next[welcomeIdx], text: c.greeting };
+        return next;
+      }
+      if (prev.length === 0) {
+        return [{ id: "welcome", role: "bot", text: c.greeting }];
+      }
+      return prev;
+    });
+  }, [open, c.greeting, locale]);
 
   useEffect(() => {
     scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: "smooth" });
@@ -293,6 +303,15 @@ export default function ChatWidget() {
                 {c.send}
               </button>
             </form>
+          </div>
+        )}
+
+        {!open && (
+          <div
+            className="max-w-[13rem] rounded-2xl border border-trust-200 bg-white px-3 py-2 text-xs leading-relaxed text-trust-800 shadow-md animate-fade-in"
+            role="status"
+          >
+            {c.greeting}
           </div>
         )}
 

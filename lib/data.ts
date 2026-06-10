@@ -1,3 +1,4 @@
+import { DEMO_CATEGORIES } from "@/lib/demo-catalog";
 import { prisma } from "@/lib/db";
 import { ensureDemoContent } from "@/lib/ensure-demo-content";
 import { getFriendIds } from "@/lib/friends";
@@ -18,21 +19,21 @@ import type {
   UserRole,
 } from "./types";
 
-export async function getCategories(): Promise<Category[]> {
-  await ensureDemoContent();
+async function findVisibleProfessionalCategoryIds(): Promise<{ categoryId: string }[]> {
+  try {
+    return await prisma.professional.findMany({
+      where: { isHidden: false },
+      select: { categoryId: true },
+    });
+  } catch {
+    return await prisma.professional.findMany({
+      select: { categoryId: true },
+    });
+  }
+}
 
-  const cats = await prisma.category.findMany();
-  const pros = await prisma.professional.findMany({
-    where: { isHidden: false },
-    select: { categoryId: true },
-  });
-
-  const counts: Record<string, number> = {};
-  pros.forEach((p) => {
-    counts[p.categoryId] = (counts[p.categoryId] || 0) + 1;
-  });
-
-  return cats.map((c) => ({
+function demoCategoriesFallback(counts: Record<string, number> = {}): Category[] {
+  return DEMO_CATEGORIES.map((c) => ({
     id: c.id,
     name: c.name,
     icon: c.icon,
@@ -41,11 +42,50 @@ export async function getCategories(): Promise<Category[]> {
   }));
 }
 
+export async function getCategories(): Promise<Category[]> {
+  try {
+    await ensureDemoContent();
+
+    const cats = await prisma.category.findMany();
+    const pros = await findVisibleProfessionalCategoryIds();
+
+    const counts: Record<string, number> = {};
+    pros.forEach((p) => {
+      counts[p.categoryId] = (counts[p.categoryId] || 0) + 1;
+    });
+
+    if (cats.length === 0) {
+      return demoCategoriesFallback(counts);
+    }
+
+    return cats.map((c) => ({
+      id: c.id,
+      name: c.name,
+      icon: c.icon,
+      description: c.description,
+      count: counts[c.id] || 0,
+    }));
+  } catch (error) {
+    console.error("getCategories failed:", error);
+    return demoCategoriesFallback();
+  }
+}
+
 export async function getProfessionals(): Promise<Professional[]> {
+  await ensureDemoContent();
+
   const locale = await getLocale();
-  const data = await prisma.professional.findMany({
-    orderBy: { rating: "desc" },
-  });
+  let data;
+  try {
+    data = await prisma.professional.findMany({
+      where: { isHidden: false },
+      orderBy: { rating: "desc" },
+    });
+  } catch {
+    data = await prisma.professional.findMany({
+      orderBy: { rating: "desc" },
+    });
+  }
 
   return data.map((row) => {
     const mapped = mapProfessional(row);
