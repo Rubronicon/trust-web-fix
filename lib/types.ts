@@ -26,7 +26,15 @@ export type Professional = {
   lgbtqFriendly: boolean;
   wheelchairAccessible: boolean;
   womenOwned: boolean;
+  imageUrl: string;
+  friendRecommendationCount?: number;
   translations?: ProfessionalI18n;
+};
+
+export type RecommendationScores = {
+  quality?: number;
+  punctuality?: number;
+  value?: number;
 };
 
 export type Recommendation = {
@@ -39,6 +47,7 @@ export type Recommendation = {
   date: string;
   likes: number;
   isFriend?: boolean;
+  scores?: RecommendationScores;
 };
 
 export type ProfessionalDetail = {

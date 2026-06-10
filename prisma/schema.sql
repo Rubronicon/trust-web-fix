@@ -37,6 +37,7 @@ CREATE TABLE IF NOT EXISTS "Professional" (
     "lgbtqFriendly" INTEGER NOT NULL DEFAULT 0,
     "wheelchairAccessible" INTEGER NOT NULL DEFAULT 0,
     "womenOwned" INTEGER NOT NULL DEFAULT 0,
+    "imageUrl" TEXT NOT NULL DEFAULT '',
     CONSTRAINT "Professional_categoryId_fkey" FOREIGN KEY ("categoryId") REFERENCES "Category" ("id") ON DELETE RESTRICT ON UPDATE CASCADE
 );
 
@@ -77,6 +78,21 @@ ALTER TABLE "Professional" ADD COLUMN "website" TEXT NOT NULL DEFAULT '';
 ALTER TABLE "Professional" ADD COLUMN "lgbtqFriendly" INTEGER NOT NULL DEFAULT 0;
 ALTER TABLE "Professional" ADD COLUMN "wheelchairAccessible" INTEGER NOT NULL DEFAULT 0;
 ALTER TABLE "Professional" ADD COLUMN "womenOwned" INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE "Professional" ADD COLUMN "imageUrl" TEXT NOT NULL DEFAULT '';
+ALTER TABLE "Recommendation" ADD COLUMN "scoreQuality" INTEGER;
+ALTER TABLE "Recommendation" ADD COLUMN "scorePunctuality" INTEGER;
+ALTER TABLE "Recommendation" ADD COLUMN "scoreValue" INTEGER;
+
+CREATE TABLE IF NOT EXISTS "SavedProfessional" (
+    "id" TEXT NOT NULL PRIMARY KEY,
+    "userId" TEXT NOT NULL,
+    "professionalId" TEXT NOT NULL,
+    "createdAt" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT "SavedProfessional_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User" ("id") ON DELETE CASCADE ON UPDATE CASCADE,
+    CONSTRAINT "SavedProfessional_professionalId_fkey" FOREIGN KEY ("professionalId") REFERENCES "Professional" ("id") ON DELETE CASCADE ON UPDATE CASCADE
+);
+
+CREATE UNIQUE INDEX IF NOT EXISTS "SavedProfessional_userId_professionalId_key" ON "SavedProfessional"("userId", "professionalId");
 
 CREATE TABLE IF NOT EXISTS "ProfessionalRequest" (
     "id" TEXT NOT NULL PRIMARY KEY,

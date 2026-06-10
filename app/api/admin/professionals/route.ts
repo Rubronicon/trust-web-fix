@@ -17,8 +17,12 @@ function serializeProfessional(p: {
   phone: string;
   email: string;
   website: string;
+  imageUrl: string;
   tags: string;
   translations: string;
+  lgbtqFriendly: boolean;
+  wheelchairAccessible: boolean;
+  womenOwned: boolean;
 }) {
   return {
     ...p,
@@ -60,6 +64,7 @@ export async function POST(request: Request) {
     lgbtqFriendly = false,
     wheelchairAccessible = false,
     womenOwned = false,
+    imageUrl = "",
   } = body;
 
   if (!name || !field || !categoryId || !location || !description) {
@@ -90,6 +95,7 @@ export async function POST(request: Request) {
       lgbtqFriendly: Boolean(lgbtqFriendly),
       wheelchairAccessible: Boolean(wheelchairAccessible),
       womenOwned: Boolean(womenOwned),
+      imageUrl: String(imageUrl ?? ""),
     },
   });
 

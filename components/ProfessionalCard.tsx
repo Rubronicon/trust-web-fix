@@ -19,11 +19,20 @@ export default function ProfessionalCard({
   return (
     <Link href={`/professional/${pro.id}`} className="card block transition-shadow hover:shadow-md">
       <div className="mb-3 flex items-start justify-between gap-3">
-        <div className="min-w-0">
+        <div className="flex min-w-0 items-center gap-3">
+          {pro.imageUrl ? (
+            <img src={pro.imageUrl} alt="" className="h-11 w-11 shrink-0 rounded-xl object-cover" />
+          ) : (
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-trust-100 text-sm font-semibold text-trust-600">
+              {pro.name.charAt(0)}
+            </div>
+          )}
+          <div className="min-w-0">
           <h3 className="font-semibold text-trust-900 truncate">{pro.name}</h3>
           <p className="text-sm text-trust-500">
             {pro.field} · {pro.location}
           </p>
+          </div>
         </div>
         <div className="flex shrink-0 items-center gap-1 rounded-lg bg-trust-50 px-2.5 py-1 text-trust-600">
           <span className="text-sm font-semibold">{pro.rating}</span>

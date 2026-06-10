@@ -17,8 +17,12 @@ function serializeProfessional(p: {
   phone: string;
   email: string;
   website: string;
+  imageUrl: string;
   tags: string;
   translations: string;
+  lgbtqFriendly: boolean;
+  wheelchairAccessible: boolean;
+  womenOwned: boolean;
 }) {
   return {
     ...p,
@@ -84,6 +88,8 @@ export async function PATCH(
         body.womenOwned !== undefined
           ? Boolean(body.womenOwned)
           : existing.womenOwned,
+      imageUrl:
+        body.imageUrl !== undefined ? String(body.imageUrl) : existing.imageUrl,
     },
   });
 

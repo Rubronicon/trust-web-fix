@@ -3,6 +3,7 @@ import { Heebo, Noto_Sans_Arabic, Noto_Sans_Ethiopic } from "next/font/google";
 import NavbarWrapper from "@/components/NavbarWrapper";
 import MobileBottomNav from "@/components/MobileBottomNav";
 import Footer from "@/components/Footer";
+import PwaInstallPrompt from "@/components/PwaInstallPrompt";
 import SessionProvider from "@/components/SessionProvider";
 import { LocaleProvider } from "@/components/LocaleProvider";
 import { getServerI18n } from "@/lib/i18n/server";
@@ -68,6 +69,7 @@ export default async function RootLayout({
               <main className="flex-1 mobile-main-pad md:pb-0">{children}</main>
               <Footer />
               <MobileBottomNav />
+              <PwaInstallPrompt />
             </div>
           </LocaleProvider>
         </SessionProvider>

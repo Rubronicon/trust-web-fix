@@ -1,17 +1,20 @@
 "use client";
 
 import Link from "next/link";
+import ProfessionalCard from "@/components/ProfessionalCard";
 import RecommendationCard from "@/components/RecommendationCard";
 import { useTranslations } from "@/components/LocaleProvider";
-import type { Profile, Recommendation } from "@/lib/types";
+import type { Professional, Profile, Recommendation } from "@/lib/types";
 
 export default function ProfilePageContent({
   user,
   myRecommendations,
+  savedProfessionals,
   stats,
 }: {
   user: Profile | null;
   myRecommendations: Recommendation[];
+  savedProfessionals: Professional[];
   stats: {
     friendsCount: number;
     recommendationsGiven: number;
@@ -69,6 +72,21 @@ export default function ProfilePageContent({
       )}
 
       <button className="btn-primary mb-8 w-full">{t.profile.addRecommendation}</button>
+
+      {user && (
+        <div className="mb-8">
+          <h2 className="mb-4 text-lg font-bold text-trust-900">{t.profile.savedPros}</h2>
+          {savedProfessionals.length === 0 ? (
+            <p className="text-sm text-trust-500">{t.profile.noSaved}</p>
+          ) : (
+            <div className="space-y-4">
+              {savedProfessionals.map((pro) => (
+                <ProfessionalCard key={pro.id} professional={pro} />
+              ))}
+            </div>
+          )}
+        </div>
+      )}
 
       <div>
         <h2 className="mb-4 text-lg font-bold text-trust-900">

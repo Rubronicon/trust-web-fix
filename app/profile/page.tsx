@@ -1,5 +1,6 @@
 import ProfilePageContent from "@/components/ProfilePageContent";
-import { getCurrentUser, getRecommendations, getUserStats } from "@/lib/data";
+import { getCurrentUser, getRecommendations, getSavedProfessionals, getUserStats } from "@/lib/data";
+import type { Professional } from "@/lib/types";
 import { safeLoad } from "@/lib/safe-data";
 import type { Recommendation } from "@/lib/types";
 
@@ -16,11 +17,19 @@ export default async function ProfilePage() {
   const stats = user
     ? await safeLoad("ProfilePage getUserStats", () => getUserStats(user.id), null)
     : null;
+  const savedProfessionals = user
+    ? await safeLoad(
+        "ProfilePage getSavedProfessionals",
+        getSavedProfessionals,
+        [] as Professional[]
+      )
+    : [];
 
   return (
     <ProfilePageContent
       user={user}
       myRecommendations={myRecommendations}
+      savedProfessionals={savedProfessionals}
       stats={stats}
     />
   );

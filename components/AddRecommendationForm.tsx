@@ -7,6 +7,34 @@ import { useTranslations } from "@/components/LocaleProvider";
 import { resolveApiError } from "@/lib/i18n/api-errors";
 import type { Profile } from "@/lib/types";
 
+function ScoreInput({
+  label,
+  value,
+  onChange,
+}: {
+  label: string;
+  value: number;
+  onChange: (v: number) => void;
+}) {
+  return (
+    <div>
+      <label className="mb-1 block text-xs font-medium text-trust-500">{label}</label>
+      <select
+        value={value}
+        onChange={(e) => onChange(Number(e.target.value))}
+        className="w-full rounded-lg border border-trust-200 px-3 py-2 text-sm"
+      >
+        <option value={0}>—</option>
+        {[1, 2, 3, 4, 5].map((n) => (
+          <option key={n} value={n}>
+            {n}/5
+          </option>
+        ))}
+      </select>
+    </div>
+  );
+}
+
 export default function AddRecommendationForm({
   professionalId,
   user,
@@ -19,6 +47,9 @@ export default function AddRecommendationForm({
   const t = useTranslations();
   const router = useRouter();
   const [comment, setComment] = useState("");
+  const [scoreQuality, setScoreQuality] = useState(0);
+  const [scorePunctuality, setScorePunctuality] = useState(0);
+  const [scoreValue, setScoreValue] = useState(0);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState(false);
@@ -57,7 +88,13 @@ export default function AddRecommendationForm({
     const res = await fetch("/api/recommendations", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ professionalId, comment }),
+      body: JSON.stringify({
+        professionalId,
+        comment,
+        scoreQuality: scoreQuality || undefined,
+        scorePunctuality: scorePunctuality || undefined,
+        scoreValue: scoreValue || undefined,
+      }),
     });
 
     const data = await res.json();
@@ -83,6 +120,24 @@ export default function AddRecommendationForm({
         placeholder={t.professional.commentPlaceholder}
         className="w-full rounded-lg border border-trust-200 px-3 py-2 text-sm"
       />
+      <p className="text-xs font-medium text-trust-600">{t.professional.scoresOptional}</p>
+      <div className="grid gap-3 sm:grid-cols-3">
+        <ScoreInput
+          label={t.recommendation.scores.quality}
+          value={scoreQuality}
+          onChange={setScoreQuality}
+        />
+        <ScoreInput
+          label={t.recommendation.scores.punctuality}
+          value={scorePunctuality}
+          onChange={setScorePunctuality}
+        />
+        <ScoreInput
+          label={t.recommendation.scores.value}
+          value={scoreValue}
+          onChange={setScoreValue}
+        />
+      </div>
       {error && <p className="text-sm text-red-600">{error}</p>}
       <button
         type="submit"

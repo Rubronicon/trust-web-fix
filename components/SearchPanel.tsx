@@ -1,10 +1,13 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { Suspense, useEffect, useMemo, useState } from "react";
+import Link from "next/link";
+import { useRouter, useSearchParams } from "next/navigation";
 import CountrySelector from "@/components/CountrySelector";
 import ProfessionalCard from "@/components/ProfessionalCard";
 import { SearchIcon } from "@/components/icons";
 import { useLocale, useTranslations } from "@/components/LocaleProvider";
+import { openStreetMapSearchUrl } from "@/lib/map-links";
 import type { SearchCountry } from "@/lib/types";
 import { getLocalizedCategory } from "@/lib/i18n/categories";
 import { getLocationOptions } from "@/lib/i18n/locations";
@@ -12,7 +15,7 @@ import { localizeProfessionals } from "@/lib/i18n/professionals";
 import { filterAndSortProfessionals } from "@/lib/search";
 import type { Category, Professional, SearchFilters } from "@/lib/types";
 
-export default function SearchPanel({
+function SearchPanelInner({
   professionals,
   categories,
   selectedCountry,
@@ -23,6 +26,9 @@ export default function SearchPanel({
 }) {
   const { locale } = useLocale();
   const t = useTranslations();
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const [viewMode, setViewMode] = useState<"list" | "map">("list");
 
   const defaultFilters: SearchFilters = {
     query: "",
@@ -36,7 +42,17 @@ export default function SearchPanel({
     womenOwned: false,
   };
 
-  const [filters, setFilters] = useState<SearchFilters>(defaultFilters);
+  const [filters, setFilters] = useState<SearchFilters>(() => ({
+    ...defaultFilters,
+    query: searchParams.get("q") ?? "",
+    categoryId: searchParams.get("category") ?? "all",
+    country: (searchParams.get("country") as SearchCountry) || selectedCountry,
+    minRating: Number(searchParams.get("minRating") ?? 0),
+    lgbtqFriendly: searchParams.get("lgbtq") === "1",
+    wheelchairAccessible: searchParams.get("wheelchair") === "1",
+    womenOwned: searchParams.get("women") === "1",
+    sort: (searchParams.get("sort") as SearchFilters["sort"]) || "rating-desc",
+  }));
 
   const locations = useMemo(
     () => getLocationOptions(locale, filters.country, t.locations.all),
@@ -50,6 +66,20 @@ export default function SearchPanel({
       location: t.locations.all,
     }));
   }, [selectedCountry, t.locations.all]);
+
+  useEffect(() => {
+    const params = new URLSearchParams();
+    if (filters.query) params.set("q", filters.query);
+    if (filters.categoryId !== "all") params.set("category", filters.categoryId);
+    if (filters.country !== "all") params.set("country", filters.country);
+    if (filters.minRating > 0) params.set("minRating", String(filters.minRating));
+    if (filters.lgbtqFriendly) params.set("lgbtq", "1");
+    if (filters.wheelchairAccessible) params.set("wheelchair", "1");
+    if (filters.womenOwned) params.set("women", "1");
+    if (filters.sort !== "rating-desc") params.set("sort", filters.sort);
+    const qs = params.toString();
+    router.replace(qs ? `/search?${qs}` : "/search", { scroll: false });
+  }, [filters, router]);
 
   const sortOptions = [
     { value: "rating-desc" as const, label: t.sort.ratingDesc },
@@ -76,6 +106,16 @@ export default function SearchPanel({
       .filter((p) => order.includes(p.id))
       .sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
   }, [professionals, filters, locale, allLocationLabels]);
+
+  const byLocation = useMemo(() => {
+    const map = new Map<string, Professional[]>();
+    for (const pro of results) {
+      const key = pro.location;
+      if (!map.has(key)) map.set(key, []);
+      map.get(key)!.push(pro);
+    }
+    return [...map.entries()];
+  }, [results]);
 
   function handleCountryChange(country: SearchCountry) {
     setFilters((prev) => ({
@@ -200,21 +240,40 @@ export default function SearchPanel({
           </div>
         </div>
 
-        {(filters.query ||
-          filters.categoryId !== "all" ||
-          filters.location !== t.locations.all ||
-          filters.minRating > 0 ||
-          filters.lgbtqFriendly ||
-          filters.wheelchairAccessible ||
-          filters.womenOwned ||
-          filters.country !== selectedCountry) && (
-          <button
-            onClick={() => setFilters(defaultFilters)}
-            className="text-sm font-medium text-calm-600 hover:text-calm-700 transition-colors"
-          >
-            {t.search.clearFilters}
-          </button>
-        )}
+        <div className="flex flex-wrap items-center gap-3">
+          {(filters.query ||
+            filters.categoryId !== "all" ||
+            filters.location !== t.locations.all ||
+            filters.minRating > 0 ||
+            filters.lgbtqFriendly ||
+            filters.wheelchairAccessible ||
+            filters.womenOwned ||
+            filters.country !== selectedCountry) && (
+            <button
+              type="button"
+              onClick={() => setFilters(defaultFilters)}
+              className="text-sm font-medium text-calm-600 hover:text-calm-700 transition-colors"
+            >
+              {t.search.clearFilters}
+            </button>
+          )}
+          <div className="ms-auto flex gap-2">
+            <button
+              type="button"
+              onClick={() => setViewMode("list")}
+              className={`rounded-lg px-3 py-1.5 text-sm ${viewMode === "list" ? "bg-trust-700 text-white" : "border border-trust-200"}`}
+            >
+              {t.search.listView}
+            </button>
+            <button
+              type="button"
+              onClick={() => setViewMode("map")}
+              className={`rounded-lg px-3 py-1.5 text-sm ${viewMode === "map" ? "bg-trust-700 text-white" : "border border-trust-200"}`}
+            >
+              {t.search.mapView}
+            </button>
+          </div>
+        </div>
       </div>
 
       <p className="mb-4 text-sm text-trust-500">
@@ -227,15 +286,54 @@ export default function SearchPanel({
             <SearchIcon className="h-5 w-5" />
           </div>
           <p className="font-medium text-trust-700">{t.search.noResults}</p>
-          <p className="text-sm text-trust-500 mt-1">{t.search.noResultsHint}</p>
+          <p className="text-sm text-trust-500 mt-1 mb-4">{t.search.noResultsHint}</p>
+          <p className="text-sm text-trust-600 mb-4">{t.search.emptyCta}</p>
+          <Link href="/request" className="btn-primary inline-flex">
+            {t.search.emptyCtaButton}
+          </Link>
         </div>
-      ) : (
+      ) : viewMode === "list" ? (
         <div className="grid gap-4 sm:grid-cols-2 stagger-children">
           {results.map((pro) => (
             <ProfessionalCard key={pro.id} professional={pro} />
           ))}
         </div>
+      ) : (
+        <div className="space-y-6">
+          {byLocation.map(([location, pros]) => (
+            <section key={location} className="card">
+              <div className="mb-3 flex items-center justify-between gap-2">
+                <h3 className="font-semibold text-trust-900">{location}</h3>
+                <a
+                  href={openStreetMapSearchUrl(location, pros[0]?.country ?? "IL")}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-sm text-calm-600 hover:underline"
+                >
+                  {t.search.viewOnMap}
+                </a>
+              </div>
+              <div className="grid gap-3 sm:grid-cols-2">
+                {pros.map((pro) => (
+                  <ProfessionalCard key={pro.id} professional={pro} />
+                ))}
+              </div>
+            </section>
+          ))}
+        </div>
       )}
     </div>
+  );
+}
+
+export default function SearchPanel(props: {
+  professionals: Professional[];
+  categories: Category[];
+  selectedCountry: SearchCountry;
+}) {
+  return (
+    <Suspense fallback={null}>
+      <SearchPanelInner {...props} />
+    </Suspense>
   );
 }

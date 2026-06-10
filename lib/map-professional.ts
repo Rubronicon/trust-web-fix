@@ -28,6 +28,7 @@ export function mapProfessional(row: {
   lgbtqFriendly?: boolean;
   wheelchairAccessible?: boolean;
   womenOwned?: boolean;
+  imageUrl?: string;
 }): Professional {
   return {
     id: row.id,
@@ -47,6 +48,7 @@ export function mapProfessional(row: {
     lgbtqFriendly: row.lgbtqFriendly ?? false,
     wheelchairAccessible: row.wheelchairAccessible ?? false,
     womenOwned: row.womenOwned ?? false,
+    imageUrl: row.imageUrl ?? "",
     translations: parseProfessionalI18n(row.translations),
   };
 }

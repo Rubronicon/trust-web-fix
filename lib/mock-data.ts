@@ -46,6 +46,7 @@ export const categories: Category[] = [
 ];
 
 const defaultAttributes = {
+  imageUrl: "",
   lgbtqFriendly: false,
   wheelchairAccessible: false,
   womenOwned: false,

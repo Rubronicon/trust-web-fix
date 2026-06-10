@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import RecommendationScoresDisplay from "@/components/RecommendationScores";
 import ProfessionalBadges from "@/components/ProfessionalBadges";
 import { StarIcon } from "@/components/icons";
 import AddRecommendationForm from "@/components/AddRecommendationForm";
@@ -31,6 +32,9 @@ function RecommendationItem({ rec }: { rec: Recommendation }) {
           <p className="text-xs text-trust-400">{rec.date}</p>
         </div>
       </div>
+      {rec.scores ? (
+        <RecommendationScoresDisplay scores={rec.scores} labels={t.recommendation.scores} />
+      ) : null}
       <p className="text-sm leading-relaxed text-trust-700 whitespace-pre-wrap">{rec.comment}</p>
       {rec.likes > 0 && (
         <p className="mt-2 text-xs text-trust-400">♥ {rec.likes}</p>
@@ -98,6 +102,18 @@ export default function ProfessionalDetailView({
 
       <header className="card">
         <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
+          <div className="flex min-w-0 items-start gap-4">
+            {pro.imageUrl ? (
+              <img
+                src={pro.imageUrl}
+                alt=""
+                className="h-16 w-16 shrink-0 rounded-xl object-cover"
+              />
+            ) : (
+              <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-xl bg-trust-100 text-xl font-semibold text-trust-600">
+                {pro.name.charAt(0)}
+              </div>
+            )}
           <div className="min-w-0">
             <p className="mb-1 text-sm text-trust-500">
               {categoryIcon} {categoryName}
@@ -106,6 +122,7 @@ export default function ProfessionalDetailView({
             <p className="mt-1 text-trust-600">
               {pro.field} · {locationLabel}
             </p>
+          </div>
           </div>
           <div className="flex shrink-0 items-center gap-1 rounded-lg bg-trust-50 px-3 py-1.5 text-trust-700">
             <span className="text-lg font-semibold">{pro.rating}</span>

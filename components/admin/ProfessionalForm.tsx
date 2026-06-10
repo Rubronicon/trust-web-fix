@@ -22,6 +22,7 @@ export type AdminProfessional = {
   phone: string;
   email: string;
   website: string;
+  imageUrl: string;
   tags: string[];
   lgbtqFriendly: boolean;
   wheelchairAccessible: boolean;
@@ -42,6 +43,7 @@ const emptyForm: AdminProfessional = {
   phone: "",
   email: "",
   website: "",
+  imageUrl: "",
   tags: [],
   lgbtqFriendly: false,
   wheelchairAccessible: false,
@@ -64,7 +66,7 @@ export default function ProfessionalForm({
   const [form, setForm] = useState<AdminProfessional>(initial ?? emptyForm);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
-  const [openLocale, setOpenLocale] = useState<Locale | null>(null);
+  const [openLocale, setOpenLocale] = useState<Locale | null>("he");
 
   const cityOptions = CITIES.filter((c) => c.country === form.country).map(
     (c) => c.canonical
@@ -95,17 +97,21 @@ export default function ProfessionalForm({
     setSaving(true);
     setError("");
     try {
+      const heTags =
+        form.translations.he?.tags ??
+        form.tags ??
+        [];
       const translations: ProfessionalI18n = {
         ...form.translations,
         he: {
           name: form.name,
           field: form.field,
           description: form.description,
-          tags: form.tags,
+          tags: heTags,
           address: form.address,
         },
       };
-      await onSave({ ...form, translations });
+      await onSave({ ...form, tags: heTags, translations });
     } catch {
       setError(t.admin.saveFailed);
     } finally {
@@ -221,41 +227,37 @@ export default function ProfessionalForm({
             className="w-full rounded-lg border border-trust-200 px-3 py-2 text-sm"
           />
         </div>
+        <div className="sm:col-span-2">
+          <label className="mb-1 block text-xs font-medium text-trust-500">{t.admin.imageUrl}</label>
+          <input
+            type="url"
+            value={form.imageUrl}
+            onChange={(e) => setForm({ ...form, imageUrl: e.target.value })}
+            placeholder="https://..."
+            className="w-full rounded-lg border border-trust-200 px-3 py-2 text-sm"
+            dir="ltr"
+          />
+        </div>
       </div>
 
-      <div>
-        <div className="mb-4 flex flex-wrap gap-4">
-          {(
-            [
-              ["lgbtqFriendly", t.admin.lgbtqFriendly],
-              ["wheelchairAccessible", t.admin.wheelchairAccessible],
-              ["womenOwned", t.admin.womenOwned],
-            ] as const
-          ).map(([key, label]) => (
-            <label key={key} className="inline-flex items-center gap-2 text-sm text-trust-700">
-              <input
-                type="checkbox"
-                checked={form[key]}
-                onChange={(e) => setForm({ ...form, [key]: e.target.checked })}
-                className="h-4 w-4 rounded border-trust-300 text-calm-600"
-              />
-              {label}
-            </label>
-          ))}
-        </div>
-
-        <label className="mb-1 block text-xs font-medium text-trust-500">{t.admin.tags}</label>
-        <input
-          value={form.tags.join(", ")}
-          onChange={(e) =>
-            setForm({
-              ...form,
-              tags: e.target.value.split(",").map((x) => x.trim()).filter(Boolean),
-            })
-          }
-          placeholder={t.admin.tagsPlaceholder}
-          className="w-full rounded-lg border border-trust-200 px-3 py-2 text-sm"
-        />
+      <div className="mb-4 flex flex-wrap gap-4">
+        {(
+          [
+            ["lgbtqFriendly", t.admin.lgbtqFriendly],
+            ["wheelchairAccessible", t.admin.wheelchairAccessible],
+            ["womenOwned", t.admin.womenOwned],
+          ] as const
+        ).map(([key, label]) => (
+          <label key={key} className="inline-flex items-center gap-2 text-sm text-trust-700">
+            <input
+              type="checkbox"
+              checked={form[key]}
+              onChange={(e) => setForm({ ...form, [key]: e.target.checked })}
+              className="h-4 w-4 rounded border-trust-300 text-calm-600"
+            />
+            {label}
+          </label>
+        ))}
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
@@ -284,11 +286,13 @@ export default function ProfessionalForm({
       </div>
 
       <div className="border-t border-trust-100 pt-4">
-        <p className="mb-2 text-sm font-medium text-trust-700">{t.admin.translations}</p>
+        <p className="mb-1 text-sm font-medium text-trust-700">{t.admin.translations}</p>
+        <p className="mb-3 text-xs text-trust-500">{t.admin.tagsPerLocale}</p>
         <div className="space-y-2">
-          {LOCALES.filter((l) => l !== "he").map((locale) => {
+          {LOCALES.map((locale) => {
             const block = form.translations[locale];
             const isOpen = openLocale === locale;
+            const isHe = locale === "he";
             return (
               <div key={locale} className="rounded-lg border border-trust-100">
                 <button
@@ -301,37 +305,49 @@ export default function ProfessionalForm({
                 </button>
                 {isOpen && (
                   <div className="space-y-2 border-t border-trust-100 p-3">
-                    <input
-                      placeholder={t.admin.name}
-                      value={block?.name ?? ""}
-                      onChange={(e) => updateTranslation(locale, "name", e.target.value)}
-                      className="w-full rounded-lg border border-trust-200 px-3 py-2 text-sm"
-                    />
-                    <input
-                      placeholder={t.admin.field}
-                      value={block?.field ?? ""}
-                      onChange={(e) => updateTranslation(locale, "field", e.target.value)}
-                      className="w-full rounded-lg border border-trust-200 px-3 py-2 text-sm"
-                    />
-                    <textarea
-                      placeholder={t.admin.description}
-                      rows={2}
-                      value={block?.description ?? ""}
-                      onChange={(e) => updateTranslation(locale, "description", e.target.value)}
-                      className="w-full rounded-lg border border-trust-200 px-3 py-2 text-sm"
-                    />
-                    <input
-                      placeholder={t.admin.address}
-                      value={block?.address ?? ""}
-                      onChange={(e) => updateTranslation(locale, "address", e.target.value)}
-                      className="w-full rounded-lg border border-trust-200 px-3 py-2 text-sm"
-                    />
-                    <input
-                      placeholder={t.admin.tagsPlaceholder}
-                      value={block?.tags?.join(", ") ?? ""}
-                      onChange={(e) => updateTranslation(locale, "tags", e.target.value)}
-                      className="w-full rounded-lg border border-trust-200 px-3 py-2 text-sm"
-                    />
+                    {!isHe && (
+                      <>
+                        <input
+                          placeholder={t.admin.name}
+                          value={block?.name ?? ""}
+                          onChange={(e) => updateTranslation(locale, "name", e.target.value)}
+                          className="w-full rounded-lg border border-trust-200 px-3 py-2 text-sm"
+                        />
+                        <input
+                          placeholder={t.admin.field}
+                          value={block?.field ?? ""}
+                          onChange={(e) => updateTranslation(locale, "field", e.target.value)}
+                          className="w-full rounded-lg border border-trust-200 px-3 py-2 text-sm"
+                        />
+                        <textarea
+                          placeholder={t.admin.description}
+                          rows={2}
+                          value={block?.description ?? ""}
+                          onChange={(e) => updateTranslation(locale, "description", e.target.value)}
+                          className="w-full rounded-lg border border-trust-200 px-3 py-2 text-sm"
+                        />
+                        <input
+                          placeholder={t.admin.address}
+                          value={block?.address ?? ""}
+                          onChange={(e) => updateTranslation(locale, "address", e.target.value)}
+                          className="w-full rounded-lg border border-trust-200 px-3 py-2 text-sm"
+                        />
+                      </>
+                    )}
+                    {isHe && (
+                      <p className="text-xs text-trust-500">{t.admin.hebrewFieldsAbove}</p>
+                    )}
+                    <div>
+                      <label className="mb-1 block text-xs font-medium text-trust-500">
+                        {t.admin.tags} ({t.admin.localeLabels[locale]})
+                      </label>
+                      <input
+                        placeholder={t.admin.tagsPlaceholder}
+                        value={(block?.tags ?? (isHe ? form.tags : [])).join(", ")}
+                        onChange={(e) => updateTranslation(locale, "tags", e.target.value)}
+                        className="w-full rounded-lg border border-trust-200 px-3 py-2 text-sm"
+                      />
+                    </div>
                   </div>
                 )}
               </div>

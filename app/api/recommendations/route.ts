@@ -1,6 +1,14 @@
 import { NextResponse } from "next/server";
+import { notifySavedProfessionalActivity } from "@/lib/email";
 import { prisma } from "@/lib/db";
 import { safeGetServerSession } from "@/lib/session";
+
+function clampScore(value: unknown): number | undefined {
+  if (value === undefined || value === null || value === "") return undefined;
+  const n = Number(value);
+  if (!Number.isFinite(n)) return undefined;
+  return Math.min(5, Math.max(1, Math.round(n)));
+}
 
 export async function POST(request: Request) {
   const session = await safeGetServerSession();
@@ -8,7 +16,9 @@ export async function POST(request: Request) {
     return NextResponse.json({ errorKey: "notLoggedIn" }, { status: 401 });
   }
 
-  const { professionalId, comment } = await request.json();
+  const body = await request.json();
+  const { professionalId, comment, scoreQuality, scorePunctuality, scoreValue } =
+    body;
 
   if (!professionalId || !comment?.trim()) {
     return NextResponse.json({ errorKey: "missingFields" }, { status: 400 });
@@ -36,6 +46,9 @@ export async function POST(request: Request) {
       userId: session.user.id,
       professionalId,
       comment: comment.trim(),
+      scoreQuality: clampScore(scoreQuality),
+      scorePunctuality: clampScore(scorePunctuality),
+      scoreValue: clampScore(scoreValue),
     },
   });
 
@@ -43,6 +56,25 @@ export async function POST(request: Request) {
     where: { id: professionalId },
     data: { reviewCount: { increment: 1 } },
   });
+
+  const savers = await prisma.savedProfessional.findMany({
+    where: { professionalId, NOT: { userId: session.user.id } },
+    include: { user: { select: { email: true } } },
+  });
+  const author = await prisma.user.findUnique({
+    where: { id: session.user.id },
+    select: { fullName: true },
+  });
+
+  for (const save of savers) {
+    if (save.user.email) {
+      void notifySavedProfessionalActivity(
+        save.user.email,
+        professional.name,
+        author?.fullName ?? "A friend"
+      );
+    }
+  }
 
   return NextResponse.json({ id: created.id }, { status: 201 });
 }

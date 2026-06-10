@@ -1,12 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import { useTranslations } from "@/components/LocaleProvider";
 
 type RequestRow = {
   id: string;
   name: string;
   field: string;
+  categoryId: string | null;
   country: string;
   location: string;
   description: string;
@@ -19,8 +21,10 @@ type RequestRow = {
 
 export default function AdminRequestsPanel() {
   const t = useTranslations();
+  const router = useRouter();
   const [requests, setRequests] = useState<RequestRow[]>([]);
   const [loading, setLoading] = useState(true);
+  const [busyId, setBusyId] = useState<string | null>(null);
 
   useEffect(() => {
     fetch("/api/admin/professional-requests")
@@ -31,16 +35,32 @@ export default function AdminRequestsPanel() {
       .finally(() => setLoading(false));
   }, []);
 
-  async function markReviewed(id: string) {
-    const res = await fetch("/api/admin/professional-requests", {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ id, status: "reviewed" }),
-    });
-    if (res.ok) {
+  async function patchRequest(
+    id: string,
+    body: Record<string, unknown>
+  ) {
+    setBusyId(id);
+    try {
+      const res = await fetch("/api/admin/professional-requests", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id, ...body }),
+      });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (body.action === "approve" && data.professionalId) {
+        router.push(`/admin/professionals`);
+        return;
+      }
       setRequests((prev) =>
-        prev.map((r) => (r.id === id ? { ...r, status: "reviewed" } : r))
+        prev.map((r) =>
+          r.id === id
+            ? { ...r, status: (body.status as string) ?? r.status }
+            : r
+        )
       );
+    } finally {
+      setBusyId(null);
     }
   }
 
@@ -64,7 +84,11 @@ export default function AdminRequestsPanel() {
               </p>
             </div>
             <span className="badge">
-              {req.status === "pending" ? t.admin.statusPending : t.admin.statusReviewed}
+              {req.status === "pending"
+                ? t.admin.statusPending
+                : req.status === "approved"
+                  ? t.admin.statusApproved
+                  : t.admin.statusReviewed}
             </span>
           </div>
           <p className="mb-3 text-sm text-trust-600">{req.description}</p>
@@ -76,13 +100,29 @@ export default function AdminRequestsPanel() {
               : ""}
           </p>
           {req.status === "pending" && (
-            <button
-              type="button"
-              onClick={() => markReviewed(req.id)}
-              className="btn-secondary mt-3 !px-4 !py-2 text-xs"
-            >
-              {t.admin.statusReviewed}
-            </button>
+            <div className="mt-3 flex flex-wrap gap-2">
+              <button
+                type="button"
+                disabled={busyId === req.id}
+                onClick={() =>
+                  patchRequest(req.id, {
+                    action: "approve",
+                    categoryId: req.categoryId ?? "health",
+                  })
+                }
+                className="btn-primary !px-4 !py-2 text-xs disabled:opacity-60"
+              >
+                {t.admin.approveAndCreate}
+              </button>
+              <button
+                type="button"
+                disabled={busyId === req.id}
+                onClick={() => patchRequest(req.id, { status: "reviewed" })}
+                className="btn-secondary !px-4 !py-2 text-xs"
+              >
+                {t.admin.statusReviewed}
+              </button>
+            </div>
           )}
         </div>
       ))}

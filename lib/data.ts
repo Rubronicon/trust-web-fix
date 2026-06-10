@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/db";
+import { getFriendIds } from "@/lib/friends";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/server";
 import { localizeProfessional } from "@/lib/i18n/professionals";
@@ -115,15 +116,64 @@ export async function getProfessionalDetail(
 export async function getRecommendations(): Promise<Recommendation[]> {
   const locale = await getLocale();
   const t = getDictionary(locale);
+  const session = await safeGetServerSession();
+  const userId = session?.user?.id;
+  const friendIds = userId ? await getFriendIds(userId) : new Set<string>();
 
   const data = await prisma.recommendation.findMany({
     include: { user: true, professional: true },
     orderBy: { createdAt: "desc" },
   });
 
+  const friendCountByPro = new Map<string, number>();
+  if (userId) {
+    for (const r of data) {
+      if (friendIds.has(r.userId) || r.userId === userId) {
+        friendCountByPro.set(
+          r.professionalId,
+          (friendCountByPro.get(r.professionalId) ?? 0) + 1
+        );
+      }
+    }
+  }
+
   return data.map((r) =>
-    mapRecommendationRow(r, locale, t, { isFriend: true })
+    mapRecommendationRow(r, locale, t, {
+      isFriend: userId ? friendIds.has(r.userId) || r.userId === userId : false,
+      friendRecommendationCount: friendCountByPro.get(r.professionalId),
+    })
   );
+}
+
+export async function getSavedProfessionalIds(userId?: string): Promise<string[]> {
+  const session = await safeGetServerSession();
+  const uid = userId || session?.user?.id;
+  if (!uid) return [];
+
+  const rows = await prisma.savedProfessional.findMany({
+    where: { userId: uid },
+    select: { professionalId: true },
+    orderBy: { createdAt: "desc" },
+  });
+  return rows.map((r) => r.professionalId);
+}
+
+export async function getSavedProfessionals(): Promise<Professional[]> {
+  const session = await safeGetServerSession();
+  if (!session?.user?.id) return [];
+
+  const locale = await getLocale();
+  const rows = await prisma.savedProfessional.findMany({
+    where: { userId: session.user.id },
+    include: { professional: true },
+    orderBy: { createdAt: "desc" },
+  });
+
+  return rows.map((row) => {
+    const mapped = mapProfessional(row.professional);
+    const localized = localizeProfessional(mapped, locale);
+    return toPublicProfessional(localized);
+  });
 }
 
 export async function getCurrentUser(): Promise<Profile | null> {

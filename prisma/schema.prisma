@@ -21,6 +21,7 @@ model User {
   sentRequests          Friendship[]          @relation("SentRequests")
   receivedRequests      Friendship[]          @relation("ReceivedRequests")
   professionalRequests  ProfessionalRequest[]
+  savedProfessionals    SavedProfessional[]
 }
 
 model ProfessionalRequest {
@@ -67,7 +68,9 @@ model Professional {
   lgbtqFriendly        Boolean          @default(false)
   wheelchairAccessible Boolean          @default(false)
   womenOwned           Boolean          @default(false)
+  imageUrl             String           @default("")
   recommendations      Recommendation[]
+  savedBy              SavedProfessional[]
 }
 
 model Recommendation {
@@ -76,9 +79,23 @@ model Recommendation {
   user           User         @relation(fields: [userId], references: [id], onDelete: Cascade)
   professionalId String
   professional   Professional @relation(fields: [professionalId], references: [id], onDelete: Cascade)
-  comment        String
-  likes          Int          @default(0)
+  comment           String
+  likes             Int          @default(0)
+  scoreQuality      Int?
+  scorePunctuality  Int?
+  scoreValue        Int?
+  createdAt         DateTime     @default(now())
+}
+
+model SavedProfessional {
+  id             String       @id @default(cuid())
+  userId         String
+  user           User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  professionalId String
+  professional   Professional @relation(fields: [professionalId], references: [id], onDelete: Cascade)
   createdAt      DateTime     @default(now())
+
+  @@unique([userId, professionalId])
 }
 
 model Friendship {
