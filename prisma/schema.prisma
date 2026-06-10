@@ -62,9 +62,12 @@ model Professional {
   phone           String           @default("")
   email           String           @default("")
   website         String           @default("")
-  tags            String           @default("[]")
-  translations    String           @default("{}")
-  recommendations Recommendation[]
+  tags                 String           @default("[]")
+  translations         String           @default("{}")
+  lgbtqFriendly        Boolean          @default(false)
+  wheelchairAccessible Boolean          @default(false)
+  womenOwned           Boolean          @default(false)
+  recommendations      Recommendation[]
 }
 
 model Recommendation {

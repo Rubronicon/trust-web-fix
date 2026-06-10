@@ -144,7 +144,7 @@ Plain vars can go in `wrangler.jsonc` under `"vars"` or in the dashboard.
 ## Demo logins (if seeded)
 
 - User: `yuli@trust.app` / `demo1234`
-- Admin: `trsutadmin` / `admin`
+- Admin: `trustadmin` / `admin` (legacy username `trsutadmin` also works)
 
 ---
 

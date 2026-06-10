@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import ProfessionalBadges from "@/components/ProfessionalBadges";
 import { StarIcon } from "@/components/icons";
 import AddRecommendationForm from "@/components/AddRecommendationForm";
 import { useTranslations } from "@/components/LocaleProvider";
@@ -114,8 +115,14 @@ export default function ProfessionalDetailView({
 
         <p className="mb-4 text-sm leading-relaxed text-trust-700">{pro.description}</p>
 
+        <ProfessionalBadges
+          professional={pro}
+          labels={t.professional.badges}
+          className="mb-3"
+        />
+
         <div className="flex flex-wrap gap-1.5">
-          {pro.tags.map((tag) => (
+          {(pro.tags ?? []).map((tag) => (
             <span key={tag} className="badge">
               {tag}
             </span>

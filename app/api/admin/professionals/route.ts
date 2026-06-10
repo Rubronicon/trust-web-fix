@@ -57,6 +57,9 @@ export async function POST(request: Request) {
     website = "",
     tags = [],
     translations,
+    lgbtqFriendly = false,
+    wheelchairAccessible = false,
+    womenOwned = false,
   } = body;
 
   if (!name || !field || !categoryId || !location || !description) {
@@ -84,6 +87,9 @@ export async function POST(request: Request) {
       website,
       tags: JSON.stringify(tags),
       translations: JSON.stringify(i18n),
+      lgbtqFriendly: Boolean(lgbtqFriendly),
+      wheelchairAccessible: Boolean(wheelchairAccessible),
+      womenOwned: Boolean(womenOwned),
     },
   });
 

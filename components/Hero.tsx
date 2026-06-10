@@ -37,7 +37,7 @@ export default function Hero() {
         <div className="mx-auto mt-14 grid max-w-3xl grid-cols-3 gap-4 text-center sm:gap-6">
           {[
             { value: "500+", label: t.hero.statRecommendations },
-            { value: "12", label: t.hero.statCategories },
+            { value: "11", label: t.hero.statCategories },
             { value: "100%", label: t.hero.statFriends },
           ].map((stat) => (
             <div key={stat.label} className="rounded-2xl border border-trust-100 bg-white px-4 py-5 shadow-card">

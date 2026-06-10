@@ -34,6 +34,9 @@ CREATE TABLE IF NOT EXISTS "Professional" (
     "website" TEXT NOT NULL DEFAULT '',
     "tags" TEXT NOT NULL DEFAULT '[]',
     "translations" TEXT NOT NULL DEFAULT '{}',
+    "lgbtqFriendly" INTEGER NOT NULL DEFAULT 0,
+    "wheelchairAccessible" INTEGER NOT NULL DEFAULT 0,
+    "womenOwned" INTEGER NOT NULL DEFAULT 0,
     CONSTRAINT "Professional_categoryId_fkey" FOREIGN KEY ("categoryId") REFERENCES "Category" ("id") ON DELETE RESTRICT ON UPDATE CASCADE
 );
 
@@ -71,6 +74,9 @@ ALTER TABLE "Professional" ADD COLUMN "address" TEXT NOT NULL DEFAULT '';
 ALTER TABLE "Professional" ADD COLUMN "phone" TEXT NOT NULL DEFAULT '';
 ALTER TABLE "Professional" ADD COLUMN "email" TEXT NOT NULL DEFAULT '';
 ALTER TABLE "Professional" ADD COLUMN "website" TEXT NOT NULL DEFAULT '';
+ALTER TABLE "Professional" ADD COLUMN "lgbtqFriendly" INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE "Professional" ADD COLUMN "wheelchairAccessible" INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE "Professional" ADD COLUMN "womenOwned" INTEGER NOT NULL DEFAULT 0;
 
 CREATE TABLE IF NOT EXISTS "ProfessionalRequest" (
     "id" TEXT NOT NULL PRIMARY KEY,

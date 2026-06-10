@@ -39,6 +39,18 @@ export function filterAndSortProfessionals(
     results = results.filter((p) => p.rating >= filters.minRating);
   }
 
+  if (filters.lgbtqFriendly) {
+    results = results.filter((p) => p.lgbtqFriendly);
+  }
+
+  if (filters.wheelchairAccessible) {
+    results = results.filter((p) => p.wheelchairAccessible);
+  }
+
+  if (filters.womenOwned) {
+    results = results.filter((p) => p.womenOwned);
+  }
+
   const sortLocale = locale === "he" ? "he" : "en";
 
   switch (filters.sort) {

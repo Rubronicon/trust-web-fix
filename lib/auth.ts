@@ -2,6 +2,7 @@ import type { NextAuthOptions } from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
 import bcrypt from "bcryptjs";
 import { prisma } from "@/lib/db";
+import { resolveLoginEmail } from "@/lib/login-aliases";
 import type { UserRole } from "@/lib/types";
 
 function getAuthSecret(): string {
@@ -30,13 +31,11 @@ export const authOptions: NextAuthOptions = {
       async authorize(credentials) {
         if (!credentials?.email || !credentials?.password) return null;
 
-        const identifier = credentials.email.trim().toLowerCase();
-        let user = await prisma.user.findUnique({
-          where: { email: identifier },
-        });
-        if (!user && !identifier.includes("@")) {
+        const email = resolveLoginEmail(credentials.email);
+        let user = await prisma.user.findUnique({ where: { email } });
+        if (!user && email === "trustadmin@trust.app") {
           user = await prisma.user.findUnique({
-            where: { email: `${identifier}@trust.app` },
+            where: { email: "trsutadmin@trust.app" },
           });
         }
         if (!user) return null;

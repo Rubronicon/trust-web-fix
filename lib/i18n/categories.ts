@@ -1,6 +1,8 @@
 import type { TranslationDict } from "./get-dictionary";
 
-type CategoryKey = "health" | "home" | "legal" | "education" | "beauty" | "tech";
+import type { CategoryId } from "@/lib/catalog";
+
+type CategoryKey = CategoryId;
 
 export function getLocalizedCategory(
   t: TranslationDict,

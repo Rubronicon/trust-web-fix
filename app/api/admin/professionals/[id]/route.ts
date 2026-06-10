@@ -72,6 +72,18 @@ export async function PATCH(
       website: body.website ?? existing.website,
       tags: JSON.stringify(tags),
       translations: JSON.stringify(translations),
+      lgbtqFriendly:
+        body.lgbtqFriendly !== undefined
+          ? Boolean(body.lgbtqFriendly)
+          : existing.lgbtqFriendly,
+      wheelchairAccessible:
+        body.wheelchairAccessible !== undefined
+          ? Boolean(body.wheelchairAccessible)
+          : existing.wheelchairAccessible,
+      womenOwned:
+        body.womenOwned !== undefined
+          ? Boolean(body.womenOwned)
+          : existing.womenOwned,
     },
   });
 

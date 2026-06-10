@@ -2,12 +2,13 @@
 
 import { useState } from "react";
 import { signIn } from "next-auth/react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { useTranslations } from "@/components/LocaleProvider";
 import CountrySelector from "@/components/CountrySelector";
 import type { CountryCode } from "@/lib/countries";
 import { resolveApiError } from "@/lib/i18n/api-errors";
+import { ADMIN_LOGIN_USERNAMES } from "@/lib/login-aliases";
 
 type Mode = "login" | "signup";
 
@@ -20,6 +21,8 @@ export default function AuthForm({
 }) {
   const t = useTranslations();
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const callbackUrl = searchParams.get("callbackUrl");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [fullName, setFullName] = useState("");
@@ -55,7 +58,13 @@ export default function AuthForm({
           return;
         }
 
-        router.push("/profile");
+        const dest =
+          callbackUrl?.startsWith("/")
+            ? callbackUrl
+            : ADMIN_LOGIN_USERNAMES.has(normalizedEmail)
+              ? "/admin"
+              : "/profile";
+        router.push(dest);
         router.refresh();
       } else {
         if (!country) {
@@ -111,8 +120,9 @@ export default function AuthForm({
       </p>
 
       {isLogin && showDemoHint && (
-        <div className="mb-4 rounded-lg bg-calm-50 border border-calm-200 px-4 py-3 text-sm text-calm-800">
-          {t.auth.demoHint}
+        <div className="mb-4 space-y-2 rounded-lg bg-calm-50 border border-calm-200 px-4 py-3 text-sm text-calm-800">
+          <p>{t.auth.demoHint}</p>
+          <p>{t.auth.adminHint}</p>
         </div>
       )}
 

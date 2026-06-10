@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import ProfessionalBadges from "@/components/ProfessionalBadges";
 import { StarIcon } from "@/components/icons";
 import { useLocale, useTranslations } from "@/components/LocaleProvider";
 import { localizeProfessional } from "@/lib/i18n/professionals";
@@ -33,6 +34,12 @@ export default function ProfessionalCard({
       <p className="mb-4 text-sm leading-relaxed text-trust-600 line-clamp-3">
         {pro.description}
       </p>
+
+      <ProfessionalBadges
+        professional={pro}
+        labels={t.professional.badges}
+        className="mb-3"
+      />
 
       <div className="flex flex-wrap gap-1.5">
         {(pro.tags ?? []).map((tag) => (

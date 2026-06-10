@@ -23,6 +23,9 @@ export type AdminProfessional = {
   email: string;
   website: string;
   tags: string[];
+  lgbtqFriendly: boolean;
+  wheelchairAccessible: boolean;
+  womenOwned: boolean;
   translations: ProfessionalI18n;
 };
 
@@ -40,6 +43,9 @@ const emptyForm: AdminProfessional = {
   email: "",
   website: "",
   tags: [],
+  lgbtqFriendly: false,
+  wheelchairAccessible: false,
+  womenOwned: false,
   translations: {},
 };
 
@@ -218,6 +224,26 @@ export default function ProfessionalForm({
       </div>
 
       <div>
+        <div className="mb-4 flex flex-wrap gap-4">
+          {(
+            [
+              ["lgbtqFriendly", t.admin.lgbtqFriendly],
+              ["wheelchairAccessible", t.admin.wheelchairAccessible],
+              ["womenOwned", t.admin.womenOwned],
+            ] as const
+          ).map(([key, label]) => (
+            <label key={key} className="inline-flex items-center gap-2 text-sm text-trust-700">
+              <input
+                type="checkbox"
+                checked={form[key]}
+                onChange={(e) => setForm({ ...form, [key]: e.target.checked })}
+                className="h-4 w-4 rounded border-trust-300 text-calm-600"
+              />
+              {label}
+            </label>
+          ))}
+        </div>
+
         <label className="mb-1 block text-xs font-medium text-trust-500">{t.admin.tags}</label>
         <input
           value={form.tags.join(", ")}

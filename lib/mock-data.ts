@@ -45,7 +45,12 @@ export const categories: Category[] = [
   },
 ];
 
-const emptyContact = { address: "", phone: "", email: "", website: "" };
+const defaultAttributes = {
+  lgbtqFriendly: false,
+  wheelchairAccessible: false,
+  womenOwned: false,
+};
+const emptyContact = { ...defaultAttributes, address: "", phone: "", email: "", website: "" };
 
 export const professionals: Professional[] = [
   {
@@ -59,6 +64,9 @@ export const professionals: Professional[] = [
     country: "IL",
     description: "מומחית בטיפול בחרדה ודיכאון, גישה חמה ואמפתית.",
     tags: ["חרדה", "דיכאון", "CBT"],
+    ...defaultAttributes,
+    lgbtqFriendly: true,
+    wheelchairAccessible: true,
     address: "רחוב דיזנגוף 120, תל אביב",
     phone: "03-555-1234",
     email: "sarah.cohen@example.co.il",
@@ -89,6 +97,7 @@ export const professionals: Professional[] = [
     country: "IL",
     description: "מקשיבה, סבלנית, ומסבירה הכל בפשטות.",
     tags: ["משפחה", "ילדים", "מקצועית"],
+    ...defaultAttributes,
     address: "רחוב סוקולוב 45, הרצליה",
     phone: "09-555-4567",
     email: "michal@example.co.il",
@@ -118,6 +127,9 @@ export const professionals: Professional[] = [
     country: "IL",
     description: "מתמחה בדיני עבודה ונדל״ן, ייצוג מקצועי ואכפתי.",
     tags: ["עבודה", "נדל״ן", "מומחית"],
+    ...defaultAttributes,
+    lgbtqFriendly: true,
+    womenOwned: true,
     address: "רחוב רוטשילד 22, תל אביב",
     phone: "03-555-9012",
     email: "ronit@example.co.il",

@@ -23,6 +23,9 @@ export type Professional = {
   email: string;
   website: string;
   tags: string[];
+  lgbtqFriendly: boolean;
+  wheelchairAccessible: boolean;
+  womenOwned: boolean;
   translations?: ProfessionalI18n;
 };
 
@@ -77,4 +80,7 @@ export type SearchFilters = {
   location: string;
   minRating: number;
   sort: SortOption;
+  lgbtqFriendly: boolean;
+  wheelchairAccessible: boolean;
+  womenOwned: boolean;
 };

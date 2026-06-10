@@ -31,6 +31,9 @@ export default function SearchPanel({
     location: t.locations.all,
     minRating: 0,
     sort: "rating-desc",
+    lgbtqFriendly: false,
+    wheelchairAccessible: false,
+    womenOwned: false,
   };
 
   const [filters, setFilters] = useState<SearchFilters>(defaultFilters);
@@ -169,10 +172,41 @@ export default function SearchPanel({
           </div>
         </div>
 
+        <div>
+          <p className="label mb-2">{t.search.inclusionFilters}</p>
+          <div className="flex flex-wrap gap-3">
+            {(
+              [
+                ["lgbtqFriendly", t.search.lgbtqFriendly],
+                ["wheelchairAccessible", t.search.wheelchairAccessible],
+                ["womenOwned", t.search.womenOwned],
+              ] as const
+            ).map(([key, label]) => (
+              <label
+                key={key}
+                className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-trust-200 bg-white px-3 py-2 text-sm text-trust-700 transition-colors hover:border-calm-300"
+              >
+                <input
+                  type="checkbox"
+                  checked={filters[key]}
+                  onChange={(e) =>
+                    setFilters({ ...filters, [key]: e.target.checked })
+                  }
+                  className="h-4 w-4 rounded border-trust-300 text-calm-600 focus:ring-calm-500"
+                />
+                {label}
+              </label>
+            ))}
+          </div>
+        </div>
+
         {(filters.query ||
           filters.categoryId !== "all" ||
           filters.location !== t.locations.all ||
           filters.minRating > 0 ||
+          filters.lgbtqFriendly ||
+          filters.wheelchairAccessible ||
+          filters.womenOwned ||
           filters.country !== selectedCountry) && (
           <button
             onClick={() => setFilters(defaultFilters)}
