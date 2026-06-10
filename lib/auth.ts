@@ -44,7 +44,13 @@ function toAuthUser(user: {
     email: user.email,
     name: user.fullName,
     image: user.avatarChar,
-    role: (user.role === "admin" ? "admin" : "user") as UserRole,
+    role: (
+      user.role === "admin"
+        ? "admin"
+        : user.role === "professional"
+          ? "professional"
+          : "user"
+    ) as UserRole,
   };
 }
 

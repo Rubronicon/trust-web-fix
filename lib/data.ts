@@ -11,18 +11,20 @@ import { toPublicProfessional } from "@/lib/public-professional";
 import { safeGetServerSession } from "@/lib/session";
 import type {
   Category,
+  ConversationPreview,
   Friendship,
   Professional,
   ProfessionalDetail,
   Profile,
   Recommendation,
   UserRole,
+  VisitReceipt,
 } from "./types";
 
 async function findVisibleProfessionalCategoryIds(): Promise<{ categoryId: string }[]> {
   try {
     return await prisma.professional.findMany({
-      where: { isHidden: false },
+      where: { isHidden: false, verificationStatus: "verified" },
       select: { categoryId: true },
     });
   } catch {
@@ -78,7 +80,7 @@ export async function getProfessionals(): Promise<Professional[]> {
   let data;
   try {
     data = await prisma.professional.findMany({
-      where: { isHidden: false },
+      where: { isHidden: false, verificationStatus: "verified" },
       orderBy: { rating: "desc" },
     });
   } catch {
@@ -334,19 +336,102 @@ export async function getAllUsersForFriendsPage(): Promise<Profile[]> {
 }
 
 export async function getUserStats(userId: string) {
-  const [friendsCount, recommendationsGiven] = await Promise.all([
-    prisma.friendship.count({
-      where: {
-        status: "accepted",
-        OR: [{ requesterId: userId }, { addresseeId: userId }],
-      },
-    }),
-    prisma.recommendation.count({ where: { userId } }),
-  ]);
+  const friendIds = await getFriendIds(userId);
+  const friendIdList = [...friendIds];
+  const [friendsCount, recommendationsGiven, recommendationsReceived] =
+    await Promise.all([
+      prisma.friendship.count({
+        where: {
+          status: "accepted",
+          OR: [{ requesterId: userId }, { addresseeId: userId }],
+        },
+      }),
+      prisma.recommendation.count({ where: { userId } }),
+      friendIdList.length > 0
+        ? prisma.recommendation.count({
+            where: { userId: { in: friendIdList } },
+          })
+        : Promise.resolve(0),
+    ]);
 
   return {
     friendsCount,
     recommendationsGiven,
-    recommendationsReceived: 0,
+    recommendationsReceived,
   };
+}
+
+export async function getUserRecommendations(
+  userId: string
+): Promise<Recommendation[]> {
+  const locale = await getLocale();
+  const t = getDictionary(locale);
+  const rows = await prisma.recommendation.findMany({
+    where: { userId },
+    include: { user: true, professional: true },
+    orderBy: { createdAt: "desc" },
+  });
+
+  return rows.map((row) => mapRecommendationRow(row, locale, t));
+}
+
+export async function getUserVisitReceipts(
+  userId: string
+): Promise<VisitReceipt[]> {
+  const rows = await prisma.visitReceipt.findMany({
+    where: { userId },
+    include: { professional: true },
+    orderBy: { visitDate: "desc" },
+  });
+
+  return rows.map((row) => ({
+    id: row.id,
+    professionalId: row.professionalId,
+    professionalName: row.professional.name,
+    professionalField: row.professional.field,
+    title: row.title,
+    amount: row.amount,
+    currency: row.currency,
+    visitDate: row.visitDate?.toISOString() ?? null,
+    notes: row.notes,
+    createdAt: row.createdAt.toISOString(),
+  }));
+}
+
+export async function getUserConversations(
+  userId: string
+): Promise<ConversationPreview[]> {
+  const rows = await prisma.conversation.findMany({
+    where: { userId },
+    include: {
+      professional: true,
+      messages: { orderBy: { createdAt: "desc" }, take: 1 },
+    },
+    orderBy: { updatedAt: "desc" },
+  });
+
+  const previews: ConversationPreview[] = [];
+
+  for (const row of rows) {
+    const unreadCount = await prisma.conversationMessage.count({
+      where: {
+        conversationId: row.id,
+        senderRole: "professional",
+        read: false,
+      },
+    });
+    const last = row.messages[0];
+    previews.push({
+      id: row.id,
+      professionalId: row.professionalId,
+      professionalName: row.professional.name,
+      professionalField: row.professional.field,
+      lastMessage: last?.body ?? "",
+      lastMessageAt: (last?.createdAt ?? row.updatedAt).toISOString(),
+      unreadCount,
+      fromProfessional: last?.senderRole === "professional",
+    });
+  }
+
+  return previews;
 }

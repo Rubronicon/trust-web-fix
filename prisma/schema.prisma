@@ -23,9 +23,13 @@ model User {
   recommendations       Recommendation[]
   sentRequests          Friendship[]          @relation("SentRequests")
   receivedRequests      Friendship[]          @relation("ReceivedRequests")
-  professionalRequests  ProfessionalRequest[]
-  savedProfessionals    SavedProfessional[]
-  contactRequests       ContactRequest[]
+  professionalRequests     ProfessionalRequest[]
+  savedProfessionals       SavedProfessional[]
+  contactRequests          ContactRequest[]
+  ownedProfessional        Professional?
+  professionalApplications ProfessionalApplication[]
+  visitReceipts            VisitReceipt[]
+  conversations            Conversation[]
 }
 
 model ContactRequest {
@@ -41,19 +45,39 @@ model ContactRequest {
 }
 
 model ProfessionalRequest {
-  id          String   @id @default(cuid())
-  name        String
-  field       String
-  categoryId  String?
-  country     String   @default("IL")
-  location    String
-  description String
+  id             String   @id @default(cuid())
+  name           String
+  field          String
+  categoryId     String?
+  country        String   @default("IL")
+  location       String
+  description    String
   submitterName  String?
   submitterEmail String?
-  userId      String?
-  user        User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
-  status      String   @default("pending")
-  createdAt   DateTime @default(now())
+  userId         String?
+  user           User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  status         String   @default("pending")
+  createdAt      DateTime @default(now())
+}
+
+model ProfessionalApplication {
+  id             String   @id @default(cuid())
+  userId         String
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name           String
+  businessName   String   @default("")
+  field          String
+  categoryId     String?
+  country        String   @default("IL")
+  location       String
+  description    String
+  phone          String   @default("")
+  email          String   @default("")
+  website        String   @default("")
+  status         String   @default("pending")
+  professionalId String?
+  reviewNote     String   @default("")
+  createdAt      DateTime @default(now())
 }
 
 model Category {
@@ -93,8 +117,50 @@ model Professional {
   imageUrl             String           @default("")
   isPlaceholder        Boolean          @default(false)
   isHidden             Boolean          @default(false)
+  userId               String?          @unique
+  user                 User?            @relation(fields: [userId], references: [id], onDelete: SetNull)
+  verificationStatus   String           @default("verified")
   recommendations      Recommendation[]
   savedBy              SavedProfessional[]
+  visitReceipts        VisitReceipt[]
+  conversations        Conversation[]
+}
+
+model VisitReceipt {
+  id             String       @id @default(cuid())
+  userId         String
+  user           User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  professionalId String
+  professional   Professional @relation(fields: [professionalId], references: [id], onDelete: Cascade)
+  title          String       @default("")
+  amount         Float?
+  currency       String       @default("ILS")
+  visitDate      DateTime?
+  notes          String       @default("")
+  createdAt      DateTime     @default(now())
+}
+
+model Conversation {
+  id             String                @id @default(cuid())
+  userId         String
+  user           User                  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  professionalId String
+  professional   Professional          @relation(fields: [professionalId], references: [id], onDelete: Cascade)
+  createdAt      DateTime              @default(now())
+  updatedAt      DateTime              @updatedAt
+  messages       ConversationMessage[]
+
+  @@unique([userId, professionalId])
+}
+
+model ConversationMessage {
+  id             String       @id @default(cuid())
+  conversationId String
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  senderRole     String
+  body           String
+  read           Boolean      @default(false)
+  createdAt      DateTime     @default(now())
 }
 
 model Recommendation {

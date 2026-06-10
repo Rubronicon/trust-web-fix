@@ -130,6 +130,60 @@ const MIGRATION_STATEMENTS = [
     "createdAt" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     CONSTRAINT "ProfessionalRequest_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User" ("id") ON DELETE SET NULL ON UPDATE CASCADE
   )`,
+  `ALTER TABLE "Professional" ADD COLUMN "userId" TEXT`,
+  `ALTER TABLE "Professional" ADD COLUMN "verificationStatus" TEXT NOT NULL DEFAULT 'verified'`,
+  `CREATE UNIQUE INDEX IF NOT EXISTS "Professional_userId_key" ON "Professional"("userId")`,
+  `CREATE TABLE IF NOT EXISTS "ProfessionalApplication" (
+    "id" TEXT NOT NULL PRIMARY KEY,
+    "userId" TEXT NOT NULL,
+    "name" TEXT NOT NULL,
+    "businessName" TEXT NOT NULL DEFAULT '',
+    "field" TEXT NOT NULL,
+    "categoryId" TEXT,
+    "country" TEXT NOT NULL DEFAULT 'IL',
+    "location" TEXT NOT NULL,
+    "description" TEXT NOT NULL,
+    "phone" TEXT NOT NULL DEFAULT '',
+    "email" TEXT NOT NULL DEFAULT '',
+    "website" TEXT NOT NULL DEFAULT '',
+    "status" TEXT NOT NULL DEFAULT 'pending',
+    "professionalId" TEXT,
+    "reviewNote" TEXT NOT NULL DEFAULT '',
+    "createdAt" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT "ProfessionalApplication_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User" ("id") ON DELETE CASCADE ON UPDATE CASCADE
+  )`,
+  `CREATE TABLE IF NOT EXISTS "VisitReceipt" (
+    "id" TEXT NOT NULL PRIMARY KEY,
+    "userId" TEXT NOT NULL,
+    "professionalId" TEXT NOT NULL,
+    "title" TEXT NOT NULL DEFAULT '',
+    "amount" REAL,
+    "currency" TEXT NOT NULL DEFAULT 'ILS',
+    "visitDate" DATETIME,
+    "notes" TEXT NOT NULL DEFAULT '',
+    "createdAt" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT "VisitReceipt_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User" ("id") ON DELETE CASCADE ON UPDATE CASCADE,
+    CONSTRAINT "VisitReceipt_professionalId_fkey" FOREIGN KEY ("professionalId") REFERENCES "Professional" ("id") ON DELETE CASCADE ON UPDATE CASCADE
+  )`,
+  `CREATE TABLE IF NOT EXISTS "Conversation" (
+    "id" TEXT NOT NULL PRIMARY KEY,
+    "userId" TEXT NOT NULL,
+    "professionalId" TEXT NOT NULL,
+    "createdAt" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT "Conversation_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User" ("id") ON DELETE CASCADE ON UPDATE CASCADE,
+    CONSTRAINT "Conversation_professionalId_fkey" FOREIGN KEY ("professionalId") REFERENCES "Professional" ("id") ON DELETE CASCADE ON UPDATE CASCADE
+  )`,
+  `CREATE UNIQUE INDEX IF NOT EXISTS "Conversation_userId_professionalId_key" ON "Conversation"("userId", "professionalId")`,
+  `CREATE TABLE IF NOT EXISTS "ConversationMessage" (
+    "id" TEXT NOT NULL PRIMARY KEY,
+    "conversationId" TEXT NOT NULL,
+    "senderRole" TEXT NOT NULL,
+    "body" TEXT NOT NULL,
+    "read" INTEGER NOT NULL DEFAULT 0,
+    "createdAt" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT "ConversationMessage_conversationId_fkey" FOREIGN KEY ("conversationId") REFERENCES "Conversation" ("id") ON DELETE CASCADE ON UPDATE CASCADE
+  )`,
 ];
 
 let migratePromise: Promise<void> | null = null;

@@ -56,7 +56,52 @@ export type ProfessionalDetail = {
   userHasRecommended: boolean;
 };
 
-export type UserRole = "user" | "admin";
+export type UserRole = "user" | "admin" | "professional";
+
+export type ProfessionalApplicationStatus = "pending" | "approved" | "rejected";
+
+export type ProfessionalApplication = {
+  id: string;
+  userId: string;
+  name: string;
+  businessName: string;
+  field: string;
+  categoryId: string | null;
+  country: string;
+  location: string;
+  description: string;
+  phone: string;
+  email: string;
+  website: string;
+  status: ProfessionalApplicationStatus;
+  professionalId: string | null;
+  reviewNote: string;
+  createdAt: string;
+};
+
+export type VisitReceipt = {
+  id: string;
+  professionalId: string;
+  professionalName: string;
+  professionalField: string;
+  title: string;
+  amount: number | null;
+  currency: string;
+  visitDate: string | null;
+  notes: string;
+  createdAt: string;
+};
+
+export type ConversationPreview = {
+  id: string;
+  professionalId: string;
+  professionalName: string;
+  professionalField: string;
+  lastMessage: string;
+  lastMessageAt: string;
+  unreadCount: number;
+  fromProfessional: boolean;
+};
 
 export type Profile = {
   id: string;

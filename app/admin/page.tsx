@@ -20,6 +20,10 @@ export default async function AdminHomePage() {
           <h2 className="font-semibold text-trust-800">{t.admin.requests}</h2>
           <p className="mt-1 text-sm text-trust-500">{t.admin.requestsDesc}</p>
         </Link>
+        <Link href="/admin/pro-applications" className="card hover:border-calm-300">
+          <h2 className="font-semibold text-trust-800">{t.admin.proApplications}</h2>
+          <p className="mt-1 text-sm text-trust-500">{t.admin.proApplicationsDesc}</p>
+        </Link>
         <Link href="/admin/users" className="card hover:border-calm-300">
           <h2 className="font-semibold text-trust-800">{t.admin.users}</h2>
           <p className="mt-1 text-sm text-trust-500">{t.admin.usersDesc}</p>

@@ -23,6 +23,7 @@ export default function Navbar({ user }: { user: Profile | null }) {
     { href: "/friends", label: t.nav.friends },
     { href: "/profile", label: t.nav.profile },
     { href: "/request", label: t.nav.request },
+    { href: "/pro/signup", label: t.nav.proSignup },
   ];
 
   useEffect(() => {

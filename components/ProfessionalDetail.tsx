@@ -5,6 +5,7 @@ import RecommendationScoresDisplay from "@/components/RecommendationScores";
 import ProfessionalBadges from "@/components/ProfessionalBadges";
 import { StarIcon } from "@/components/icons";
 import AddRecommendationForm from "@/components/AddRecommendationForm";
+import ContactProForm from "@/components/ContactProForm";
 import { useTranslations } from "@/components/LocaleProvider";
 import { getLocalizedCategory } from "@/lib/i18n/categories";
 import { localizeLocation } from "@/lib/i18n/locations";
@@ -181,6 +182,15 @@ export default function ProfessionalDetailView({
         ) : (
           <p className="text-sm text-trust-500">{t.professional.noContact}</p>
         )}
+      </section>
+
+      <section className="card space-y-3">
+        <h2 className="font-semibold text-trust-900">{t.contactPro.title}</h2>
+        <ContactProForm
+          professionalId={pro.id}
+          professionalName={pro.name}
+          user={user}
+        />
       </section>
 
       <AddRecommendationForm

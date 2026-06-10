@@ -12,6 +12,7 @@ export default function AdminNav({ adminName }: { adminName: string }) {
     { href: "/admin", label: t.admin.overview },
     { href: "/admin/professionals", label: t.admin.professionals },
     { href: "/admin/requests", label: t.admin.requests },
+    { href: "/admin/pro-applications", label: t.admin.proApplications },
     { href: "/admin/contact", label: t.admin.contact },
     { href: "/admin/users", label: t.admin.users },
   ];

@@ -35,6 +35,14 @@ export default function UserMenu({ user }: { user: Profile | null }) {
           {t.nav.admin}
         </Link>
       )}
+      {(user.role === "professional" || user.role === "admin") && (
+        <Link
+          href="/pro/dashboard"
+          className="hidden text-xs font-medium text-calm-600 hover:text-calm-700 sm:block"
+        >
+          {t.nav.proDashboard}
+        </Link>
+      )}
       <Link
         href="/profile"
         className="flex items-center gap-2 rounded-lg px-2 py-1 hover:bg-trust-50 transition-colors"
