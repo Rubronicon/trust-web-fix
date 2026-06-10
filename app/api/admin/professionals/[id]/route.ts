@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { adminForbidden, requireAdmin } from "@/lib/admin";
 import { prisma } from "@/lib/db";
+import { inclusionDataFromBody } from "@/lib/inclusion-attributes";
 import { buildTranslationsFromPrimary } from "@/lib/i18n/professional-catalog";
 
 function serializeProfessional(p: {
@@ -76,18 +77,7 @@ export async function PATCH(
       website: body.website ?? existing.website,
       tags: JSON.stringify(tags),
       translations: JSON.stringify(translations),
-      lgbtqFriendly:
-        body.lgbtqFriendly !== undefined
-          ? Boolean(body.lgbtqFriendly)
-          : existing.lgbtqFriendly,
-      wheelchairAccessible:
-        body.wheelchairAccessible !== undefined
-          ? Boolean(body.wheelchairAccessible)
-          : existing.wheelchairAccessible,
-      womenOwned:
-        body.womenOwned !== undefined
-          ? Boolean(body.womenOwned)
-          : existing.womenOwned,
+      ...inclusionDataFromBody(body, existing),
       imageUrl:
         body.imageUrl !== undefined ? String(body.imageUrl) : existing.imageUrl,
     },

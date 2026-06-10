@@ -12,6 +12,13 @@ import type { SearchCountry } from "@/lib/types";
 import { getLocalizedCategory } from "@/lib/i18n/categories";
 import { getLocationOptions } from "@/lib/i18n/locations";
 import { localizeProfessionals } from "@/lib/i18n/professionals";
+import {
+  INCLUSION_ATTRIBUTES,
+  INCLUSION_ATTRIBUTE_KEYS,
+  emptyInclusionFilters,
+  inclusionFiltersFromParams,
+  INCLUSION_URL_PARAMS,
+} from "@/lib/inclusion-attributes";
 import { filterAndSortProfessionals } from "@/lib/search";
 import type { Category, Professional, SearchFilters } from "@/lib/types";
 
@@ -37,9 +44,7 @@ function SearchPanelInner({
     location: t.locations.all,
     minRating: 0,
     sort: "rating-desc",
-    lgbtqFriendly: false,
-    wheelchairAccessible: false,
-    womenOwned: false,
+    ...emptyInclusionFilters(),
   };
 
   const [filters, setFilters] = useState<SearchFilters>(() => ({
@@ -48,9 +53,7 @@ function SearchPanelInner({
     categoryId: searchParams.get("category") ?? "all",
     country: (searchParams.get("country") as SearchCountry) || selectedCountry,
     minRating: Number(searchParams.get("minRating") ?? 0),
-    lgbtqFriendly: searchParams.get("lgbtq") === "1",
-    wheelchairAccessible: searchParams.get("wheelchair") === "1",
-    womenOwned: searchParams.get("women") === "1",
+    ...inclusionFiltersFromParams(searchParams),
     sort: (searchParams.get("sort") as SearchFilters["sort"]) || "rating-desc",
   }));
 
@@ -73,9 +76,9 @@ function SearchPanelInner({
     if (filters.categoryId !== "all") params.set("category", filters.categoryId);
     if (filters.country !== "all") params.set("country", filters.country);
     if (filters.minRating > 0) params.set("minRating", String(filters.minRating));
-    if (filters.lgbtqFriendly) params.set("lgbtq", "1");
-    if (filters.wheelchairAccessible) params.set("wheelchair", "1");
-    if (filters.womenOwned) params.set("women", "1");
+    for (const key of INCLUSION_ATTRIBUTE_KEYS) {
+      if (filters[key]) params.set(INCLUSION_URL_PARAMS[key], "1");
+    }
     if (filters.sort !== "rating-desc") params.set("sort", filters.sort);
     const qs = params.toString();
     router.replace(qs ? `/search?${qs}` : "/search", { scroll: false });
@@ -215,13 +218,7 @@ function SearchPanelInner({
         <div>
           <p className="label mb-2">{t.search.inclusionFilters}</p>
           <div className="flex flex-wrap gap-3">
-            {(
-              [
-                ["lgbtqFriendly", t.search.lgbtqFriendly],
-                ["wheelchairAccessible", t.search.wheelchairAccessible],
-                ["womenOwned", t.search.womenOwned],
-              ] as const
-            ).map(([key, label]) => (
+            {INCLUSION_ATTRIBUTES.map(({ key }) => (
               <label
                 key={key}
                 className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-trust-200 bg-white px-3 py-2 text-sm text-trust-700 transition-colors hover:border-calm-300"
@@ -234,7 +231,7 @@ function SearchPanelInner({
                   }
                   className="h-4 w-4 rounded border-trust-300 text-calm-600 focus:ring-calm-500"
                 />
-                {label}
+                {t.search[key]}
               </label>
             ))}
           </div>
@@ -245,9 +242,7 @@ function SearchPanelInner({
             filters.categoryId !== "all" ||
             filters.location !== t.locations.all ||
             filters.minRating > 0 ||
-            filters.lgbtqFriendly ||
-            filters.wheelchairAccessible ||
-            filters.womenOwned ||
+            INCLUSION_ATTRIBUTE_KEYS.some((key) => filters[key]) ||
             filters.country !== selectedCountry) && (
             <button
               type="button"

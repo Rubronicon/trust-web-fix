@@ -1,3 +1,4 @@
+import { INCLUSION_ATTRIBUTE_KEYS } from "@/lib/inclusion-attributes";
 import { canonicalLocation, isAllLocationsLabel } from "@/lib/i18n/locations";
 import type { Locale } from "@/lib/i18n/types";
 import type { Professional, SearchFilters } from "./types";
@@ -39,16 +40,10 @@ export function filterAndSortProfessionals(
     results = results.filter((p) => p.rating >= filters.minRating);
   }
 
-  if (filters.lgbtqFriendly) {
-    results = results.filter((p) => p.lgbtqFriendly);
-  }
-
-  if (filters.wheelchairAccessible) {
-    results = results.filter((p) => p.wheelchairAccessible);
-  }
-
-  if (filters.womenOwned) {
-    results = results.filter((p) => p.womenOwned);
+  for (const key of INCLUSION_ATTRIBUTE_KEYS) {
+    if (filters[key]) {
+      results = results.filter((p) => p[key]);
+    }
   }
 
   const sortLocale = locale === "he" ? "he" : "en";

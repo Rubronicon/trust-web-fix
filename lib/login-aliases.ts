@@ -23,3 +23,9 @@ export function resolveLoginEmail(identifier: string): string {
   }
   return normalized;
 }
+
+const ADMIN_CANONICAL_EMAIL = "trustadmin@trust.app";
+
+export function isAdminLoginEmail(identifier: string): boolean {
+  return resolveLoginEmail(identifier) === ADMIN_CANONICAL_EMAIL;
+}

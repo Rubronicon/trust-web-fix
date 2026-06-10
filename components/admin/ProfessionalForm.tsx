@@ -7,6 +7,11 @@ import type { CountryCode } from "@/lib/countries";
 import { CITIES } from "@/lib/i18n/city-data";
 import type { ProfessionalI18n, ProfessionalI18nBlock } from "@/lib/i18n/professional-catalog";
 import { LOCALES, type Locale } from "@/lib/i18n/types";
+import {
+  INCLUSION_ATTRIBUTES,
+  emptyInclusionFilters,
+  type InclusionAttributeKey,
+} from "@/lib/inclusion-attributes";
 
 export type AdminProfessional = {
   id?: string;
@@ -24,11 +29,8 @@ export type AdminProfessional = {
   website: string;
   imageUrl: string;
   tags: string[];
-  lgbtqFriendly: boolean;
-  wheelchairAccessible: boolean;
-  womenOwned: boolean;
   translations: ProfessionalI18n;
-};
+} & Record<InclusionAttributeKey, boolean>;
 
 const emptyForm: AdminProfessional = {
   name: "",
@@ -45,9 +47,7 @@ const emptyForm: AdminProfessional = {
   website: "",
   imageUrl: "",
   tags: [],
-  lgbtqFriendly: false,
-  wheelchairAccessible: false,
-  womenOwned: false,
+  ...emptyInclusionFilters(),
   translations: {},
 };
 
@@ -241,13 +241,7 @@ export default function ProfessionalForm({
       </div>
 
       <div className="mb-4 flex flex-wrap gap-4">
-        {(
-          [
-            ["lgbtqFriendly", t.admin.lgbtqFriendly],
-            ["wheelchairAccessible", t.admin.wheelchairAccessible],
-            ["womenOwned", t.admin.womenOwned],
-          ] as const
-        ).map(([key, label]) => (
+        {INCLUSION_ATTRIBUTES.map(({ key }) => (
           <label key={key} className="inline-flex items-center gap-2 text-sm text-trust-700">
             <input
               type="checkbox"
@@ -255,7 +249,7 @@ export default function ProfessionalForm({
               onChange={(e) => setForm({ ...form, [key]: e.target.checked })}
               className="h-4 w-4 rounded border-trust-300 text-calm-600"
             />
-            {label}
+            {t.admin[key]}
           </label>
         ))}
       </div>

@@ -53,7 +53,9 @@ export default function AuthForm({
           setError(
             result.error === "accountDisabled"
               ? t.api.accountDisabled
-              : t.auth.wrongCredentials
+              : result.error === "emailNotVerified"
+                ? t.auth.emailNotVerified
+                : t.auth.wrongCredentials
           );
           return;
         }
@@ -89,6 +91,11 @@ export default function AuthForm({
           return;
         }
 
+        if (data.requiresVerification) {
+          setMessage(t.auth.verifyEmailSent);
+          return;
+        }
+
         const loginResult = await signIn("credentials", {
           email: normalizedEmail,
           password,
@@ -120,9 +127,8 @@ export default function AuthForm({
       </p>
 
       {isLogin && showDemoHint && (
-        <div className="mb-4 space-y-2 rounded-lg bg-calm-50 border border-calm-200 px-4 py-3 text-sm text-calm-800">
+        <div className="mb-4 rounded-lg bg-calm-50 border border-calm-200 px-4 py-3 text-sm text-calm-800">
           <p>{t.auth.demoHint}</p>
-          <p>{t.auth.adminHint}</p>
         </div>
       )}
 
@@ -183,7 +189,32 @@ export default function AuthForm({
         </div>
 
         {error && (
-          <p className="text-sm text-red-600 bg-red-50 rounded-lg px-3 py-2">{error}</p>
+          <div className="space-y-2">
+            <p className="text-sm text-red-600 bg-red-50 rounded-lg px-3 py-2">{error}</p>
+            {isLogin && error === t.auth.emailNotVerified && email.trim() && (
+              <button
+                type="button"
+                disabled={loading}
+                onClick={async () => {
+                  setLoading(true);
+                  setMessage("");
+                  const res = await fetch("/api/auth/resend-verification", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ email: email.trim().toLowerCase() }),
+                  });
+                  setLoading(false);
+                  if (res.ok) {
+                    setMessage(t.auth.resendVerificationSent);
+                    setError("");
+                  }
+                }}
+                className="text-sm font-medium text-calm-600 hover:underline"
+              >
+                {t.auth.resendVerification}
+              </button>
+            )}
+          </div>
         )}
         {message && (
           <p className="text-sm text-sage-700 bg-sage-50 rounded-lg px-3 py-2">{message}</p>

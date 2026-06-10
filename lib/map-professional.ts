@@ -1,3 +1,4 @@
+import { mapInclusionFromRow } from "@/lib/inclusion-attributes";
 import { parseProfessionalI18n } from "@/lib/i18n/professionals";
 import type { Professional } from "@/lib/types";
 
@@ -25,10 +26,8 @@ export function mapProfessional(row: {
   website?: string;
   tags: string;
   translations: string;
-  lgbtqFriendly?: boolean;
-  wheelchairAccessible?: boolean;
-  womenOwned?: boolean;
   imageUrl?: string;
+  [key: string]: unknown;
 }): Professional {
   return {
     id: row.id,
@@ -45,10 +44,8 @@ export function mapProfessional(row: {
     email: row.email ?? "",
     website: row.website ?? "",
     tags: parseTags(row.tags),
-    lgbtqFriendly: row.lgbtqFriendly ?? false,
-    wheelchairAccessible: row.wheelchairAccessible ?? false,
-    womenOwned: row.womenOwned ?? false,
     imageUrl: row.imageUrl ?? "",
     translations: parseProfessionalI18n(row.translations),
+    ...mapInclusionFromRow(row),
   };
 }

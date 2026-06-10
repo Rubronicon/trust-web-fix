@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { adminForbidden, requireAdmin } from "@/lib/admin";
 import { prisma } from "@/lib/db";
+import { inclusionDataFromBody } from "@/lib/inclusion-attributes";
 import { buildTranslationsFromPrimary } from "@/lib/i18n/professional-catalog";
 
 function serializeProfessional(p: {
@@ -61,11 +62,9 @@ export async function POST(request: Request) {
     website = "",
     tags = [],
     translations,
-    lgbtqFriendly = false,
-    wheelchairAccessible = false,
-    womenOwned = false,
     imageUrl = "",
   } = body;
+  const inclusion = inclusionDataFromBody(body);
 
   if (!name || !field || !categoryId || !location || !description) {
     return NextResponse.json({ errorKey: "missingFields" }, { status: 400 });
@@ -92,9 +91,7 @@ export async function POST(request: Request) {
       website,
       tags: JSON.stringify(tags),
       translations: JSON.stringify(i18n),
-      lgbtqFriendly: Boolean(lgbtqFriendly),
-      wheelchairAccessible: Boolean(wheelchairAccessible),
-      womenOwned: Boolean(womenOwned),
+      ...inclusion,
       imageUrl: String(imageUrl ?? ""),
     },
   });

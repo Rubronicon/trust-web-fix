@@ -1,6 +1,8 @@
 import { PrismaClient } from "@prisma/client";
 import { PrismaLibSQL } from "@prisma/adapter-libsql";
 import bcrypt from "bcryptjs";
+import { ensureAdminUser } from "../lib/ensure-admin";
+import { mapInclusionFromRow } from "../lib/inclusion-attributes";
 import { seedTranslationsFor } from "../lib/i18n/professional-catalog";
 
 function createPrisma() {
@@ -97,9 +99,7 @@ async function seedCatalog() {
       phone: pro.phone ?? "",
       email: pro.email ?? "",
       website: pro.website ?? "",
-      lgbtqFriendly: pro.lgbtqFriendly ?? false,
-      wheelchairAccessible: pro.wheelchairAccessible ?? false,
-      womenOwned: pro.womenOwned ?? false,
+      ...mapInclusionFromRow(pro),
     };
 
     if (existing) {
@@ -114,34 +114,7 @@ async function seedCatalog() {
 }
 
 async function seedAdminUser() {
-  const hash = await bcrypt.hash("admin", 10);
-  const adminData = {
-    passwordHash: hash,
-    fullName: "Trust Admin",
-    avatarChar: "A",
-    role: "admin",
-    status: "active",
-  };
-
-  await prisma.user.upsert({
-    where: { email: "trustadmin@trust.app" },
-    update: adminData,
-    create: {
-      email: "trustadmin@trust.app",
-      ...adminData,
-      country: "IL",
-    },
-  });
-
-  const legacy = await prisma.user.findUnique({
-    where: { email: "trsutadmin@trust.app" },
-  });
-  if (legacy) {
-    await prisma.user.update({
-      where: { id: legacy.id },
-      data: adminData,
-    });
-  }
+  await ensureAdminUser();
 }
 
 async function seedDemoContent() {
@@ -157,6 +130,9 @@ async function seedDemoContent() {
         avatarChar: u.avatarChar,
         country: "IL",
         role: "user",
+        emailVerified: new Date(),
+        emailVerifyToken: null,
+        emailVerifyExpires: null,
       },
       create: {
         email: u.email,
@@ -165,6 +141,7 @@ async function seedDemoContent() {
         avatarChar: u.avatarChar,
         country: "IL",
         role: "user",
+        emailVerified: new Date(),
       },
     });
     userRecords.push(user);

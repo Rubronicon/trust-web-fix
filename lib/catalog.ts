@@ -15,10 +15,8 @@ export const CATEGORY_IDS = [
 
 export type CategoryId = (typeof CATEGORY_IDS)[number];
 
-export const PROFESSIONAL_ATTRIBUTES = [
-  "lgbtqFriendly",
-  "wheelchairAccessible",
-  "womenOwned",
-] as const;
-
-export type ProfessionalAttribute = (typeof PROFESSIONAL_ATTRIBUTES)[number];
+export {
+  INCLUSION_ATTRIBUTES,
+  INCLUSION_ATTRIBUTE_KEYS,
+  type InclusionAttributeKey,
+} from "@/lib/inclusion-attributes";

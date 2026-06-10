@@ -79,6 +79,15 @@ ALTER TABLE "Professional" ADD COLUMN "lgbtqFriendly" INTEGER NOT NULL DEFAULT 0
 ALTER TABLE "Professional" ADD COLUMN "wheelchairAccessible" INTEGER NOT NULL DEFAULT 0;
 ALTER TABLE "Professional" ADD COLUMN "womenOwned" INTEGER NOT NULL DEFAULT 0;
 ALTER TABLE "Professional" ADD COLUMN "imageUrl" TEXT NOT NULL DEFAULT '';
+ALTER TABLE "User" ADD COLUMN "emailVerified" DATETIME;
+ALTER TABLE "User" ADD COLUMN "emailVerifyToken" TEXT;
+ALTER TABLE "User" ADD COLUMN "emailVerifyExpires" DATETIME;
+ALTER TABLE "Professional" ADD COLUMN "seniorFriendly" INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE "Professional" ADD COLUMN "childFriendly" INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE "Professional" ADD COLUMN "speaksEnglish" INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE "Professional" ADD COLUMN "ecoFriendly" INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE "Professional" ADD COLUMN "homeVisits" INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE "Professional" ADD COLUMN "freeConsultation" INTEGER NOT NULL DEFAULT 0;
 ALTER TABLE "Recommendation" ADD COLUMN "scoreQuality" INTEGER;
 ALTER TABLE "Recommendation" ADD COLUMN "scorePunctuality" INTEGER;
 ALTER TABLE "Recommendation" ADD COLUMN "scoreValue" INTEGER;

@@ -16,6 +16,9 @@ model User {
   country               String                @default("IL")
   role                  String                @default("user")
   status                String                @default("active")
+  emailVerified         DateTime?
+  emailVerifyToken      String?
+  emailVerifyExpires    DateTime?
   createdAt             DateTime              @default(now())
   recommendations       Recommendation[]
   sentRequests          Friendship[]          @relation("SentRequests")
@@ -68,6 +71,12 @@ model Professional {
   lgbtqFriendly        Boolean          @default(false)
   wheelchairAccessible Boolean          @default(false)
   womenOwned           Boolean          @default(false)
+  seniorFriendly       Boolean          @default(false)
+  childFriendly        Boolean          @default(false)
+  speaksEnglish        Boolean          @default(false)
+  ecoFriendly          Boolean          @default(false)
+  homeVisits           Boolean          @default(false)
+  freeConsultation     Boolean          @default(false)
   imageUrl             String           @default("")
   recommendations      Recommendation[]
   savedBy              SavedProfessional[]

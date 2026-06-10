@@ -1,4 +1,5 @@
 import type { ProfessionalI18n } from "@/lib/i18n/professional-catalog";
+import type { InclusionAttributeKey } from "@/lib/inclusion-attributes";
 
 export type Category = {
   id: string;
@@ -23,13 +24,10 @@ export type Professional = {
   email: string;
   website: string;
   tags: string[];
-  lgbtqFriendly: boolean;
-  wheelchairAccessible: boolean;
-  womenOwned: boolean;
   imageUrl: string;
   friendRecommendationCount?: number;
   translations?: ProfessionalI18n;
-};
+} & Record<InclusionAttributeKey, boolean>;
 
 export type RecommendationScores = {
   quality?: number;
@@ -89,7 +87,4 @@ export type SearchFilters = {
   location: string;
   minRating: number;
   sort: SortOption;
-  lgbtqFriendly: boolean;
-  wheelchairAccessible: boolean;
-  womenOwned: boolean;
-};
+} & Record<InclusionAttributeKey, boolean>;

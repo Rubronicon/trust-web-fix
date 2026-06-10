@@ -1,3 +1,4 @@
+import { emptyInclusionFilters } from "@/lib/inclusion-attributes";
 import type { Category, Friendship, Professional, Profile, Recommendation } from "./types";
 
 export const categories: Category[] = [
@@ -47,9 +48,7 @@ export const categories: Category[] = [
 
 const defaultAttributes = {
   imageUrl: "",
-  lgbtqFriendly: false,
-  wheelchairAccessible: false,
-  womenOwned: false,
+  ...emptyInclusionFilters(),
 };
 const emptyContact = { ...defaultAttributes, address: "", phone: "", email: "", website: "" };
 
