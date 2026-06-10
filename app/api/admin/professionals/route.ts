@@ -24,6 +24,8 @@ function serializeProfessional(p: {
   lgbtqFriendly: boolean;
   wheelchairAccessible: boolean;
   womenOwned: boolean;
+  isPlaceholder: boolean;
+  isHidden: boolean;
 }) {
   return {
     ...p,

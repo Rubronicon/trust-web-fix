@@ -165,6 +165,7 @@ const am: TranslationDict = {
     events: { name: "ዝግጅቶች እና ፎቶግራፊ", description: "ፎቶግራፈሮች፣ አዘጋጆች፣ ዲጄዎች" },
     automotive: { name: "መኪና እና ትራንስፖርት", description: "ሜካኒኮች፣ የመኪና ኤሌክትሪሻኖች፣ ማጠቢያዎች" },
     recommendations: "ምክሮች",
+    noFeatured: "እስካሁን ለማሳየት ባለሙያዎች የሉም።",
   },
   friends: {
     pageTitle: "ጓደኞቼ",
@@ -403,6 +404,15 @@ const am: TranslationDict = {
     accountDisabled: "መለያ ተሰናክሏል",
     accountEnabled: "መለያ እንደገና ነቅቷል",
     cannotDisableSelf: "የራስዎን መለያ ማሰናከል አይችሉም",
+    placeholderBadge: "ናሙና",
+    hiddenBadge: "ተደብቋል",
+    hideFromSite: "ከጣቢያ ደብቅ",
+    showOnSite: "በጣቢያ አሳይ",
+    placeholdersHint: "የናሙና መገለጫዎች ለግምት የሚያሳዩ መረጃዎች ናቸው። ከመጀመርዎ በፊት ደብቁ ወይም ሰርዙ።",
+    hideAllPlaceholders: "ሁሉንም ናሙናዎች ደብቅ",
+    showAllPlaceholders: "ሁሉንም ናሙናዎች አሳይ",
+    deleteAllPlaceholders: "ሁሉንም ናሙናዎች ሰርዝ",
+    deleteAllPlaceholdersConfirm: "ሁሉንም የናሙና ባለሙያዎች ይሰረዙ? ይህ ተመልሶ መልስም አይደረግም።",
   },
 };
 

@@ -88,6 +88,8 @@ ALTER TABLE "Professional" ADD COLUMN "speaksEnglish" INTEGER NOT NULL DEFAULT 0
 ALTER TABLE "Professional" ADD COLUMN "ecoFriendly" INTEGER NOT NULL DEFAULT 0;
 ALTER TABLE "Professional" ADD COLUMN "homeVisits" INTEGER NOT NULL DEFAULT 0;
 ALTER TABLE "Professional" ADD COLUMN "freeConsultation" INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE "Professional" ADD COLUMN "isPlaceholder" INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE "Professional" ADD COLUMN "isHidden" INTEGER NOT NULL DEFAULT 0;
 ALTER TABLE "Recommendation" ADD COLUMN "scoreQuality" INTEGER;
 ALTER TABLE "Recommendation" ADD COLUMN "scorePunctuality" INTEGER;
 ALTER TABLE "Recommendation" ADD COLUMN "scoreValue" INTEGER;

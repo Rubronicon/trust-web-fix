@@ -188,8 +188,31 @@ export function resolveExonyms(en, overrides = {}) {
   const fr = overrides.fr ?? known.fr ?? FRENCH_OVERRIDES[en] ?? en;
   const es = overrides.es ?? known.es ?? SPANISH_OVERRIDES[en] ?? en;
   const ar = overrides.ar ?? known.ar ?? transliterateLatinToArabic(en);
-  const am = overrides.am ?? known.am ?? en;
+  const am = overrides.am ?? known.am ?? transliterateLatinToAmharic(en);
   return { ru, fr, es, ar, am };
+}
+
+/** Phonetic Latin → Amharic for generated exonyms */
+export function transliterateLatinToAmharic(text) {
+  const map = {
+    a: "አ", b: "ብ", c: "ክ", d: "ድ", e: "እ", f: "ፍ", g: "ግ", h: "ህ",
+    i: "ኢ", j: "ጀ", k: "ክ", l: "ል", m: "ም", n: "ን", o: "ኦ", p: "ፕ",
+    q: "ቅ", r: "ር", s: "ስ", t: "ት", u: "ኡ", v: "ቭ", w: "ው", x: "ክስ",
+    y: "ይ", z: "ዝ",
+  };
+  return text.split(" ").map((word) => {
+    let out = "";
+    const lower = word.toLowerCase();
+    for (let i = 0; i < lower.length; i++) {
+      const two = lower.slice(i, i + 2);
+      if (two === "ch") { out += "ች"; i += 1; continue; }
+      if (two === "sh") { out += "ሽ"; i += 1; continue; }
+      if (two === "th") { out += "ት"; i += 1; continue; }
+      if (two === "ph") { out += "ፍ"; i += 1; continue; }
+      out += map[lower[i]] ?? lower[i];
+    }
+    return out;
+  }).join(" ");
 }
 
 /** Spanish country names keyed by English */

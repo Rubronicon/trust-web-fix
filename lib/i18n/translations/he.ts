@@ -165,6 +165,7 @@ const he: TranslationDict = {
     events: { name: "אירועים וצילום", description: "צלמים, מפיקי אירועים, די-ג'ייז" },
     automotive: { name: "רכב ותחבורה", description: "מכונאים, חשמלאי רכב, שטיפות" },
     recommendations: "המלצות",
+    noFeatured: "אין אנשי מקצוע להצגה כרגע.",
   },
   friends: {
     pageTitle: "החברים שלי",
@@ -411,6 +412,15 @@ const he: TranslationDict = {
     accountDisabled: "החשבון הושבת",
     accountEnabled: "החשבון הופעל מחדש",
     cannotDisableSelf: "לא ניתן להשבית את החשבון שלך",
+    placeholderBadge: "לדוגמה",
+    hiddenBadge: "מוסתר",
+    hideFromSite: "הסתר מהאתר",
+    showOnSite: "הצג באתר",
+    placeholdersHint: "פרופילי לדוגמה הם נתוני מדגם לתצוגה מקדימה. הסתירו או מחקו אותם לפני העלאה לאוויר.",
+    hideAllPlaceholders: "הסתר את כל פרופילי הדוגמה",
+    showAllPlaceholders: "הצג את כל פרופילי הדוגמה",
+    deleteAllPlaceholders: "מחק את כל פרופילי הדוגמה",
+    deleteAllPlaceholdersConfirm: "למחוק את כל אנשי המקצוע לדוגמה? לא ניתן לבטל פעולה זו.",
   },
 };
 

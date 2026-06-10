@@ -1,6 +1,8 @@
 import type { Locale } from "../types";
 import type { CityEntry } from "./helpers";
 import { CITY_EXONYMS } from "./exonyms";
+import { transliterateLatinToAmharic } from "./transliterate-am";
+import { transliterateLatinToArabic } from "./transliterate-ar";
 import { transliterateLatinToRussian } from "./transliterate";
 
 function hasDistinctLabel(entry: CityEntry, locale: Locale): boolean {
@@ -31,10 +33,18 @@ export function getCityLabel(entry: CityEntry, locale: Locale): string {
   }
 
   const ex = exonymFor(entry, locale);
-  if (ex) return ex;
+  if (ex && ex !== entry.en) return ex;
 
   if (locale === "ru") {
     return transliterateLatinToRussian(entry.en);
+  }
+
+  if (locale === "ar") {
+    return transliterateLatinToArabic(entry.en);
+  }
+
+  if (locale === "am") {
+    return transliterateLatinToAmharic(entry.en);
   }
 
   return entry.en;

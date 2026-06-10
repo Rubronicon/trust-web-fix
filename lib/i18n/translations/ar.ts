@@ -165,6 +165,7 @@ const ar: TranslationDict = {
     events: { name: "الفعاليات والتصوير", description: "مصورون ومنظمو فعاليات ودي جيه" },
     automotive: { name: "السيارات والنقل", description: "ميكانيكيون وكهرباء سيارات وغسيل" },
     recommendations: "توصيات",
+    noFeatured: "لا يوجد متخصصون للعرض بعد.",
   },
   friends: {
     pageTitle: "أصدقائي",
@@ -403,6 +404,15 @@ const ar: TranslationDict = {
     accountDisabled: "تم تعطيل الحساب",
     accountEnabled: "تم إعادة تفعيل الحساب",
     cannotDisableSelf: "لا يمكنك تعطيل حسابك",
+    placeholderBadge: "نموذج",
+    hiddenBadge: "مخفي",
+    hideFromSite: "إخفاء من الموقع",
+    showOnSite: "عرض على الموقع",
+    placeholdersHint: "الملفات التجريبية هي بيانات نموذجية للمعاينة. أخفِها أو احذفها قبل الإطلاق.",
+    hideAllPlaceholders: "إخفاء جميع الملفات التجريبية",
+    showAllPlaceholders: "عرض جميع الملفات التجريبية",
+    deleteAllPlaceholders: "حذف جميع الملفات التجريبية",
+    deleteAllPlaceholdersConfirm: "حذف جميع المتخصصين التجريبيين؟ لا يمكن التراجع عن هذا الإجراء.",
   },
 };
 

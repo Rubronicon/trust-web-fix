@@ -164,6 +164,7 @@ const ru: TranslationDict = {
     events: { name: "События и фото", description: "Фотографы, организаторы, диджеи" },
     automotive: { name: "Автомобили", description: "Механики, автоэлектрики, автомойки" },
     recommendations: "рекомендаций",
+    noFeatured: "Пока нет специалистов для показа.",
   },
   friends: {
     pageTitle: "Мои друзья",
@@ -402,6 +403,15 @@ const ru: TranslationDict = {
     accountDisabled: "Аккаунт отключён",
     accountEnabled: "Аккаунт включён",
     cannotDisableSelf: "Нельзя отключить свой аккаунт",
+    placeholderBadge: "Заглушка",
+    hiddenBadge: "Скрыт",
+    hideFromSite: "Скрыть с сайта",
+    showOnSite: "Показать на сайте",
+    placeholdersHint: "Профили-заглушки — это демонстрационные данные для предпросмотра. Скройте или удалите их перед запуском.",
+    hideAllPlaceholders: "Скрыть все заглушки",
+    showAllPlaceholders: "Показать все заглушки",
+    deleteAllPlaceholders: "Удалить все заглушки",
+    deleteAllPlaceholdersConfirm: "Удалить всех специалистов-заглушек? Это действие нельзя отменить.",
   },
 };
 

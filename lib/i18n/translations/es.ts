@@ -165,6 +165,7 @@ const es: TranslationDict = {
     events: { name: "Eventos y fotografía", description: "Fotógrafos, organizadores, DJs" },
     automotive: { name: "Automoción", description: "Mecánicos, electricistas de autos, lavados" },
     recommendations: "recomendaciones",
+    noFeatured: "Aún no hay profesionales para mostrar.",
   },
   friends: {
     pageTitle: "Mis amigos",
@@ -411,6 +412,15 @@ const es: TranslationDict = {
     accountDisabled: "Cuenta desactivada",
     accountEnabled: "Cuenta reactivada",
     cannotDisableSelf: "No puedes desactivar tu propia cuenta",
+    placeholderBadge: "Ejemplo",
+    hiddenBadge: "Oculto",
+    hideFromSite: "Ocultar del sitio",
+    showOnSite: "Mostrar en el sitio",
+    placeholdersHint: "Los perfiles de ejemplo son datos de muestra para la vista previa. Ocúltalos o elimínalos antes de publicar.",
+    hideAllPlaceholders: "Ocultar todos los ejemplos",
+    showAllPlaceholders: "Mostrar todos los ejemplos",
+    deleteAllPlaceholders: "Eliminar todos los ejemplos",
+    deleteAllPlaceholdersConfirm: "¿Eliminar todos los profesionales de ejemplo? Esta acción no se puede deshacer.",
   },
 };
 

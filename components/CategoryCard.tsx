@@ -14,7 +14,7 @@ export default function CategoryCard({ category }: { category: Category }) {
 
   return (
     <Link
-      href={`/categories#${category.id}`}
+      href={`/search?category=${category.id}`}
       className="card group flex flex-col items-center text-center"
     >
       <span className="mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-trust-50 text-xl transition-colors group-hover:bg-trust-100">

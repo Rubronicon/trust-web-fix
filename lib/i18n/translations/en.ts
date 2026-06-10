@@ -163,6 +163,7 @@ const en = {
     events: { name: "Events & photography", description: "Photographers, event planners, DJs" },
     automotive: { name: "Automotive", description: "Mechanics, auto electricians, car washes" },
     recommendations: "recommendations",
+    noFeatured: "No professionals to show yet.",
   },
   friends: {
     pageTitle: "My friends",
@@ -409,6 +410,15 @@ const en = {
     accountDisabled: "Account disabled",
     accountEnabled: "Account re-enabled",
     cannotDisableSelf: "You cannot disable your own account",
+    placeholderBadge: "Placeholder",
+    hiddenBadge: "Hidden",
+    hideFromSite: "Hide from site",
+    showOnSite: "Show on site",
+    placeholdersHint: "Placeholder profiles are sample data for preview. Hide or delete them before going live.",
+    hideAllPlaceholders: "Hide all placeholders",
+    showAllPlaceholders: "Show all placeholders",
+    deleteAllPlaceholders: "Delete all placeholders",
+    deleteAllPlaceholdersConfirm: "Delete all placeholder professionals? This cannot be undone.",
   },
 } as const;
 

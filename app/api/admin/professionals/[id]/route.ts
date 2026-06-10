@@ -24,6 +24,8 @@ function serializeProfessional(p: {
   lgbtqFriendly: boolean;
   wheelchairAccessible: boolean;
   womenOwned: boolean;
+  isPlaceholder: boolean;
+  isHidden: boolean;
 }) {
   return {
     ...p,
@@ -80,6 +82,12 @@ export async function PATCH(
       ...inclusionDataFromBody(body, existing),
       imageUrl:
         body.imageUrl !== undefined ? String(body.imageUrl) : existing.imageUrl,
+      isHidden:
+        body.isHidden !== undefined ? Boolean(body.isHidden) : existing.isHidden,
+      isPlaceholder:
+        body.isPlaceholder !== undefined
+          ? Boolean(body.isPlaceholder)
+          : existing.isPlaceholder,
     },
   });
 

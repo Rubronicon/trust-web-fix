@@ -1,9 +1,13 @@
 import { PrismaClient } from "@prisma/client";
 import { PrismaLibSQL } from "@prisma/adapter-libsql";
 import bcrypt from "bcryptjs";
+import { DEMO_CATEGORIES, DEMO_PROFESSIONALS } from "../lib/demo-catalog";
 import { ensureAdminUser } from "../lib/ensure-admin";
 import { mapInclusionFromRow } from "../lib/inclusion-attributes";
 import { seedTranslationsFor } from "../lib/i18n/professional-catalog";
+
+const categories = DEMO_CATEGORIES;
+const professionals = DEMO_PROFESSIONALS;
 
 function createPrisma() {
   const tursoUrl = process.env.TURSO_DATABASE_URL;
@@ -23,40 +27,6 @@ function createPrisma() {
 const prisma = createPrisma();
 
 const skipDemo = process.env.SEED_DEMO_DATA === "false";
-
-const categories = [
-  { id: "health", name: "בריאות", icon: "🩺", description: "רופאים, פסיכיאטרים, פיזיותרפיסטים ועוד" },
-  { id: "home", name: "בית ותחזוקה", icon: "🔧", description: "אינסטלטורים, חשמלאים, שיפוצניקים" },
-  { id: "legal", name: "משפט ופיננסים", icon: "⚖️", description: "עורכי דין, רואי חשבון, יועצי משכנתאות" },
-  { id: "education", name: "חינוך והדרכה", icon: "📚", description: "מורים פרטיים, מטפלים, מאמנים" },
-  { id: "beauty", name: "יופי וטיפוח", icon: "💆", description: "מספרות, קוסמטיקאיות, מעצבי שיער" },
-  { id: "tech", name: "טכנולוגיה", icon: "💻", description: "טכנאי מחשבים, מפתחים, מעצבי אתרים" },
-  { id: "pets", name: "חיות וטיפול", icon: "🐾", description: "וטרינרים, מטפלים, מאלפי כלבים" },
-  { id: "fitness", name: "כושר וספורט", icon: "🏋️", description: "מאמני כושר, פיזיותרפיסטים, מדריכי יוגה" },
-  { id: "food", name: "אוכל ואירוח", icon: "🍽️", description: "שפים, קייטרינג, קונדיטוריות" },
-  { id: "events", name: "אירועים וצילום", icon: "📸", description: "צלמים, מפיקי אירועים, די-ג'ייז" },
-  { id: "automotive", name: "רכב ותחבורה", icon: "🚗", description: "מכונאים, חשמלאי רכב, שטיפות" },
-];
-
-const professionals = [
-  { name: "ד״ר שרה כהן", field: "פסיכיאטרית", categoryId: "health", country: "IL", rating: 4.9, reviewCount: 47, location: "תל אביב", description: "מומחית בטיפול בחרדה ודיכאון, גישה חמה ואמפתית.", tags: ["חרדה", "דיכאון", "CBT"], address: "רחוב דיזנגוף 120, תל אביב", phone: "03-555-1234", email: "sarah.cohen@example.co.il", website: "www.sarahcohen.co.il", lgbtqFriendly: true, wheelchairAccessible: true },
-  { name: "יוסי לוי", field: "אינסטלטור", categoryId: "home", country: "IL", rating: 4.8, reviewCount: 63, location: "רמת גן", description: "עבודה מדויקת, מחירים הוגנים, זמינות גבוהה.", tags: ["דחוף", "מומלץ", "אמין"], phone: "052-555-7890" },
-  { name: "ד״ר מיכל אברהם", field: "רופאת משפחה", categoryId: "health", country: "IL", rating: 5.0, reviewCount: 31, location: "הרצליה", description: "מקשיבה, סבלנית, ומסבירה הכל בפשטות.", tags: ["משפחה", "ילדים", "מקצועית"], address: "רחוב סוקולוב 45, הרצליה", phone: "09-555-4567", email: "michal@example.co.il" },
-  { name: "אבי שמש", field: "שיפוצניק", categoryId: "home", country: "IL", rating: 4.7, reviewCount: 28, location: "חולון", description: "שיפוצים קטנים וגדולים, עבודה נקייה ומסודרת.", tags: ["שיפוצים", "נקי", "מדויק"] },
-  { name: "עו״ד רונית ברק", field: "עורכת דין", categoryId: "legal", country: "IL", rating: 4.9, reviewCount: 19, location: "תל אביב", description: "מתמחה בדיני עבודה ונדל״ן, ייצוג מקצועי ואכפתי.", tags: ["עבודה", "נדל״ן", "מומחית"], address: "רחוב רוטשילד 22, תל אביב", phone: "03-555-9012", email: "ronit@example.co.il", website: "ronitbarak.co.il", lgbtqFriendly: true, womenOwned: true },
-  { name: "ד״ר אלון פרץ", field: "פסיכולוג קליני", categoryId: "health", country: "IL", rating: 4.6, reviewCount: 22, location: "ירושלים", description: "טיפול קוגניטיבי-התנהגותי לילדים ומבוגרים.", tags: ["CBT", "ילדים", "חרדה"] },
-  { name: "מאיה גולן", field: "קוסמטיקאית", categoryId: "beauty", country: "IL", rating: 4.8, reviewCount: 41, location: "תל אביב", description: "טיפולי פנים מתקדמים, גישה עדינה ומקצועית.", tags: ["פנים", "אנטי אייג׳ינג", "מומלצת"] },
-  { name: "רועי דהן", field: "חשמלאי", categoryId: "home", country: "IL", rating: 4.5, reviewCount: 35, location: "פתח תקווה", description: "עבודות חשמל לבית ולעסק, זמין גם בסופ״ש.", tags: ["דחוף", "מוסמך", "אמין"] },
-  { name: "נעמה שלו", field: "מורה לאנגלית", categoryId: "education", country: "IL", rating: 4.9, reviewCount: 18, location: "רעננה", description: "הכנה לבגרות ושיחה יומיומית, סבלנות וחום.", tags: ["בגרות", "שיחה", "מומלצת"] },
-  { name: "גיל אשכנזי", field: "טכנאי מחשבים", categoryId: "tech", country: "IL", rating: 4.7, reviewCount: 52, location: "חיפה", description: "תיקון מחשבים, התקנות ורשתות — שירות עד הבית.", tags: ["תיקון", "רשתות", "מהיר"] },
-  { name: "Dr. James Miller", field: "Cardiologist", categoryId: "health", country: "US", rating: 4.8, reviewCount: 24, location: "New York", description: "Heart health specialist with a calm, thorough approach.", tags: ["Heart", "Preventive", "Recommended"] },
-  { name: "Lisa Chen", field: "Plumber", categoryId: "home", country: "US", rating: 4.7, reviewCount: 38, location: "Los Angeles", description: "Fast response, fair pricing, and spotless work.", tags: ["Urgent", "Reliable", "Licensed"], womenOwned: true },
-  { name: "ד״ר ענת רוזן", field: "וטרינרית", categoryId: "pets", country: "IL", rating: 4.9, reviewCount: 33, location: "תל אביב", description: "טיפול רגיש לחיות מחמד, גישה ללא שיפוט וסבלנות.", tags: ["כלבים", "חתולים", "מומלצת"], lgbtqFriendly: true },
-  { name: "יואב מזרחי", field: "מאמן כושר אישי", categoryId: "fitness", country: "IL", rating: 4.8, reviewCount: 27, location: "רמת אביב", description: "אימון מותאם אישית, גישה מעודדת ותוצאות מדידות.", tags: ["כושר", "אימון", "מקצועי"], wheelchairAccessible: true },
-  { name: "שף דנה לוין", field: "שפית לאירועים", categoryId: "food", country: "IL", rating: 4.9, reviewCount: 21, location: "הרצליה", description: "תפריטים מותאמים, כשרות וטבעונות, שירות מוקפד.", tags: ["אירועים", "טבעוני", "כשר"], womenOwned: true, lgbtqFriendly: true },
-  { name: "עופר כהן", field: "צלם אירועים", categoryId: "events", country: "IL", rating: 4.8, reviewCount: 44, location: "תל אביב", description: "צילום טבעי ומרגש לחתונות, בר-מצוות ואירועים משפחתיים.", tags: ["חתונה", "אירועים", "מומלץ"], lgbtqFriendly: true },
-  { name: "מוטי גרין", field: "מכונאי רכב", categoryId: "automotive", country: "IL", rating: 4.6, reviewCount: 56, location: "חולון", description: "תיקון מקצועי, אבחון מדויק ומחירים הוגנים.", tags: ["תיקון", "אמין", "מהיר"] },
-];
 
 const demoUsers = [
   { email: "yuli@trust.app", fullName: "יולי", password: "demo1234", avatarChar: "י" },
@@ -100,6 +70,8 @@ async function seedCatalog() {
       email: pro.email ?? "",
       website: pro.website ?? "",
       ...mapInclusionFromRow(pro),
+      isPlaceholder: true,
+      isHidden: false,
     };
 
     if (existing) {

@@ -164,6 +164,7 @@ const fr: TranslationDict = {
     events: { name: "Événements et photo", description: "Photographes, organisateurs, DJ" },
     automotive: { name: "Automobile", description: "Mécaniciens, électriciens auto, lavages" },
     recommendations: "recommandations",
+    noFeatured: "Aucun professionnel à afficher pour le moment.",
   },
   friends: {
     pageTitle: "Mes amis",
@@ -402,6 +403,15 @@ const fr: TranslationDict = {
     accountDisabled: "Compte désactivé",
     accountEnabled: "Compte réactivé",
     cannotDisableSelf: "Vous ne pouvez pas désactiver votre propre compte",
+    placeholderBadge: "Exemple",
+    hiddenBadge: "Masqué",
+    hideFromSite: "Masquer du site",
+    showOnSite: "Afficher sur le site",
+    placeholdersHint: "Les profils fictifs sont des données d'exemple pour l'aperçu. Masquez-les ou supprimez-les avant la mise en ligne.",
+    hideAllPlaceholders: "Masquer tous les profils fictifs",
+    showAllPlaceholders: "Afficher tous les profils fictifs",
+    deleteAllPlaceholders: "Supprimer tous les profils fictifs",
+    deleteAllPlaceholdersConfirm: "Supprimer tous les professionnels fictifs ? Cette action est irréversible.",
   },
 };
 

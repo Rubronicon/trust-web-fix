@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/db";
+import { ensureDemoContent } from "@/lib/ensure-demo-content";
 import { getFriendIds } from "@/lib/friends";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/server";
@@ -18,8 +19,11 @@ import type {
 } from "./types";
 
 export async function getCategories(): Promise<Category[]> {
+  await ensureDemoContent();
+
   const cats = await prisma.category.findMany();
   const pros = await prisma.professional.findMany({
+    where: { isHidden: false },
     select: { categoryId: true },
   });
 
@@ -58,8 +62,8 @@ export async function getProfessionalDetail(
   const session = await safeGetServerSession();
   const userId = session?.user?.id;
 
-  const row = await prisma.professional.findUnique({
-    where: { id },
+  const row = await prisma.professional.findFirst({
+    where: { id, isHidden: false },
     include: {
       category: true,
       recommendations: {
@@ -120,7 +124,10 @@ export async function getRecommendations(): Promise<Recommendation[]> {
   const userId = session?.user?.id;
   const friendIds = userId ? await getFriendIds(userId) : new Set<string>();
 
+  await ensureDemoContent();
+
   const data = await prisma.recommendation.findMany({
+    where: { professional: { isHidden: false } },
     include: { user: true, professional: true },
     orderBy: { createdAt: "desc" },
   });

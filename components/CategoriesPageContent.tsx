@@ -32,9 +32,13 @@ export default function CategoriesPageContent({
           {t.categories.featuredTitle}
         </h2>
         <div className="grid gap-4 sm:grid-cols-2 stagger-children">
-          {professionals.map((professional) => (
-            <ProfessionalCard key={professional.id} professional={professional} />
-          ))}
+          {professionals.length === 0 ? (
+            <p className="text-sm text-trust-500 sm:col-span-2">{t.categories.noFeatured}</p>
+          ) : (
+            professionals.slice(0, 8).map((professional) => (
+              <ProfessionalCard key={professional.id} professional={professional} />
+            ))
+          )}
         </div>
       </div>
     </div>
